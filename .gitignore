@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+._*
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment
+.env
+.env.*
+!.env.example
+
+# Raw, copyrighted, and intermediate data (NEVER commit)
+data/raw/
+data/private/
+data/processed/
+*.pdf
+
+# Local LLM response cache (keep out of git unless anonymized)
+.cache/
+cache/

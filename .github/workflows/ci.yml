@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install lightweight dev tools and package (no heavy ML download in CI smoke)
+        run: |
+          python -m pip install --upgrade pip
+          pip install pytest ruff pydantic numpy scipy
+      - name: Lint with ruff
+        run: ruff check src tests
+      - name: Run unit tests
+        env:
+          PYTHONPATH: src
+        run: pytest
