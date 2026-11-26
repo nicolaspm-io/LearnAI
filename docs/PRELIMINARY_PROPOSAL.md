@@ -1,7 +1,7 @@
 # Preliminary Project Proposal & Checkpoint — LearnAI
 
 **Course:** MA439 — A Mathematical Approach to Generative AI (LSE, Department of Mathematics, Autumn 2026)  
-**Author:** Nicolás Padilla Maier *(solo project, pending instructor approval)*  
+**Author:** Nicolás Padilla Maier  
 **Repository:** `github.com/nicolaspm-io/LearnAI` *(private during development; reproducible upon submission)*  
 **Status:** Preliminary Checkpoint Submission (Problem formulation, mathematical design, baselines, frozen test protocol, and risk plan finalized; staged implementation beginning immediately).
 
@@ -88,15 +88,15 @@ Using the winning judge on my MA439 lecture notes (local, gitignored), a Streaml
 
 ---
 
-## 7. Staged 7-Day Build Plan (Current Status)
+## 7. Staged Build Plan (Current Status)
 
 | Stage | Deliverable | Status |
 |---|---|---|
 | **Stage 0** | Spec, Preliminary Checkpoint Proposal, private GitHub repo (`LearnAI`), CI | **Done** |
-| **Stage 1** | Fetch LectureBank + Wikipedia, freeze leakage-tested splits (`seed=439`) | Next (Day 1) |
-| **Stages 2–3** | Unit-tested metrics + `B0` (Cosine) & `B1` (L2 Logistic Regression) on dev | Day 2 |
-| **Stage 4** | Dual-Node KG + HippoRAG PPR solver (`B2`) + standalone retrieval evaluation | Day 3 |
-| **Stage 5** | Cached LLM judge (`V1`, `V2`, `V3`), 50-pair cost pilot & dev comparison | Day 4 |
-| **Stage 6** | Single locked test run across all 6 methods + bootstrap CIs & McNemar | Day 5 |
-| **Stages 7–8** | 60-error audit + Streamlit Semantic Tree demo on MA439 notes | Day 6 |
-| **Stage 9** | Prompt-injection test, card audit, clean-clone verification & report assembly | Day 7 + Week 10 |
+| **Stage 1** | Fetch LectureBank + Wikipedia, freeze leakage-tested splits (`seed=439`) | Next |
+| **Stages 2–3** | Unit-tested metrics + `B0` (Cosine) & `B1` (L2 Logistic Regression) on dev | Planned |
+| **Stage 4** | Dual-Node KG + HippoRAG PPR solver (`B2`) + standalone retrieval evaluation | Planned |
+| **Stage 5** | Cached LLM judge (`V1`, `V2`, `V3`), 50-pair cost pilot & dev comparison | Planned |
+| **Stage 6** | Single locked test run across all 6 methods + bootstrap CIs & McNemar | Planned |
+| **Stages 7–8** | 60-error audit + Streamlit Semantic Tree demo on MA439 notes | Planned |
+| **Stage 9** | Prompt-injection test, card audit, clean-clone verification & report assembly | Planned |

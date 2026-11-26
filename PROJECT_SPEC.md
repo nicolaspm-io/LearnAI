@@ -1,7 +1,7 @@
 # LearnAI: Semantic Trees & HippoRAG Personalized PageRank for Prerequisite Prediction
 
 **Project specification for MA439 (A Mathematical Approach to Generative AI), LSE, Autumn 2026**
-Author: Nicolás Padilla Maier (solo, pending instructor approval) · GitHub: `nicolaspm-io/LearnAI` · Version: 3.0 (HippoRAG + Semantic Tree)
+Author: Nicolás Padilla Maier · GitHub: `nicolaspm-io/LearnAI` · Version: 3.0 (HippoRAG + Semantic Tree)
 
 > **Working principle:** This repository is built **part by part**. Every concept is understood on a small worked example before it is coded, and nothing enters the codebase or report that cannot be explained cleanly in the 10-minute presentation Q&A.
 
@@ -189,15 +189,15 @@ LearnAI/
 
 ---
 
-## 10. Seven-Day Execution Schedule
+## 10. Staged Execution Plan
 
-| Day | Stage | Focus | Done When |
-|---|---|---|---|
-| **Day 1 (Thu 26 Nov)** | 0 & 1 · Setup & Data | Submit preliminary proposal; fetch LectureBank & Wikipedia; freeze splits (`seed=439`) | Split leakage tests pass; `notes/01_data.md` written |
-| **Day 2 (Fri 27 Nov)** | 2 & 3 · Metrics, `B0`, `B1` | Hand-verified F1 & Direction metrics; `bge-small` embeddings; Cosine (`B0`) + L2 LogReg (`B1`) | Unit tests pass; `B0` & `B1` dev scores logged |
-| **Day 3 (Sat 28 Nov)** | 4 · HippoRAG KG & PPR (`B2`) | Build Dual-Node KG + power-iteration PPR; tune $\alpha$; score Flat vs. PPR retrieval alone | Retrieval table + `B2` dev score logged |
-| **Day 4 (Sun 29 Nov)** | 5 · LLM Judges (`V1`, `V2`, `V3`) | Cached Pydantic LLM client; 50-pair cost pilot; dev evaluation of `V1` vs. `V2` vs. `V3` | Dev comparison table + cost verified (<£10) |
-| **Day 5 (Mon 30 Nov)** | 6 · Locked Test Run & Stats | Freeze all configs; run locked test set **once**; bootstrap CIs + McNemar tests | `results/summary.csv` & `test_runs.log` complete |
-| **Day 6 (Tue 1 Dec)** | 7 & 8 · Error Analysis & Demo | Hand-code 60 errors (`V2` vs. `V3`); build Streamlit Semantic Tree demo on MA439 notes | Error table + working cached demo |
-| **Day 7 (Wed 2 Dec)** | 9 · Risks, Polish & Buffer | Prompt-injection test, 10-card audit, clean-clone reproducibility check | CI green; repo reproducible end-to-end |
-| **Thu 3 – Sun 6 Dec** | Report & Presentation | Assemble 3,000-word report, 500-word individual note, 20-min slides & rehearsal | All 5 deliverables ready for Week 11 |
+| Stage | Focus | Done When |
+|---|---|---|
+| **0 & 1 · Setup & Data** | Submit preliminary proposal; fetch LectureBank & Wikipedia; freeze splits (`seed=439`) | Split leakage tests pass; `notes/01_data.md` written |
+| **2 & 3 · Metrics, `B0`, `B1`** | Hand-verified F1 & Direction metrics; `bge-small` embeddings; Cosine (`B0`) + L2 LogReg (`B1`) | Unit tests pass; `B0` & `B1` dev scores logged |
+| **4 · HippoRAG KG & PPR (`B2`)** | Build Dual-Node KG + power-iteration PPR; tune $\alpha$; score Flat vs. PPR retrieval alone | Retrieval table + `B2` dev score logged |
+| **5 · LLM Judges (`V1`, `V2`, `V3`)** | Cached Pydantic LLM client; 50-pair cost pilot; dev evaluation of `V1` vs. `V2` vs. `V3` | Dev comparison table + cost verified (<£10) |
+| **6 · Locked Test Run & Stats** | Freeze all configs; run locked test set **once**; bootstrap CIs + McNemar tests | `results/summary.csv` & `test_runs.log` complete |
+| **7 & 8 · Error Analysis & Demo** | Hand-code 60 errors (`V2` vs. `V3`); build Streamlit Semantic Tree demo on MA439 notes | Error table + working cached demo |
+| **9 · Risks & Reproducibility** | Prompt-injection test, 10-card audit, clean-clone reproducibility check | CI green; repo reproducible end-to-end |
+| **10 · Report & Presentation** | Assemble 3,000-word report, 500-word individual note, 20-min slides & rehearsal | All 5 deliverables ready |

@@ -9,11 +9,11 @@ This guide breaks **LearnAI** into **8 small, self-contained parts**. Do them st
 
 ---
 
-## Part 0 — Environment & Preliminary Submission (Today)
+## Part 0 — Environment & Preliminary Submission
 
 **Goal:** Have a working Python environment, passing CI, and your preliminary checkpoint ready to send.
 
-1. Review [docs/PRELIMINARY_PROPOSAL.md](docs/PRELIMINARY_PROPOSAL.md) and email your instructors to confirm solo work + submit the preliminary checkpoint.
+1. Review [docs/PRELIMINARY_PROPOSAL.md](docs/PRELIMINARY_PROPOSAL.md) and submit the preliminary checkpoint.
 2. Set up your local virtual environment:
    ```bash
    cd LearnAI
