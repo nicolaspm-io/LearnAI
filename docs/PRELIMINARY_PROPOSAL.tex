@@ -1,0 +1,192 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[margin=2.1cm,top=2.3cm,bottom=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+% LSE-inspired crimson palette
+\definecolor{lsered}{HTML}{9E1B32}
+\definecolor{softbg}{HTML}{FAF7F7}
+\definecolor{mutedgray}{HTML}{555555}
+
+% Section formatting
+\titleformat{\section}{\large\bfseries\color{lsered}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{black}}{\thesubsection}{0.5em}{}
+\titlespacing*{\section}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{8pt}{3pt}
+
+% Header & Footer
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{mutedgray}A Mathematical Approach to Generative AI}
+\fancyhead[R]{\small\color{mutedgray}MA439 -- Autumn 2026}
+\fancyfoot[C]{\small\color{mutedgray}Page \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Compact lists
+\setlist[itemize]{leftmargin=1.4em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+
+% Framed callout box
+\newcommand{\calloutbox}[2]{%
+  \vspace{4pt}
+  \noindent\fcolorbox{lsered}{softbg}{%
+    \begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+      \vspace{3pt}
+      \textbf{\color{lsered}#1}\ #2
+      \vspace{3pt}
+    \end{minipage}%
+  }%
+  \vspace{5pt}
+}
+
+\begin{document}
+
+% Title Block
+\begin{center}
+  {\Large\bfseries A Mathematical Approach to Generative AI}\\[3pt]
+  {\normalsize London School of Economics and Political Science \quad$\cdot$\quad Department of Mathematics}\\[8pt]
+  {\LARGE\bfseries\color{lsered} LearnAI: Preliminary Project Proposal \& Checkpoint}\\[4pt]
+  {\large First-Principles Semantic Trees with HippoRAG (Personalized PageRank) vs.\ Flat RAG}\\[8pt]
+  {\small\textbf{Author:} Nicol\'as Padilla Maier \quad$\cdot$\quad \textbf{Repository:} \texttt{github.com/nicolaspm-io/LearnAI}}
+\end{center}
+\vspace{2pt}
+\noindent\rule{\linewidth}{0.6pt}
+\vspace{2pt}
+
+\calloutbox{Checkpoint Scope.}{This document presents the finalized problem formulation, philosophical motivation, empirical question, mathematical architecture, baseline ladder, frozen evaluation protocol, and risk framework for \textbf{LearnAI} prior to staged implementation.}
+
+% ============================================================
+\section{Problem Statement, Philosophy \& Ambition}
+
+When learners enter a demanding technical domain---such as generative AI, probability, or quantitative finance---the deepest hidden barrier is rarely access to text. It is \textbf{the orientation tax}: figuring out \emph{what} each concept actually depends on, \emph{which} ideas are genuine foundations (``roots'') versus surface details (``leaves''), and \emph{how} ideas across chapters connect.
+
+This problem sits at the heart of a long intellectual tradition:
+\begin{itemize}
+  \item \textbf{Ren\'e Descartes} (\emph{Principles of Philosophy}, 1644) pictured knowledge as a living tree---foundational roots supporting a unified trunk from which specialized branches grow.
+  \item \textbf{Elon Musk} popularized this as a \textbf{semantic tree}: secure the trunk and major branches before attempting to hang the leaves, or details have nothing to anchor to.
+  \item \textbf{Charlie Munger} (\emph{latticework of mental models}) and \textbf{Richard Feynman} (\emph{structural vs.\ nominal understanding}) argued that memorizing isolated terminology without dependency structure yields fragile knowledge that fails to transfer.
+\end{itemize}
+
+Most contemporary GenAI study tools intensify this problem rather than solving it. Acting as answer vending machines powered by flat vector search, they return polished, isolated explanations---handing learners ``leaves'' faster while leaving their underlying conceptual map fragmented.
+
+\textbf{Ambition.} LearnAI explores using modern graph-structured memory architectures (\textbf{HippoRAG / Knowledge Graphs}) as a \textbf{cognitive cartographer}: automatically curating a technical field from the ground up into a layered, inspectable semantic tree. By lowering the friction of structural orientation and surfacing cross-concept bridges, the goal is to make technical learning more efficient and help humans build deeper, more connected intelligence---spotting structural links across ideas that normally take years of unguided study to uncover.
+
+\textbf{Users \& Decision Stakes.} Primary users are self-directed students mastering dense technical material from first principles; secondary users are instructors auditing whether a syllabus respects conceptual dependencies. A curated tree is only as useful as its directed links: a false prerequisite wastes study time on unnecessary detours, while a missing or reversed prerequisite drops a learner into advanced material without its foundations, corrupting their mental model.
+
+% ============================================================
+\section{Genuine Empirical Question \& Scientific Tension}
+
+Automating a first-principles semantic tree rests on one core judgment: \emph{``Must a learner understand concept $A$ before concept $B$?''} At first glance, graph-based retrieval (\textbf{HippoRAG}) may look obviously superior to standard \textbf{Flat Vector RAG}. In reality, the outcome is genuinely uncertain because each method faces an opposite structural failure mode:
+\begin{itemize}
+  \item \textbf{Flat Vector RAG's failure mode --- Symmetric Tunnel Vision:} Cosine similarity is mathematically symmetric ($\cos(\mathbf{e}_A,\mathbf{e}_B) = \cos(\mathbf{e}_B,\mathbf{e}_A)$) and fetches isolated definitions of $A$ and $B$ independently, often missing the relational bridge explaining \emph{how} $B$ builds on $A$.
+  \item \textbf{HippoRAG's failure modes --- Hub Drift, Sibling Confusion \& Transitive Over-Expansion:} Random walks over a knowledge graph (Personalized PageRank) can drift toward high-degree hubs (\emph{Mathematics}, \emph{Algorithm}, \emph{Probability}), amplify co-occurring \textbf{sibling} concepts (\emph{Precision} vs.\ \emph{Recall}) that are related rather than dependent, or diffuse too many hops away---blurring distant transitive ancestors into \emph{direct} prerequisites and hurting precision.
+\end{itemize}
+
+\calloutbox{Primary Empirical Question.}{To build trustworthy first-principles semantic trees that help humans learn complex domains from the ground up, can an LLM accurately separate true directed prerequisites ($A \to B$) from mere topical similarity---and does graph-based HippoRAG retrieval (Personalized PageRank over a Concept--Passage Graph) improve prerequisite judgment over standard Flat Vector RAG under an identical LLM and context budget, or do hub drift and multi-hop over-expansion offset its structural advantage?}
+
+\textbf{Pre-registered Success Criteria (fixed on dev prior to the locked test run):}
+\begin{enumerate}
+  \item \textbf{Main controlled ablation (V3 vs.\ V2):} Compare HippoRAG PPR against Flat Vector RAG via paired \textbf{McNemar's test} ($p < 0.05$) and 95\% bootstrap confidence intervals on F1 and Direction Accuracy, alongside a dev ablation over the Markov restart rate $\alpha$.
+  \item \textbf{Grounding \& baseline checks:} Test whether retrieval grounding (V2/V3) beats zero-shot LLM judgment (V1) and all non-LLM baselines (B0, B1, B2).
+  \item \textbf{Separate retrieval evaluation:} Score retrieval independently ($\text{Recall@5} \ge 0.85$, MRR, bridge-passage hit rate, and hub-noise rate).
+  \item \textbf{Operational discipline \& honest reporting:} Keep total API spend under \pounds 10 via disk caching; report null, mixed, or precision--recall trade-off outcomes transparently and diagnose them mathematically.
+\end{enumerate}
+
+% ============================================================
+\section{Mathematical \& Architectural Design}
+
+\subsection{Dual-Node Concept--Passage Knowledge Graph (HippoRAG 2 Style)}
+We construct a lightweight heterogeneous graph $G = (V_C \cup V_P, E)$ linking Concept nodes $V_C$ and text-chunk nodes $V_P$ through three edge types:
+\begin{enumerate}
+  \item \textbf{Membership edges} ($V_C \leftrightarrow V_P$): connect each concept to chunks from its own article.
+  \item \textbf{Directed hyperlink/mention edges} ($p \in V_P \to c \in V_C$): connect a chunk inside topic $Y$ to concept $c$ whenever $Y$'s text cites or links to $c$ (encoding asymmetric dependency: advanced topics reference foundational roots far more often than the reverse).
+  \item \textbf{Synonymy edges} ($c_i \leftrightarrow c_j$): connect concept pairs with $\cos(\mathbf{e}_i,\mathbf{e}_j) > \tau_{\text{syn}}$.
+\end{enumerate}
+
+\subsection{Personalized PageRank (Markov Chain Diffusion)}
+Let $A \in \mathbb{R}^{|V|\times|V|}$ be the weighted adjacency matrix of $G$, $D_{ii} = \sum_j A_{ij}$ the out-degree matrix, and $P = D^{-1}A$ the row-stochastic transition matrix (dangling nodes teleport back to $\mathbf{s}$). For a query-seeded personalization vector $\mathbf{s}$ ($\|\mathbf{s}\|_1 = 1$) and restart probability $\alpha \in (0,1)$, the stationary distribution $\pi$ satisfies:
+\[
+  \pi = (1 - \alpha) P^T \pi + \alpha \mathbf{s}
+  \quad\Longleftrightarrow\quad
+  \pi = \alpha \bigl(I - (1 - \alpha) P^T\bigr)^{-1} \mathbf{s}.
+\]
+Solved via sparse power iteration in \texttt{scipy.sparse}/\texttt{numpy}, $\alpha$ directly controls expected walk length $(1-\alpha)/\alpha$, acting as an explicit mathematical knob over the \textbf{tunnel-vision vs.\ over-expansion trade-off}.
+
+\newpage
+\subsection{What Is Trained vs.\ Pre-Trained vs.\ Tuned (Flat RAG vs.\ HippoRAG)}
+LearnAI requires \textbf{no neural network training, no LLM fine-tuning, and no GPU}---everything runs reproducibly on a laptop CPU plus one compact, disk-cached LLM API:
+
+\vspace{3pt}
+\noindent\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Component} & \textbf{Training / Compute} & \textbf{Exact Model, Index Structure \& Tuned Parameters} \\
+\midrule
+Embeddings (B0, B1, V2, V3) & Frozen (local CPU, $\sim$30s) & \texttt{BAAI/bge-small-en-v1.5} (33M params, 384-dim) embeds 208 concept names and $\sim$2,000 Wikipedia chunks once into cached matrix $E \in \mathbb{R}^{N\times 384}$. Fallback: \texttt{bge-base-en-v1.5} if dev $\text{Recall@5} < 0.85$. \\[4pt]
+LLM Judge (V1, V2, V3) & Frozen (API, disk-cached) & One compact instruction-tuned LLM (e.g., \texttt{gpt-4o-mini}, \texttt{claude-haiku}, or \texttt{gemini-flash}) with identical prompt and Pydantic JSON schema across V1/V2/V3 ($<$\pounds 10 total). \\[4pt]
+Baseline B0 (Cosine) & No training (1 scalar tuned) & Computes $\cos(\mathbf{e}_A,\mathbf{e}_B)$ from frozen embeddings; tunes threshold $\tau$ on dev. Direction accuracy $= 0.50$ by mathematical symmetry. \\[4pt]
+Baseline B1 (L2 LogReg) & \textbf{Trained on train} ($\sim$0.5s CPU) & \textbf{The only trained model:} \texttt{scikit-learn} L2 Logistic Regression fit on $[\mathbf{e}_A, \mathbf{e}_B, \mathbf{e}_A - \mathbf{e}_B, \mathbf{e}_A \odot \mathbf{e}_B] \in \mathbb{R}^{1536}$; tunes regularization $C$ and threshold on dev. \\[4pt]
+Baseline B2 (Directed PPR) & No training (zero LLM calls) & Runs sparse PPR seeded at $B$ vs.\ $A$ to score $\pi_B(A) - \pi_A(B)$; tunes $\alpha$ and threshold on dev. Isolates pure Markov-chain graph signal. \\[4pt]
+Flat Vector RAG (V2) & No training (flat cosine index) & \textbf{Offline:} L2-normalized chunk matrix $E$ ($\sim$2,000 chunks, $\sim$300 tokens). \textbf{Online:} retrieves top-$k/2$ cosine chunks for $A$ and top-$k/2$ for $B$ ($k$ total, deduplicated) $\to$ frozen LLM judge. \textbf{Tuned on dev:} $k \in \{4,6\}$ and prompt wording. \\[4pt]
+\textbf{HippoRAG PPR (V3)} & No training (sparse graph, \pounds 0 index cost) & \textbf{Offline:} builds sparse \texttt{scipy.sparse} graph $G=(V_C\cup V_P, E)$ over the same $\sim$2,000 chunks + Wikipedia hyperlinks + synonymy edges, normalized to $P=D^{-1}A$ ($\sim$5s CPU). \textbf{Online:} seeds $\mathbf{s}$ on $\{A,B\}$, runs 30--50 power iterations ($\sim$20\,ms CPU), ranks passage nodes $p\in V_P$ by $\pi_p$, and feeds the \textbf{exact same $k$-chunk budget} to the \textbf{identical frozen LLM judge} as V2. \textbf{Tuned on dev:} $\alpha \in \{0.15, 0.30, 0.50\}$, $\tau_{\text{syn}} \in \{0.75, 0.80, 0.85\}$, edge weights. \\
+\bottomrule
+\end{tabularx}
+\vspace{4pt}
+
+\subsection{End-to-End Application Demo: Glass-Box Semantic Tree (Streamlit)}
+Applying the winning judge to MA439 lecture notes (stored locally and gitignored) plus an optional open-license sample, a Streamlit app extracts concepts, predicts prerequisite links, breaks cycles transparently via a minimum-confidence heuristic, and arranges any target concept into \textbf{Descartes/Musk topological layers}:
+\begin{itemize}
+  \item \textbf{Layer 0 (Roots / Course Foundations):} Concepts requiring nothing else in the notes, with transparent scope labeling for external assumed prerequisites.
+  \item \textbf{Intermediate Layers (Trunk \& Branches):} Ordered building blocks leading up to the chosen target leaf.
+  \item \textbf{Glass-Box Inspection:} Every arrow displays confidence, a Flat-vs-HippoRAG evidence comparison, and exact source chunks; clicking any node opens a concise, page-cited \textbf{First-Principles Card} (\emph{what it is at its simplest}, \emph{why it exists}, \emph{what it is built from}).
+\end{itemize}
+
+\newpage
+% ============================================================
+\section{Data \& Frozen Evaluation Protocol}
+
+\begin{itemize}
+  \item \textbf{Labeled Benchmark:} \textbf{LectureBank NLP} (Li et al., AAAI 2019; \texttt{Yale-LILY/LectureBank}), containing 208 NLP/AI concepts and $\sim$42,750 human-labeled prerequisite pairs ($\sim$2.2\% natural positives). Fetched lawfully by script; raw files are never committed.
+  \item \textbf{Retrieval \& Graph Corpus:} The 208 linked \textbf{Wikipedia articles} (CC BY-SA), fetched via the Wikipedia API (both chunked text and internal hyperlinks between the 208 concept pages).
+  \item \textbf{Frozen Splits (\texttt{seed = 439}):}
+    \begin{itemize}
+      \item \textbf{Locked Test Set (1,200 pairs):} 300 positives + \textbf{300 reversed positives} ($B \to A$, directly testing directionality) + 600 random negatives. Strictly untouched until all prompts, thresholds, $k$, and $\alpha$ are frozen.
+      \item \textbf{Dev Set (400 pairs):} Same 1:1:2 structure for hyperparameter tuning and $\alpha$ ablation.
+      \item \textbf{Train Set:} Remaining pairs, used \emph{exclusively} to fit B1.
+    \end{itemize}
+  \item \textbf{Leakage \& Known Limitations:} Zero unordered-pair $\{A,B\}$ overlap across splits (enforced by automated unit tests). We explicitly document $\sim$24 bidirectional noisy annotations (excluded from direction accuracy), pair-level concept overlap, prevalence calibration (25\% test vs.\ 2.2\% natural via Bayes' rule), and potential LLM pretraining contamination.
+\end{itemize}
+
+% ============================================================
+\section{Evaluation Metrics \& Error Analysis Plan}
+
+\begin{itemize}
+  \item \textbf{Retrieval Metrics (scored independently of the LLM):} $\text{Recall@}1/3/5$, MRR, \textbf{bridge-passage hit rate} (share of positive pairs whose top-$k$ chunks explicitly connect $A$ and $B$), and \textbf{hub-drift rate} (share of chunks pulled from unrelated high-degree hubs), comparing Flat Cosine vs.\ HippoRAG PPR.
+  \item \textbf{End-to-End Metrics:} Precision, Recall, F1 (positive class), \textbf{Direction Accuracy}, PR-AUC, 95\% bootstrap CIs (1,000 resamples), paired \textbf{McNemar's test}, plus operational metrics (tokens, \pounds/pair, p50/p95 latency).
+  \item \textbf{Error Analysis:} Hand-code \textbf{60 test errors} into six categories (\emph{sibling/related-not-prerequisite, direction reversed, transitive/too-distant, label noise, concept ambiguity, retrieval miss/hub drift}) and contrast how the failure profile shifts between V2 (Flat RAG) and V3 (HippoRAG PPR).
+\end{itemize}
+
+% ============================================================
+\section{Risk Analysis \& Responsible AI (Including Epistemic Risk)}
+
+\begin{itemize}
+  \item \textbf{Epistemic Risk --- Cognitive Homogenization (``Thinking Like the Machine''):} The deepest philosophical trade-off of automated curriculum curation is that struggling to map concepts oneself is partly how human thinkers develop \emph{original} mental models and unconventional cross-disciplinary insights. Delegating map-making to AI accelerates efficiency, but risks locking learners into the machine's (and Wikipedia's / mainstream curriculum's) single canonical ontology---so human thought quietly converges toward how the machine structures knowledge. \textbf{Mitigation:} LearnAI is built as a \textbf{glass-box scaffold, not an oracle}: exposing confidence, alternative paths, broken cycles, and raw source chunks so learners actively interrogate and reshape the tree.
+  \item \textbf{Reliability \& Hallucination:} Ground every rationale in retrieved chunk IDs and page citations; manually audit 10 generated demo cards against exact source pages and report the faithfulness rate.
+  \item \textbf{Privacy \& Copyright:} Keep course notes local and gitignored; clearly disclose which text chunks are sent to external APIs (and document a local-model alternative); distribute lawful fetch scripts rather than redistributing LectureBank, Wikipedia, or copyrighted PDFs.
+  \item \textbf{Security (Prompt Injection):} Isolate retrieved text strictly as untrusted data with Pydantic JSON schema validation, verified by an automated prompt-injection test simulating malicious instructions embedded in an uploaded PDF.
+  \item \textbf{Bias, Misuse \& Governance:} Acknowledge English/Western curriculum framing; warn against uncritical instructor automation or student shortcutting; enforce a hard \pounds 10 API budget cap, deterministic disk caching, and full provenance logging (git hash, model ID, seed, timestamp).
+\end{itemize}
+
+\end{document}
