@@ -57,7 +57,21 @@ Let $P = D^{-1}A$ be the row-stochastic transition matrix of $G$ and $\mathbf{s}
 $$\pi = (1 - \alpha) P^T \pi + \alpha \mathbf{s} \quad \Longleftrightarrow \quad \pi = \alpha \left(I - (1 - \alpha) P^T\right)^{-1} \mathbf{s}$$
 Solved via power iteration in `scipy.sparse`/`numpy`, $\alpha$ provides an explicit mathematical knob over the **tunnel-vision vs. over-expansion trade-off**: high $\alpha$ stays tight around direct definitions; low $\alpha$ diffuses deeper along multi-hop concept chains.
 
-### 3.3 Six-Method Controlled Evaluation Ladder
+### 3.3 What Is Trained vs. Pre-Trained vs. Tuned (Flat RAG vs. HippoRAG Breakdown)
+
+A key design principle of LearnAI is **modest, reproducible compute on a standard laptop CPU—no neural network training, no LLM fine-tuning, and no GPU required.** Every model and hyperparameter role is explicit:
+
+| Component | Training / Compute | Exact Model, Data Structure & Tuned Parameters |
+|---|---|---|
+| **Embeddings (`B0`, `B1`, `V2`, `V3`)** | **Frozen (pre-trained, local CPU)** | `BAAI/bge-small-en-v1.5` (33M params, 384-dim) encodes all 208 concept names and ~2,000 Wikipedia chunks once (~30s on CPU) into a cached `numpy` matrix $E \in \mathbb{R}^{N \times 384}$. Fallback: `bge-base-en-v1.5` if dev `Recall@5 < 0.85`. |
+| **LLM Judge (`V1`, `V2`, `V3`)** | **Frozen (API, disk-cached)** | One compact instruction-tuned LLM (e.g., `gpt-4o-mini`, `claude-haiku`, or `gemini-flash`) with an identical prompt and strict Pydantic JSON schema across `V1`/`V2`/`V3`. Every response is cached to disk (<£10 total budget). |
+| **Baseline `B0` (Cosine)** | **No training** (1 scalar tuned on `dev`) | Computes $\cos(\mathbf{e}_A, \mathbf{e}_B)$ from frozen embeddings; tunes decision threshold $\tau$ on `dev`. |
+| **Baseline `B1` (L2 LogReg)** | **Trained on `train` (~0.5s CPU)** | **The only trained model in the project:** `scikit-learn` L2-regularized Logistic Regression fit on $[\mathbf{e}_A, \mathbf{e}_B, \mathbf{e}_A - \mathbf{e}_B, \mathbf{e}_A \odot \mathbf{e}_B] \in \mathbb{R}^{1536}$; tunes regularization $C$ and threshold on `dev`. |
+| **Baseline `B2` (Directed PPR)** | **No training** (zero LLM calls) | Runs sparse PPR seeded at $B$ vs. seeded at $A$ to compute $\pi_B(A) - \pi_A(B)$; tunes $\alpha$ and threshold on `dev`. |
+| **Flat Vector RAG (`V2`)** | **No training** (exact matrix index) | **Offline:** L2-normalized chunk matrix $E \in \mathbb{R}^{N \times 384}$ (~2,000 chunks, ~300 tokens each). **Online:** retrieves top-$k/2$ cosine-nearest chunks for $A$ and top-$k/2$ for $B$ ($k$ total, deduplicated) and passes them to the frozen LLM judge. **Tuned on `dev`:** chunk budget $k \in \{4, 6\}$ and prompt wording. |
+| **HippoRAG PPR (`V3`)** | **No training** (sparse graph + linear algebra, £0 indexing cost) | **Offline:** builds sparse `scipy.sparse` Concept–Passage graph $G = (V_C \cup V_P, E)$ from the same ~2,000 chunks + Wikipedia hyperlinks + synonymy edges, normalized to $P = D^{-1}A$ (~5s CPU). **Online:** seeds $\mathbf{s}$ on $\{A, B\}$, runs ~30–50 power iterations of $\pi = (1-\alpha)P^T\pi + \alpha\mathbf{s}$ (~20 ms CPU), ranks passage nodes $p \in V_P$ by $\pi_p$, and feeds the **exact same $k$-chunk budget** to the **exact same frozen LLM judge** as `V2`. **Tuned on `dev`:** restart rate $\alpha \in \{0.15, 0.30, 0.50\}$, synonymy cutoff $\tau_{\text{syn}} \in \{0.75, 0.80, 0.85\}$, and edge weights. |
+
+### 3.4 Six-Method Controlled Evaluation Ladder
 
 | ID | Method | Role in the Scientific Story |
 |---|---|---|
@@ -68,7 +82,7 @@ Solved via power iteration in `scipy.sparse`/`numpy`, $\alpha$ provides an expli
 | **V2** | `V1` + top-$k$ chunks from **Flat Vector RAG** | Standard dense RAG comparator |
 | **V3** | **`V1` + top-$k$ chunks from HippoRAG PPR** *(identical LLM, prompt & $k$ as `V2`)* | **Main controlled ablation** testing whether graph-diffusion memory beats flat retrieval |
 
-### 3.4 End-to-End Application Demo: Glass-Box Semantic Tree (Streamlit)
+### 3.5 End-to-End Application Demo: Glass-Box Semantic Tree (Streamlit)
 Applying the winning judge to MA439 lecture notes (kept local and gitignored) plus an optional open-license sample, a Streamlit app extracts concepts, predicts prerequisite links, breaks cycles transparently via a minimum-confidence heuristic, and arranges any target concept into **Descartes/Musk topological layers**:
 - **Layer 0 (Roots / Course Foundations):** Concepts requiring nothing else in the notes (with clear scope labeling for external assumed prerequisites).
 - **Intermediate Layers (Trunk & Branches):** Ordered building blocks leading to the target leaf.
@@ -103,18 +117,3 @@ Applying the winning judge to MA439 lecture notes (kept local and gitignored) pl
 - **Privacy & Copyright:** Lecture notes stay local and gitignored; clearly disclose what text chunks are sent to external APIs (and document a local-model alternative); ship lawful fetch scripts rather than redistributing LectureBank, Wikipedia, or copyrighted PDFs.
 - **Security (Prompt Injection):** Isolate retrieved text strictly as untrusted data with Pydantic JSON schema validation, verified by an automated prompt-injection test simulating malicious instructions embedded in an uploaded PDF.
 - **Bias, Misuse & Governance:** Acknowledge English/Western curriculum bias; warn against uncritical instructor automation or student shortcutting; enforce a hard £10 API budget cap, deterministic disk cache, and full run provenance logging.
-
----
-
-## 7. Staged Build Plan (Current Status)
-
-| Stage | Deliverable | Status |
-|---|---|---|
-| **Stage 0** | Spec, Preliminary Checkpoint Proposal, private GitHub repo (`LearnAI`), CI | **Done** |
-| **Stage 1** | Fetch LectureBank + Wikipedia (text & hyperlinks), freeze leakage-tested splits (`seed=439`) | Next |
-| **Stages 2–3** | Unit-tested metrics + `B0` (Cosine) & `B1` (L2 Logistic Regression) on dev | Planned |
-| **Stage 4** | Dual-Node KG + HippoRAG PPR solver (`B2`), $\alpha$ hop-depth ablation & standalone retrieval evaluation | Planned |
-| **Stage 5** | Cached LLM judge (`V1`, `V2`, `V3`), 50-pair cost pilot & dev comparison | Planned |
-| **Stage 6** | Single locked test run across all 6 methods + bootstrap CIs & McNemar | Planned |
-| **Stages 7–8** | 60-error audit (`V2` vs. `V3` failure-mode shift) + Streamlit Glass-Box Semantic Tree demo | Planned |
-| **Stage 9** | Prompt-injection test, 10-card faithfulness audit, clean-clone verification & report assembly | Planned |

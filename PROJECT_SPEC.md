@@ -95,7 +95,24 @@ $$\pi = (1 - \alpha) P^T \pi + \alpha \mathbf{s} \quad \Longleftrightarrow \quad
 Computed via power iteration $\pi^{(t+1)} = (1 - \alpha) P^T \pi^{(t)} + \alpha \mathbf{s}$ until $\|\pi^{(t+1)} - \pi^{(t)}\|_1 < 10^{-8}$.
 - **Mathematical role of $\alpha$:** Since expected walk length before restart is $(1 - \alpha)/\alpha$, tuning $\alpha \in \{0.15, 0.30, 0.50\}$ directly controls the trade-off between **local precision** (high $\alpha$, close to Flat RAG) and **multi-hop reach** (low $\alpha$, risking hub drift and transitive over-expansion).
 
-### 5.3 Progressive Method Comparison
+### 5.3 What Is Trained vs. Pre-Trained vs. Tuned (Flat RAG vs. HippoRAG)
+
+**No neural network training, no LLM fine-tuning, and no GPU are used anywhere in LearnAI.** Everything runs on a standard laptop CPU plus a compact cached LLM API:
+
+- **Trained (only 1 model — `B1`):** `scikit-learn` L2-regularized Logistic Regression fit on `train` pair features $[\mathbf{e}_A, \mathbf{e}_B, \mathbf{e}_A - \mathbf{e}_B, \mathbf{e}_A \odot \mathbf{e}_B] \in \mathbb{R}^{1536}$ (~0.5 seconds on CPU).
+- **Pre-trained & Frozen:**
+  - **Embeddings:** `BAAI/bge-small-en-v1.5` (33M params, 384-dim, local CPU) embeds the 208 concept names and ~2,000 Wikipedia chunks once (~30s) into a cached `numpy` matrix $E \in \mathbb{R}^{N \times 384}$. *(Fallback: `BAAI/bge-base-en-v1.5` if dev `Recall@5 < 0.85`.)*
+  - **LLM Judge (`V1`, `V2`, `V3`):** One compact instruction-tuned LLM (e.g., `gpt-4o-mini`, `claude-haiku`, or `gemini-flash`) with disk response caching (<£10 total).
+- **Flat Vector RAG (`V2`) — No Training:**
+  - *Index:* L2-normalized chunk embedding matrix $E \in \mathbb{R}^{N \times 384}$ (exact cosine nearest-neighbour search).
+  - *Query:* Retrieve top-$k/2$ chunks nearest to $A$ and top-$k/2$ nearest to $B$ (deduplicated to $k$ total), passed to the frozen LLM judge.
+  - *Tuned on `dev`:* $k \in \{4, 6\}$ and prompt format.
+- **HippoRAG PPR (`V3`) — No Training (£0 Indexing Cost):**
+  - *Index:* Sparse `scipy.sparse` Concept–Passage graph $G = (V_C \cup V_P, E)$ over the exact same ~2,000 chunks + Wikipedia internal hyperlinks + synonymy edges, normalized to $P = D^{-1}A$ (~5s on CPU).
+  - *Query:* Seed personalization vector $\mathbf{s}$ on $\{A, B\}$, solve $\pi = (1 - \alpha)P^T\pi + \alpha\mathbf{s}$ via ~30–50 sparse power iterations (~20 ms on CPU), take the top-$k$ highest-scoring passage nodes $p \in V_P$ (**identical $k$-chunk budget as `V2`**), and pass them to the **identical frozen LLM judge**.
+  - *Tuned on `dev`:* Restart rate $\alpha \in \{0.15, 0.30, 0.50\}$, synonymy cutoff $\tau_{\text{syn}} \in \{0.75, 0.80, 0.85\}$, and mention-vs-membership edge weights.
+
+### 5.4 Progressive Method Comparison
 
 | ID | Method | What It Tests | Key Mathematical Idea |
 |---|---|---|---|
@@ -195,18 +212,3 @@ LearnAI/
 ├── results/                     # metrics.json, summary.csv, predictions.jsonl
 └── tests/                       # Unit tests (splits, metrics, PPR, security)
 ```
-
----
-
-## 10. Staged Execution Plan
-
-| Stage | Focus | Done When |
-|---|---|---|
-| **0 & 1 · Setup & Data** | Submit preliminary proposal; fetch LectureBank & Wikipedia (text + links); freeze splits (`seed=439`) | Split leakage tests pass; `notes/01_data.md` written |
-| **2 & 3 · Metrics, `B0`, `B1`** | Hand-verified F1 & Direction metrics; `bge-small` embeddings; Cosine (`B0`) + L2 LogReg (`B1`) | Unit tests pass; `B0` & `B1` dev scores logged |
-| **4 · HippoRAG KG & PPR (`B2`)** | Build Dual-Node KG + power-iteration PPR; ablate $\alpha$; score Flat vs. PPR retrieval (bridge vs. hub noise) | Retrieval table + `B2` dev score logged |
-| **5 · LLM Judges (`V1`, `V2`, `V3`)** | Cached Pydantic LLM client; 50-pair cost pilot; dev evaluation of `V1` vs. `V2` vs. `V3` | Dev comparison table + cost verified (<£10) |
-| **6 · Locked Test Run & Stats** | Freeze all configs; run locked test set **once**; bootstrap CIs + McNemar tests | `results/summary.csv` & `test_runs.log` complete |
-| **7 & 8 · Error Analysis & Demo** | Hand-code 60 errors (`V2` vs. `V3` failure shift); build Streamlit Glass-Box Semantic Tree demo | Error table + working cached demo |
-| **9 · Risks & Reproducibility** | Prompt-injection test, 10-card faithfulness audit, clean-clone reproducibility check | CI green; repo reproducible end-to-end |
-| **10 · Report & Presentation** | Assemble 3,000-word report, 500-word individual note, 20-min slides & rehearsal | All 5 deliverables ready |
