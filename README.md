@@ -1,14 +1,20 @@
 # LearnAI
 
-**Building First-Principles Semantic Trees with HippoRAG (Personalized PageRank) vs. Flat RAG**
+**First-Principles Semantic Trees with HippoRAG (Personalized PageRank) vs. Flat RAG**
 
 Capstone project for **MA439: A Mathematical Approach to Generative AI** (London School of Economics, Department of Mathematics, Autumn 2026).
 
-## What This Project Asks
+## Motivation & Ambition
 
-Inspired by René Descartes' *Tree of Philosophy* and Elon Musk's *Semantic Tree*, **LearnAI** investigates a concrete empirical question:
+When mastering a complex technical field, the biggest hidden cost is **the orientation tax**—figuring out what each concept rests on, which ideas are foundational roots versus surface leaves, and how concepts connect. Inspired by René Descartes' *Tree of Philosophy*, Elon Musk's *Semantic Tree*, Charlie Munger's *latticework of mental models*, and Richard Feynman's *structural understanding*, **LearnAI** explores using graph-structured memory (**HippoRAG**) as a transparent **cognitive cartographer**: automatically curating a subject from the ground up so learners build deeper, better-connected understanding faster—while confronting the epistemic risk of *cognitive homogenization* ("thinking like the machine").
 
-> **Can an LLM accurately judge directed prerequisite relations ($A$ must be understood before $B$) to build a layered first-principles study map—and does graph-based HippoRAG retrieval (Personalized PageRank over a Concept–Passage Knowledge Graph) outperform standard Flat Vector RAG under the exact same LLM and token budget?**
+## The Empirical Question (and Why It Isn't Obvious)
+
+> **To build trustworthy first-principles semantic trees, can an LLM accurately separate true directed prerequisites ($A \to B$) from mere topical similarity—and does graph-based HippoRAG retrieval (Personalized PageRank over a Concept–Passage Graph) outperform Flat Vector RAG under an identical LLM and context budget, or do graph hub bias and multi-hop over-expansion offset its structural advantage?**
+
+- **Flat Vector RAG (`V2`)** risks *symmetric tunnel vision* (retrieving isolated definitions of $A$ and $B$ while missing how $B$ depends on $A$).
+- **HippoRAG PPR (`V3`)** risks *hub drift, sibling confusion, and transitive over-expansion* (random walks pulling generic hubs or multi-hop ancestors into direct prerequisite judgments).
+- The Markov restart parameter $\alpha$ directly governs that trade-off.
 
 ## Method Ladder
 
@@ -23,9 +29,9 @@ Inspired by René Descartes' *Tree of Philosophy* and Elon Musk's *Semantic Tree
 
 ## Key Documents
 
-- [PROJECT_SPEC.md](PROJECT_SPEC.md) — Full mathematical, experimental, and risk specification.
+- [PROJECT_SPEC.md](PROJECT_SPEC.md) — Full philosophical, mathematical, experimental, and risk specification.
 - [GUIDE.md](GUIDE.md) — Step-by-step, part-by-part learning and build instructions.
-- [docs/PRELIMINARY_PROPOSAL.md](docs/PRELIMINARY_PROPOSAL.md) — Week 8 preliminary checkpoint submission.
+- [docs/PRELIMINARY_PROPOSAL.md](docs/PRELIMINARY_PROPOSAL.md) — Preliminary project checkpoint submission.
 
 ## Quickstart
 

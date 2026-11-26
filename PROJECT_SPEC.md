@@ -1,23 +1,30 @@
-# LearnAI: Semantic Trees & HippoRAG Personalized PageRank for Prerequisite Prediction
+# LearnAI: First-Principles Semantic Trees & HippoRAG Personalized PageRank for Prerequisite Prediction
 
-**Project specification for MA439 (A Mathematical Approach to Generative AI), LSE, Autumn 2026**
-Author: Nicolás Padilla Maier · GitHub: `nicolaspm-io/LearnAI` · Version: 3.0 (HippoRAG + Semantic Tree)
+**Project specification for MA439 (A Mathematical Approach to Generative AI), LSE, Autumn 2026**  
+Author: Nicolás Padilla Maier · GitHub: `nicolaspm-io/LearnAI` · Version: 3.1 (Cognitive Cartography + HippoRAG Scientific Tension)
 
 > **Working principle:** This repository is built **part by part**. Every concept is understood on a small worked example before it is coded, and nothing enters the codebase or report that cannot be explained cleanly in the 10-minute presentation Q&A.
 
 ---
 
-## 1. Empirical Question & Motivation
+## 1. Story, Philosophy & Empirical Question
 
-**Philosophical & Applied Motivation:**
-René Descartes (*Principles of Philosophy*, 1644) compared knowledge to a tree—roots (foundational principles), trunk (core laws), and branches (applied fields). Elon Musk popularized the same idea for technical learning as a **semantic tree**: consolidate the trunk and big branches before trying to hang the leaves. Learners starting a technical subject rarely know which concepts are true foundations and which depend on prior ideas.
+### 1.1 The Problem: The Orientation Tax
+When learners enter a complex technical field, the hardest barrier is rarely finding raw text—it is **structural orientation**: figuring out *what* each idea actually depends on, *which* concepts are roots versus surface leaves, and *how* distant topics connect. René Descartes (*Principles of Philosophy*, 1644), Elon Musk (*semantic tree*), Charlie Munger (*latticework of mental models*), and Richard Feynman (*structural vs. nominal understanding*) all converge on one principle: deep understanding requires building upward from foundational roots rather than memorizing disconnected leaves.
+
+Most current AI study tools act as answer vending machines powered by flat vector search—accelerating isolated answers while leaving the learner's mental map fragmented. **LearnAI's ambition** is to apply graph-structured memory (**HippoRAG / Knowledge Graphs**) as a **cognitive cartographer**: automatically curating the root-to-leaf architecture of a subject so learners remove the orientation bottleneck, learn more efficiently, and spot deeper cross-concept connections.
+
+### 1.2 Why the Empirical Question Is Genuinely Non-Obvious
+Curating a first-principles semantic tree depends on trusting every directed prerequisite link ($A \to B$). Comparing **Flat Vector RAG (`V2`)** against **HippoRAG Personalized PageRank (`V3`)** is *not* a foregone conclusion—each architecture faces a distinct mathematical failure mode:
+- **Flat Vector RAG (`V2`) $\to$ *Symmetric Tunnel Vision*:** Cosine similarity is symmetric ($\cos(\mathbf{e}_A, \mathbf{e}_B) = \cos(\mathbf{e}_B, \mathbf{e}_A)$) and fetches isolated definitions of $A$ and $B$, missing relational passages explaining how $B$ builds on $A$.
+- **HippoRAG PPR (`V3`) $\to$ *Hub Drift, Sibling Confusion, & Transitive Over-Expansion*:** Random walks over a knowledge graph can drift toward high-degree hubs (*Mathematics*, *Algorithm*, *Probability*), amplify co-occurring **sibling** concepts that are related but not prerequisites, or diffuse multiple hops away—blurring distant transitive ancestors into *direct* prerequisites and lowering precision.
 
 **Primary Empirical Question:**
-> **Can a large language model reliably judge directed prerequisite relations ("must a learner understand concept $A$ before concept $B$?") to construct a first-principles semantic tree—and does graph-based HippoRAG retrieval (Personalized PageRank over a Concept–Passage Knowledge Graph) significantly outperform standard flat vector RAG under an identical LLM and context budget?**
+> **To build trustworthy first-principles semantic trees that help humans learn complex domains from the ground up, can an LLM accurately separate true directed prerequisites ($A \to B$) from mere topical similarity—and does graph-based HippoRAG retrieval (Personalized PageRank over a Concept–Passage Graph) improve prerequisite judgment over standard Flat Vector RAG under an identical LLM and context budget, or do hub drift and multi-hop over-expansion offset its structural advantage?**
 
 **Sub-questions:**
-1. *Why flat similarity is not enough:* How well do symmetric embeddings (`B0`), supervised asymmetric features (`B1`), and a pure Markov-chain directed Personalized PageRank score (`B2`, zero LLM calls) perform on prerequisite prediction and directionality?
-2. *Does grounding help, and does graph structure help more?* Holding the LLM, prompt, JSON schema, and retrieved chunk budget $k$ fixed, how do Zero-Shot (`V1`), Flat Vector RAG (`V2`), and HippoRAG Personalized PageRank (`V3`) compare on both **retrieval** and **end-to-end prediction**?
+1. *Structural baselines:* How well do symmetric embeddings (`B0`), supervised asymmetric pair features (`B1`), and a pure Markov-chain directed Personalized PageRank score (`B2`, zero LLM calls) perform on F1 and directionality?
+2. *The hop-depth trade-off:* How does tuning the Markov restart rate $\alpha$ govern the balance between flat tunnel vision and multi-hop hub/transitive drift—both on standalone retrieval and on end-to-end LLM judgment?
 
 ---
 
@@ -25,25 +32,24 @@ René Descartes (*Principles of Philosophy*, 1644) compared knowledge to a tree�
 
 1. **MA439 Mark (50% of the course):** Satisfy all 8 compulsory brief components—problem formulation, mathematical justification, credible baselines, frozen test set, separate retrieval & generation metrics, controlled one-component ablation, 60-error audit, and risk analysis.
 2. **Deep Understanding:** Every equation and module is clear enough to defend live in Q&A and reinforces January written exam topics (embeddings, cosine similarity, logistic regression, cross-entropy, Markov chains/PPR, RAG).
-3. **Clean Portfolio Artifact:** Reproducible, tested, lightweight Python repository on GitHub (`LearnAI`), without bloated frameworks.
+3. **Clean Portfolio Artifact:** Reproducible, tested, framework-free Python repository on GitHub (`LearnAI`).
 
 ---
 
 ## 3. Problem Formulation (Brief Component 1)
 
 - **Users:** Self-directed students starting a technical subject; secondary users: instructors auditing syllabus prerequisite ordering.
-- **Task:** Given an ordered pair of concepts $(A, B)$, predict $y \in \{0, 1\}$ indicating whether understanding $A$ is a prerequisite for understanding $B$; then assemble predicted edges into a layered directed acyclic graph (DAG) from roots (Layer 0) to target leaf.
-- **Decision context:** A false positive forces unnecessary detour study; a false negative drops a learner into an advanced topic without its foundations.
-- **Scope:** English technical concepts; NLP/AI prerequisite evaluation on LectureBank; live demonstration on MA439 lecture notes (closed-world foundations within the notes, with optional labeling of external assumed roots).
+- **Task:** Given an ordered pair of concepts $(A, B)$, predict $y \in \{0, 1\}$ indicating whether understanding $A$ is a direct prerequisite for understanding $B$; then assemble predicted edges into a layered directed acyclic graph (DAG) from roots (Layer 0) to target leaf.
+- **Decision context:** A false positive forces unnecessary detour study; a false negative drops a learner into an advanced topic without its foundations, corrupting their mental model.
+- **Scope:** English technical concepts; NLP/AI prerequisite evaluation on LectureBank; live demonstration on MA439 lecture notes (closed-world foundations within the notes, with transparent labeling of external assumed roots).
 - **Out of scope:** Measuring human learning gains (requires a longitudinal user study and ethics approval).
 - **Pre-registered success criteria (fixed on dev before touching test):**
-  1. `V3` (HippoRAG PPR) vs. `V2` (Flat RAG) evaluated via McNemar's test ($p < 0.05$) and 95% bootstrap CIs (**main controlled comparison**).
-  2. `V2` / `V3` vs. `V1` (Zero-Shot LLM) to isolate the value of retrieval grounding.
-  3. Best LLM+RAG variant beats all non-LLM baselines (`B0`, `B1`, `B2`) on test F1.
-  4. Direction accuracy reported for every method (`B0` = 0.50 by mathematical construction).
-  5. Retrieval evaluated separately: target `Recall@5 >= 0.85` on the Wikipedia chunk pool.
-  6. Total LLM API spend strictly under **£10** (all responses cached on disk).
-  7. Honest reporting: a null or modest difference between `V3` and `V2` is reported transparently and diagnosed via error analysis.
+  1. `V3` (HippoRAG PPR) vs. `V2` (Flat RAG) evaluated via paired McNemar's test ($p < 0.05$) and 95% bootstrap CIs (**main controlled comparison**), alongside dev ablation of $\alpha \in \{0.15, 0.30, 0.50\}$.
+  2. `V2` / `V3` vs. `V1` (Zero-Shot LLM) to isolate the effect of retrieval grounding.
+  3. Best LLM+RAG variant compared against all non-LLM baselines (`B0`, `B1`, `B2`) on test F1 and Direction Accuracy (`B0` = 0.50 by construction).
+  4. Retrieval evaluated independently: target `Recall@5 >= 0.85`, plus bridge-passage hit rate and hub-noise diagnostics.
+  5. Total LLM API spend strictly under **£10** (all responses cached on disk).
+  6. Honest reporting: any win, tie, or precision-recall trade-off between `V3` and `V2` is reported transparently and diagnosed via error analysis.
 
 ---
 
@@ -83,11 +89,11 @@ Let $G = (V, E)$ be a heterogeneous graph with $V = V_C \cup V_P$, where $V_C$ a
 2. **Directed hyperlink/mention edges** ($p \in V_P \to c \in V_C$): if chunk $p$ (inside article $Y$) links to or mentions concept $c$, add a directed edge $p \to c$. This encodes *conceptual dependency*: advanced articles cite foundational concepts far more often than the reverse.
 3. **Synonymy edges** ($c_i \leftrightarrow c_j$): connect concept pairs whose normalized embedding cosine similarity exceeds $\tau_{\text{syn}}$ (tuned on dev), matching HippoRAG's associative shortcut links.
 
-### 5.2 Personalized PageRank (Markov Chain Diffusion)
+### 5.2 Personalized PageRank (Markov Chain Diffusion & Hop-Depth Control)
 Given weighted adjacency matrix $A \in \mathbb{R}^{|V| \times |V|}$ and out-degree matrix $D_{ii} = \sum_j A_{ij}$, define the row-stochastic transition matrix $P = D^{-1}A$ (dangling nodes teleport back to $\mathbf{s}$). For a query-dependent personalization vector $\mathbf{s} \in \mathbb{R}^{|V|}$ ($\|\mathbf{s}\|_1 = 1$) and restart probability $\alpha \in (0, 1)$, the stationary distribution $\pi$ solves:
 $$\pi = (1 - \alpha) P^T \pi + \alpha \mathbf{s} \quad \Longleftrightarrow \quad \pi = \alpha \left(I - (1 - \alpha) P^T\right)^{-1} \mathbf{s}$$
 Computed via power iteration $\pi^{(t+1)} = (1 - \alpha) P^T \pi^{(t)} + \alpha \mathbf{s}$ until $\|\pi^{(t+1)} - \pi^{(t)}\|_1 < 10^{-8}$.
-- **Why $\alpha$ matters:** Smaller $\alpha$ encourages deeper multi-hop traversal along prerequisite chains; larger $\alpha$ stays close to the seed nodes. We ablate $\alpha \in \{0.15, 0.30, 0.50\}$ on dev.
+- **Mathematical role of $\alpha$:** Since expected walk length before restart is $(1 - \alpha)/\alpha$, tuning $\alpha \in \{0.15, 0.30, 0.50\}$ directly controls the trade-off between **local precision** (high $\alpha$, close to Flat RAG) and **multi-hop reach** (low $\alpha$, risking hub drift and transitive over-expansion).
 
 ### 5.3 Progressive Method Comparison
 
@@ -97,8 +103,8 @@ Computed via power iteration $\pi^{(t+1)} = (1 - \alpha) P^T \pi^{(t)} + \alpha 
 | **B1** | L2 Logistic Regression on $[\mathbf{e}_A, \mathbf{e}_B, \mathbf{e}_A - \mathbf{e}_B, \mathbf{e}_A \odot \mathbf{e}_B]$ fit on `train` | Supervised ML baseline that *can* learn direction via $\mathbf{e}_A - \mathbf{e}_B$ | Cross-entropy loss, L2 regularization, log-odds |
 | **B2** | **Pure Directed PPR Asymmetry:** $\text{score}(A \to B) = \pi_B(A) - \pi_A(B)$ (threshold on dev, **zero LLM calls**) | Pure graph/Markov-chain structural signal without any LLM | Markov chains, stationary distributions, directed diffusion |
 | **V1** | Zero-shot LLM with concept names $(A, B)$ only | Parametric knowledge of the LLM | Structured JSON decoding, next-token probability |
-| **V2** | `V1` + top-$k$ chunks from **Flat Vector RAG** ($k/2$ nearest to $A$, $k/2$ nearest to $B$) | Does flat textual grounding improve prerequisite judgment? | Exact nearest-neighbour search (flat cosine index) |
-| **V3** | **`V1` + top-$k$ chunks from HippoRAG PPR** (seeded on $\{A, B\}$ over $G$, **identical $k$, prompt & LLM as `V2`**) | **Main controlled ablation:** does graph-diffusion retrieval beat flat vector retrieval? | Dual-node KG + Personalized PageRank multi-hop bridge retrieval |
+| **V2** | `V1` + top-$k$ chunks from **Flat Vector RAG** ($k/2$ nearest to $A$, $k/2$ nearest to $B$) | Does flat textual grounding beat zero-shot? | Exact nearest-neighbour search (flat cosine index) |
+| **V3** | **`V1` + top-$k$ chunks from HippoRAG PPR** (seeded on $\{A, B\}$ over $G$, **identical $k$, prompt & LLM as `V2`**) | **Main controlled ablation:** does graph-diffusion retrieval beat flat vector retrieval, or do hub/transitive errors hurt? | Dual-node KG + Personalized PageRank multi-hop retrieval |
 
 **LLM Structured Output Schema (Pydantic-validated, cached to disk):**
 ```json
@@ -116,7 +122,9 @@ Computed via power iteration $\pi^{(t+1)} = (1 - \alpha) P^T \pi^{(t)} + \alpha 
 
 ### 6.1 Retrieval Evaluation (Scored Independently)
 - **Single-concept retrieval (`Flat` vs. `PPR`):** `Recall@1`, `Recall@3`, `Recall@5`, and `MRR` (gold = chunks from the concept's own Wikipedia article).
-- **Pairwise bridge retrieval (`Flat` vs. `PPR` on dev/test positives):** Share of positive pairs $(A, B)$ where the retrieved top-$k$ chunks contain at least one **cross-mention / bridge passage** linking $A$ and $B$ (quantifying *why* HippoRAG feeds richer relational evidence to the LLM).
+- **Pairwise bridge vs. hub diagnostics (`Flat` vs. `PPR`):**
+  - *Bridge-passage hit rate:* share of positive pairs $(A, B)$ where top-$k$ chunks contain at least one cross-mention/bridge passage linking $A$ and $B$.
+  - *Hub-drift rate:* share of retrieved chunks pulled from unrelated high-degree hub concepts (directly measuring HippoRAG's failure mode).
 - *Optional zero-cost check:* Compare `bge-small` against BM25 (lexical) or `bge-base` if `Recall@5 < 0.85`.
 
 ### 6.2 End-to-End Evaluation & Statistical Tests
@@ -132,33 +140,34 @@ Computed via power iteration $\pi^{(t+1)} = (1 - \alpha) P^T \pi^{(t)} + \alpha 
 ## 7. Error Analysis & Risk Analysis (Brief Components 7 & 8)
 
 ### 7.1 Error Analysis (60 Hand-Coded Test Errors)
-Sample 60 errors from `V3` (and inspect the same pairs under `V2` and `V1`), labeling each into one of 6 categories:
-1. **Related, not prerequisite** (sibling or co-occurring concepts without dependency)
+Sample 60 errors from `V3` (and inspect the exact same pairs under `V2` and `V1`), labeling each into one of 6 categories that directly test our scientific hypotheses:
+1. **Sibling / related, not prerequisite** (co-occurring concepts without foundational dependence)
 2. **Direction reversed** (predicted $B \to A$ instead of $A \to B$)
-3. **Too-distant / transitive prerequisite** (valid multi-hop ancestor, not labeled direct)
+3. **Transitive / too-distant prerequisite** (valid multi-hop ancestor, not labeled direct — directly testing PPR over-expansion!)
 4. **Annotation / label noise** (gold label appears erroneous; document rationale)
 5. **Concept ambiguity** (polysemous concept name)
-6. **Retrieval miss** (`V2`/`V3`: irrelevant or missing bridge context)
+6. **Retrieval miss / hub drift** (`V2`: missed bridge; `V3`: drifted into generic high-degree hub)
 
-### 7.2 Risk Analysis
-- **Reliability:** Wrong prerequisite edges mislead learners $\to$ display edge confidence, PPR provenance, and cycle-breaking log; present tree as a study aid, not authoritative syllabus.
+### 7.2 Risk Analysis (Including Epistemic Risk)
+- **Epistemic Risk — Cognitive Homogenization ("Thinking Like the Machine"):** Pre-curating a subject's semantic tree removes the orientation tax, but struggling to connect ideas independently is also how humans develop original mental models and unconventional insights. Over-reliance on an AI-curated hierarchy risks flattening human thought into the machine's (and Wikipedia's / mainstream textbook's) single ontology. **Mitigation:** Design LearnAI as an **inspectable glass-box scaffold**—surfacing edge confidence, alternative graph paths, cycle-breaking decisions, and source passages so the learner challenges and adapts the tree rather than inheriting it passively.
+- **Reliability:** Wrong prerequisite edges mislead learners $\to$ display edge confidence, PPR provenance, and cycle-breaking log; present tree as a draft study aid, not an authoritative syllabus.
 - **Hallucination:** Force grounded rationales + page citations; hand-audit 10 generated demo cards against source pages and report faithfulness rate.
 - **Privacy:** Local storage of notes, explicit disclosure of chunks transmitted to the LLM API; document local-LLM alternative (Ollama).
 - **Copyright:** Never commit MA439 PDFs, LectureBank CSVs, or Wikipedia text; ship fetch scripts + split IDs only.
-- **Security (Prompt Injection):** Treat retrieved PDF/wiki text strictly as untrusted data inside delimited XML tags + strict Pydantic JSON schema; include **1 concrete automated prompt-injection test case** (`tests/test_security.py`).
+- **Security (Prompt Injection):** Treat retrieved PDF/wiki text strictly as untrusted data inside delimited tags + strict Pydantic JSON schema; include **1 concrete automated prompt-injection test case** (`tests/test_security.py`).
 - **Bias & Misuse:** English-only, Western CS/Maths curriculum framing; risk of students treating study cards as shortcuts or instructors automating syllabi without review.
 - **Governance & Operations:** Hard API spending cap (£10), deterministic disk cache, exact model ID + git commit hash + seed logged per run in `results/test_runs.log`.
 
 ---
 
-## 8. Live Demo: Descartes/Musk Semantic Tree App
+## 8. Live Demo: Glass-Box Descartes/Musk Semantic Tree App
 
 Streamlit app (`app/streamlit_app.py`) demonstrating the winning pipeline on MA439 lecture notes (and an optional open-license sample):
 1. Ingest PDF with PyMuPDF (`fitz`) preserving page numbers; chunk into passages.
 2. Extract domain concepts per section as JSON; deduplicate near-synonyms via cosine similarity.
 3. Build a local Concept–Passage graph from the notes and score candidate edges with the winning judge (`V3` / `V2`, pre-cached for instant live demo).
 4. Construct a `networkx.DiGraph`; break any cycles by removing the lowest-confidence edge (logged visibly).
-5. **Semantic Tree Visualization:** Given any target leaf concept, compute topological layers from **Layer 0 (Roots / First Principles in the notes)** $\to$ **Trunk** $\to$ **Target Leaf**, with edge confidence, Flat-vs-PPR evidence toggle, and clickable **First-Principles Cards** (*What it is at its simplest*, *Why it exists*, *What it's built from*, with exact page citations).
+5. **Glass-Box Semantic Tree Visualization:** Given any target leaf concept, compute topological layers from **Layer 0 (Roots / Course Foundations in the notes)** $\to$ **Trunk** $\to$ **Target Leaf**, with edge confidence, Flat-vs-HippoRAG evidence toggle, cycle-break log, and clickable **First-Principles Cards** (*What it is at its simplest*, *Why it exists*, *What it's built from*, with exact page citations).
 
 ---
 
@@ -173,7 +182,7 @@ LearnAI/
 ├── .env.example                 # API keys & spend cap template
 ├── .gitignore                   # Blocks secrets, raw data, private PDFs
 ├── docs/
-│   └── PRELIMINARY_PROPOSAL.md  # Ready-to-submit Week 8 checkpoint
+│   └── PRELIMINARY_PROPOSAL.md  # Ready-to-submit preliminary checkpoint
 ├── data/
 │   ├── raw/                     # gitignored (LectureBank + Wikipedia)
 │   ├── private/                 # gitignored (MA439 PDFs)
@@ -182,7 +191,7 @@ LearnAI/
 ├── scripts/                     # CLI entrypoints for each stage
 ├── src/learnai/                 # Clean, small, framework-free modules
 ├── app/                         # Streamlit Semantic Tree demo
-├── notes/                       # Daily learning notes -> report sections
+├── notes/                       # Stage learning notes -> report sections
 ├── results/                     # metrics.json, summary.csv, predictions.jsonl
 └── tests/                       # Unit tests (splits, metrics, PPR, security)
 ```
@@ -193,11 +202,11 @@ LearnAI/
 
 | Stage | Focus | Done When |
 |---|---|---|
-| **0 & 1 · Setup & Data** | Submit preliminary proposal; fetch LectureBank & Wikipedia; freeze splits (`seed=439`) | Split leakage tests pass; `notes/01_data.md` written |
+| **0 & 1 · Setup & Data** | Submit preliminary proposal; fetch LectureBank & Wikipedia (text + links); freeze splits (`seed=439`) | Split leakage tests pass; `notes/01_data.md` written |
 | **2 & 3 · Metrics, `B0`, `B1`** | Hand-verified F1 & Direction metrics; `bge-small` embeddings; Cosine (`B0`) + L2 LogReg (`B1`) | Unit tests pass; `B0` & `B1` dev scores logged |
-| **4 · HippoRAG KG & PPR (`B2`)** | Build Dual-Node KG + power-iteration PPR; tune $\alpha$; score Flat vs. PPR retrieval alone | Retrieval table + `B2` dev score logged |
+| **4 · HippoRAG KG & PPR (`B2`)** | Build Dual-Node KG + power-iteration PPR; ablate $\alpha$; score Flat vs. PPR retrieval (bridge vs. hub noise) | Retrieval table + `B2` dev score logged |
 | **5 · LLM Judges (`V1`, `V2`, `V3`)** | Cached Pydantic LLM client; 50-pair cost pilot; dev evaluation of `V1` vs. `V2` vs. `V3` | Dev comparison table + cost verified (<£10) |
 | **6 · Locked Test Run & Stats** | Freeze all configs; run locked test set **once**; bootstrap CIs + McNemar tests | `results/summary.csv` & `test_runs.log` complete |
-| **7 & 8 · Error Analysis & Demo** | Hand-code 60 errors (`V2` vs. `V3`); build Streamlit Semantic Tree demo on MA439 notes | Error table + working cached demo |
-| **9 · Risks & Reproducibility** | Prompt-injection test, 10-card audit, clean-clone reproducibility check | CI green; repo reproducible end-to-end |
+| **7 & 8 · Error Analysis & Demo** | Hand-code 60 errors (`V2` vs. `V3` failure shift); build Streamlit Glass-Box Semantic Tree demo | Error table + working cached demo |
+| **9 · Risks & Reproducibility** | Prompt-injection test, 10-card faithfulness audit, clean-clone reproducibility check | CI green; repo reproducible end-to-end |
 | **10 · Report & Presentation** | Assemble 3,000-word report, 500-word individual note, 20-min slides & rehearsal | All 5 deliverables ready |
