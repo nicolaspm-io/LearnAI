@@ -1,0 +1,91 @@
+{
+  "seed": 439,
+  "total_topics": 208,
+  "total_raw_pairs": 42750,
+  "bidirectional_noisy_pairs_count": 12,
+  "unseen_concept_ids": [
+    3,
+    6,
+    16,
+    18,
+    50,
+    58,
+    65,
+    86,
+    93,
+    97,
+    101,
+    109,
+    110,
+    121,
+    147,
+    158,
+    173,
+    188,
+    195,
+    201
+  ],
+  "unseen_concept_names": [
+    "Generative Adversarial Networks",
+    "IBM Translation Models",
+    "Coreference and Coreference Resolution",
+    "Context Free Grammar",
+    "deep belief networks",
+    "Variational Bayes",
+    "Distributional semantics",
+    "Natural language generation",
+    "Random walks",
+    "Word2Vec",
+    "Autonomous cars",
+    "Expert systems",
+    "Bayesian network",
+    "Tokenization",
+    "Spelling correction",
+    "Artificial neural network",
+    "Regularization",
+    "smoothing and backoff",
+    "Seq2seq",
+    "multi-modal learning"
+  ],
+  "chunk_counts": {
+    "nlp": 3241,
+    "neuro": 296
+  },
+  "splits": {
+    "train": {
+      "total": 32161,
+      "pos": 438,
+      "reversed": 0,
+      "random": 31723,
+      "sha256": "285d923df2420065ad9091bc929334c4f4106a4d379503eab5e1d4f41765863e"
+    },
+    "dev": {
+      "total": 400,
+      "pos": 100,
+      "reversed": 100,
+      "random": 200,
+      "sha256": "e36e2fc1746a54783903016f1aa9ba2f27905132277ea7f2bdc5dd7f4c5b66ae"
+    },
+    "test_seen": {
+      "total": 960,
+      "pos": 240,
+      "reversed": 240,
+      "random": 480,
+      "sha256": "0f3a41c044061c5367ee9905f07a013c1c3d19999e9e970856eb609550452f49"
+    },
+    "test_unseen_concepts": {
+      "total": 240,
+      "pos": 60,
+      "reversed": 60,
+      "random": 120,
+      "sha256": "112e640f8b66a3d85d43352f21b5f344964fc83364920016428716b017cdabae"
+    },
+    "test_probe_unseen": {
+      "total": 24,
+      "pos": 10,
+      "reversed": 10,
+      "random": 4,
+      "sha256": "70d2eb444892e9a5ecedbb95151510b72867fb8c54775720958c5fee385b23a3"
+    }
+  }
+}
