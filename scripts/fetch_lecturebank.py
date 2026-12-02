@@ -1,65 +1,93 @@
-"""Download LectureBank NLP (and optional LectureBankCD Biology) into data/raw/.
+"""Download LectureBank NLP raw CSVs into data/raw/lecturebank/ and verify SHA-256 checksums.
 
 Lawful acquisition script: raw dataset files are stored under data/raw/ (gitignored)
 and are never committed to version control.
 """
 
-from pathlib import Path
+from __future__ import annotations
+
+import hashlib
+import json
 import sys
+from pathlib import Path
 
 import requests
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_LB_DIR = PROJECT_ROOT / "data" / "raw" / "lecturebank"
 
-LECTUREBANK_FILES = {
-    "208topics.csv": (
-        "https://raw.githubusercontent.com/Yale-LILY/LectureBank/master/"
-        "LB-Paper/208topics.csv"
-    ),
-    "prerequisite_annotation.csv": (
-        "https://raw.githubusercontent.com/Yale-LILY/LectureBank/master/"
-        "LB-Paper/prerequisite_annotation.csv"
-    ),
-}
-
-# Cross-domain Biology probe from LectureBankCD (Li et al., COLING 2020)
-LECTUREBANK_CD_FILES = {
-    "bio_topics.csv": (
-        "https://raw.githubusercontent.com/Yale-LILY/LectureBankCD/master/"
-        "data/BIO.topics.csv"
-    ),
-    "bio_prereq.csv": (
-        "https://raw.githubusercontent.com/Yale-LILY/LectureBankCD/master/"
-        "data/BIO.prereq.csv"
-    ),
+LECTUREBANK_FILES: dict[str, dict[str, str]] = {
+    "208topics.csv": {
+        "url": (
+            "https://raw.githubusercontent.com/Yale-LILY/LectureBank/master/"
+            "LB-Paper/208topics.csv"
+        ),
+    },
+    "prerequisite_annotation.csv": {
+        "url": (
+            "https://raw.githubusercontent.com/Yale-LILY/LectureBank/master/"
+            "LB-Paper/prerequisite_annotation.csv"
+        ),
+    },
 }
 
 
-def download_file(url: str, dest: Path, timeout: int = 30) -> bool:
-    """Download a single file to dest, returning True on success."""
+def sha256_bytes(data: bytes) -> str:
+    """Return hex SHA-256 digest of raw bytes."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def download_file(url: str, dest: Path, timeout: int = 30) -> str | None:
+    """Download a single file to dest and return its SHA-256 digest, or None on failure."""
     dest.parent.mkdir(parents=True, exist_ok=True)
-    resp = requests.get(url, timeout=timeout)
+    try:
+        resp = requests.get(url, timeout=timeout)
+    except requests.RequestException as exc:
+        print(f"[WARN] Network error for {url}: {exc}", file=sys.stderr)
+        return None
     if resp.status_code != 200:
         print(f"[WARN] HTTP {resp.status_code} for {url}", file=sys.stderr)
-        return False
+        return None
     dest.write_bytes(resp.content)
-    print(f"[OK] Saved {dest.relative_to(PROJECT_ROOT)} ({len(resp.content):,} bytes)")
-    return True
+    digest = sha256_bytes(resp.content)
+    print(
+        f"[OK] Saved {dest.relative_to(PROJECT_ROOT)} "
+        f"({len(resp.content):,} bytes, sha256={digest[:12]}...)"
+    )
+    return digest
+
+
+def record_local_checksums(raw_dir: Path) -> dict[str, str]:
+    """Compute and write SHA-256 checksums for existing raw LectureBank CSVs."""
+    checksums: dict[str, str] = {}
+    for filename in LECTUREBANK_FILES:
+        p = raw_dir / filename
+        if p.exists():
+            checksums[filename] = sha256_bytes(p.read_bytes())
+    if checksums:
+        (raw_dir / "checksums.json").write_text(
+            json.dumps(checksums, indent=2) + "\n", encoding="utf-8"
+        )
+    return checksums
 
 
 def main() -> int:
-    """Fetch LectureBank NLP and optional Biology cross-domain probe."""
+    """Fetch LectureBank NLP CSVs and write checksums.json."""
     all_ok = True
+    checksums: dict[str, str] = {}
     print("=== Fetching LectureBank NLP (Yale-LILY/LectureBank) ===")
-    for filename, url in LECTUREBANK_FILES.items():
-        ok = download_file(url, RAW_LB_DIR / filename)
-        all_ok = all_ok and ok
+    for filename, info in LECTUREBANK_FILES.items():
+        dest = RAW_LB_DIR / filename
+        digest = download_file(info["url"], dest)
+        if digest is None:
+            all_ok = False
+        else:
+            checksums[filename] = digest
 
-    print("\n=== Fetching LectureBankCD Biology Probe (optional) ===")
-    for filename, url in LECTUREBANK_CD_FILES.items():
-        download_file(url, RAW_LB_DIR / filename)
-
+    if checksums:
+        (RAW_LB_DIR / "checksums.json").write_text(
+            json.dumps(checksums, indent=2) + "\n", encoding="utf-8"
+        )
     return 0 if all_ok else 1
 
 

@@ -23,6 +23,8 @@ data/raw/
 data/private/
 data/processed/
 *.pdf
+!report/*.pdf
+!docs/LearnAI_Preliminary_Proposal.pdf
 
 # Local LLM response cache (keep out of git unless anonymized)
 .cache/

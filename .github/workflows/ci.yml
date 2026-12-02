@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
-    branches: [main]
+    branches: ["**"]
 
 jobs:
   lint-and-test:
@@ -17,10 +17,9 @@ jobs:
       - name: Install lightweight dev tools and package (no heavy ML download in CI smoke)
         run: |
           python -m pip install --upgrade pip
-          pip install pytest ruff pydantic numpy scipy pandas scikit-learn statsmodels
+          pip install pytest ruff pydantic numpy scipy pandas scikit-learn statsmodels requests
+          pip install --no-deps -e .
       - name: Lint with ruff
-        run: ruff check src tests
+        run: ruff check src scripts tests
       - name: Run unit tests
-        env:
-          PYTHONPATH: src
         run: pytest

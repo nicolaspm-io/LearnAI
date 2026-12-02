@@ -13,6 +13,7 @@ RESULTS_DIR = PROJECT_ROOT / "results"
 CACHE_DIR = PROJECT_ROOT / ".cache"
 
 RANDOM_SEED = 439
+BGE_QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 
 
 @dataclass(frozen=True)
@@ -20,10 +21,12 @@ class ExperimentConfig:
     """Hyperparameters tuned on dev and frozen prior to the locked test run."""
 
     seed: int = RANDOM_SEED
-    embedding_model: str = "BAAI/bge-small-en-v1.5"
-    chunk_tokens: int = 300
-    chunk_overlap: int = 50
+    embedding_model: str = "BAAI/bge-large-en-v1.5"
+    bge_query_prefix: str = BGE_QUERY_PREFIX
+    chunk_words: int = 240
+    chunk_overlap_words: int = 40
     top_k_chunks: int = 4
-    ppr_alpha: float = 0.25
+    ppr_alpha: float = 0.15
+    ppr_alpha_grid: tuple[float, ...] = (0.15, 0.50)
     synonym_threshold: float = 0.80
     max_api_budget_gbp: float = 10.0

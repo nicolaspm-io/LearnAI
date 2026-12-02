@@ -37,6 +37,7 @@ gemini = ["google-genai>=0.5"]
 where = ["src"]
 
 [tool.pytest.ini_options]
+pythonpath = ["src"]
 testpaths = ["tests"]
 addopts = "-q"
 

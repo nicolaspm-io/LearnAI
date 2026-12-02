@@ -18,7 +18,7 @@
 {"pair_id": "NEURO_0018", "src_id": 1011, "dst_id": 1008, "src_name": "Episodic memory", "dst_name": "Hippocampus", "label": 0, "kind": "reversed", "unseen_concepts": 2, "is_bidirectional_noise": false}
 {"pair_id": "NEURO_0019", "src_id": 1007, "dst_id": 158, "src_name": "Hebbian theory", "dst_name": "Artificial neural network", "label": 1, "kind": "pos", "unseen_concepts": 1, "is_bidirectional_noise": false}
 {"pair_id": "NEURO_0020", "src_id": 158, "dst_id": 1007, "src_name": "Artificial neural network", "dst_name": "Hebbian theory", "label": 0, "kind": "reversed", "unseen_concepts": 1, "is_bidirectional_noise": false}
-{"pair_id": "NEURO_0021", "src_id": 1010, "dst_id": 1006, "src_name": "Working memory", "dst_name": "Long-term potentiation", "label": 0, "kind": "random", "unseen_concepts": 2, "is_bidirectional_noise": false}
-{"pair_id": "NEURO_0022", "src_id": 1003, "dst_id": 1008, "src_name": "Action potential", "dst_name": "Hippocampus", "label": 0, "kind": "random", "unseen_concepts": 2, "is_bidirectional_noise": false}
-{"pair_id": "NEURO_0023", "src_id": 1011, "dst_id": 1007, "src_name": "Episodic memory", "dst_name": "Hebbian theory", "label": 0, "kind": "random", "unseen_concepts": 2, "is_bidirectional_noise": false}
-{"pair_id": "NEURO_0024", "src_id": 1001, "dst_id": 1010, "src_name": "Cell (biology)", "dst_name": "Working memory", "label": 0, "kind": "random", "unseen_concepts": 2, "is_bidirectional_noise": false}
+{"pair_id": "NEURO_0021", "src_id": 1010, "dst_id": 1006, "src_name": "Working memory", "dst_name": "Long-term potentiation", "label": 0, "kind": "sibling_or_distant", "unseen_concepts": 2, "is_bidirectional_noise": false}
+{"pair_id": "NEURO_0022", "src_id": 1003, "dst_id": 1008, "src_name": "Action potential", "dst_name": "Hippocampus", "label": 0, "kind": "sibling_or_distant", "unseen_concepts": 2, "is_bidirectional_noise": false}
+{"pair_id": "NEURO_0023", "src_id": 1011, "dst_id": 1007, "src_name": "Episodic memory", "dst_name": "Hebbian theory", "label": 0, "kind": "sibling_or_distant", "unseen_concepts": 2, "is_bidirectional_noise": false}
+{"pair_id": "NEURO_0024", "src_id": 1001, "dst_id": 1010, "src_name": "Cell (biology)", "dst_name": "Working memory", "label": 0, "kind": "sibling_or_distant", "unseen_concepts": 2, "is_bidirectional_noise": false}

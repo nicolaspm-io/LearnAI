@@ -1,4 +1,4 @@
-"""Evaluation metrics for prerequisite prediction (F1, PR-AUC, Direction Accuracy)."""
+"""Evaluation metrics for prerequisite prediction (F1, PR-AUC, Direction Accuracy, Strata)."""
 
 from __future__ import annotations
 
@@ -44,6 +44,49 @@ def compute_classification_metrics(
     }
 
 
+def compute_fpr_by_kind(
+    rows: list[dict[str, Any]],
+    y_pred: list[int] | np.ndarray,
+) -> dict[str, float]:
+    """Compute false-positive rate stratified by negative kind (reversed, wiki_linked, random)."""
+    yp = np.asarray(y_pred, dtype=int)
+    buckets: dict[str, list[int]] = {}
+    for r, pred in zip(rows, yp):
+        if int(r["label"]) == 0:
+            kind = str(r.get("kind", "random"))
+            buckets.setdefault(kind, []).append(int(pred))
+    return {
+        f"fpr_{kind}": (float(np.mean(vals)) if vals else float("nan"))
+        for kind, vals in sorted(buckets.items())
+    }
+
+
+def compute_hub_stratified_metrics(
+    rows: list[dict[str, Any]],
+    y_pred: list[int] | np.ndarray,
+    hub_concept_ids: set[int],
+    y_score: list[float] | np.ndarray | None = None,
+) -> dict[str, dict[str, Any]]:
+    """Split evaluation into pairs where src_id is a top-hub root vs non-hub source."""
+    yp = np.asarray(y_pred, dtype=int)
+    ys = np.asarray(y_score, dtype=float) if y_score is not None else None
+
+    hub_mask = np.array([int(r["src_id"]) in hub_concept_ids for r in rows], dtype=bool)
+    yt = np.array([int(r["label"]) for r in rows], dtype=int)
+
+    out: dict[str, dict[str, Any]] = {}
+    for name, mask in (("hub_source", hub_mask), ("non_hub_source", ~hub_mask)):
+        if int(np.sum(mask)) == 0:
+            out[name] = {"count": 0, "pos": 0, "f1": float("nan"), "pr_auc": None}
+            continue
+        sub_scores = ys[mask] if ys is not None else None
+        m = compute_classification_metrics(yt[mask], yp[mask], sub_scores)
+        m["count"] = int(np.sum(mask))
+        m["pos"] = int(np.sum(yt[mask] == 1))
+        out[name] = m
+    return out
+
+
 def compute_direction_accuracy(
     rows: list[dict[str, Any]],
     scores_by_pair: dict[tuple[int, int], float],
@@ -51,6 +94,7 @@ def compute_direction_accuracy(
     """Compute fraction of clean positive pairs (A, B) where score(A->B) > score(B->A).
 
     Ties count as 0.5. Pairs marked `is_bidirectional_noise` are excluded.
+    Returns NaN if no eligible positive pairs exist.
     """
     correct = 0.0
     total = 0
@@ -67,7 +111,7 @@ def compute_direction_accuracy(
             correct += 1.0
         elif s_ab == s_ba:
             correct += 0.5
-    return float(correct / total) if total > 0 else 0.0
+    return float(correct / total) if total > 0 else float("nan")
 
 
 def tune_threshold_f1(

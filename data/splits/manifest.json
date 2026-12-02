@@ -1,8 +1,14 @@
 {
+  "schema_version": 2,
   "seed": 439,
+  "raw_csv_sha256": {
+    "208topics.csv": "1f345c5237c3b4d87dc44591f0d5d6ca6bbae1a4f98adebd175a11c65318570c",
+    "prerequisite_annotation.csv": "e91f09fdd2e26969481f76f6a81b076ab9bdac955d7231349f04bf805a868b23"
+  },
   "total_topics": 208,
   "total_raw_pairs": 42750,
   "bidirectional_noisy_pairs_count": 12,
+  "wiki_linked_unordered_pairs_count": 3282,
   "unseen_concept_ids": [
     3,
     6,
@@ -21,9 +27,9 @@
     147,
     158,
     173,
-    188,
-    195,
-    201
+    181,
+    186,
+    200
   ],
   "unseen_concept_names": [
     "Generative Adversarial Networks",
@@ -43,49 +49,120 @@
     "Spelling correction",
     "Artificial neural network",
     "Regularization",
-    "smoothing and backoff",
-    "Seq2seq",
-    "multi-modal learning"
+    "Kullback-Leibler divergence",
+    "character level language models",
+    "Stack lstm"
   ],
   "chunk_counts": {
-    "nlp": 3241,
-    "neuro": 296
+    "nlp": 3091,
+    "neuro": 290
   },
+  "chunks_sha256": "32e020081aa60707216273dd7e541d22fb11de442cdc50ccc9721edb68fdccdd",
+  "clean_deduplicated_pairs": 41509,
+  "duplicate_rows_removed": 402,
+  "conflicting_ordered_pairs": [
+    [
+      47,
+      207
+    ],
+    [
+      127,
+      207
+    ],
+    [
+      155,
+      207
+    ],
+    [
+      202,
+      207
+    ]
+  ],
+  "natural_prevalence": 0.021898865306319112,
+  "natural_negative_counts": {
+    "reversed": 871,
+    "wiki_linked": 5872,
+    "random": 33857
+  },
+  "natural_negative_weights": {
+    "reversed": 0.02145320197044335,
+    "wiki_linked": 0.14463054187192118,
+    "random": 0.8339162561576354
+  },
+  "top10_train_hub_ids": [
+    208,
+    202,
+    203,
+    127,
+    155,
+    47,
+    180,
+    26,
+    128,
+    130
+  ],
+  "top10_train_hub_names": [
+    "relational databases",
+    "linear algebra",
+    "Probability",
+    "Matrix multiplication",
+    "Conditional probability",
+    "Bayes theorem",
+    "Activation functions",
+    "Backpropagation",
+    "Differential calculus",
+    "Backpropagation through time"
+  ],
   "splits": {
     "train": {
-      "total": 32161,
-      "pos": 438,
-      "reversed": 0,
-      "random": 31723,
-      "sha256": "285d923df2420065ad9091bc929334c4f4106a4d379503eab5e1d4f41765863e"
+      "role": "benchmark_split",
+      "total": 31809,
+      "pos": 428,
+      "reversed": 405,
+      "wiki_linked": 3673,
+      "random": 27303,
+      "other_neg": 0,
+      "sha256": "dac4ef7f65f737ed4b4e9944ce5623125f6154fe5cbc176427b3c077dc554d3b"
     },
     "dev": {
+      "role": "benchmark_split",
       "total": 400,
       "pos": 100,
       "reversed": 100,
-      "random": 200,
-      "sha256": "e36e2fc1746a54783903016f1aa9ba2f27905132277ea7f2bdc5dd7f4c5b66ae"
+      "wiki_linked": 100,
+      "random": 100,
+      "other_neg": 0,
+      "sha256": "c18bd76e0b0d36a101929930b252ecd392f89f0b8ac62bbe370faaebbc74cbae"
     },
     "test_seen": {
+      "role": "benchmark_split",
       "total": 960,
       "pos": 240,
       "reversed": 240,
-      "random": 480,
-      "sha256": "0f3a41c044061c5367ee9905f07a013c1c3d19999e9e970856eb609550452f49"
+      "wiki_linked": 240,
+      "random": 240,
+      "other_neg": 0,
+      "sha256": "79d8d17fbe830fe0da235a17cb9ac2dd436ed027248fb2a8c148a4d744a08224"
     },
     "test_unseen_concepts": {
-      "total": 240,
-      "pos": 60,
-      "reversed": 60,
-      "random": 120,
-      "sha256": "112e640f8b66a3d85d43352f21b5f344964fc83364920016428716b017cdabae"
+      "role": "benchmark_split",
+      "total": 532,
+      "pos": 133,
+      "reversed": 133,
+      "wiki_linked": 133,
+      "random": 133,
+      "other_neg": 0,
+      "sha256": "6d4634176664d21992580702a2934d27b4b7ca4705bee9cf08a3f0b5c99ab606"
     },
     "test_probe_unseen": {
+      "role": "qualitative_demo_probe",
       "total": 24,
       "pos": 10,
       "reversed": 10,
-      "random": 4,
-      "sha256": "70d2eb444892e9a5ecedbb95151510b72867fb8c54775720958c5fee385b23a3"
+      "wiki_linked": 0,
+      "random": 0,
+      "other_neg": 4,
+      "sha256": "3e792da975a11910f1e827327357eed4ae6faa95afdc19f59044a4e7c76b86e1"
     }
   }
 }

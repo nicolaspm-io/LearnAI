@@ -7,8 +7,8 @@ helper as scripts/fetch_wikipedia.py.
 from __future__ import annotations
 
 import json
-from pathlib import Path
 import time
+from pathlib import Path
 
 from fetch_wikipedia import fetch_wiki_page
 
