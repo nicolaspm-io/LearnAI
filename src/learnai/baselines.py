@@ -198,3 +198,127 @@ def fit_and_tune_b1(
     dev_preds = (dev_probs >= best_tau).astype(int)
     dev_metrics = compute_classification_metrics(y_dev, dev_preds, dev_probs)
     return best_model, best_c, best_tau, dev_metrics
+
+
+class LowRankBilinearHead:
+    """Trained low-rank asymmetric bilinear projection (B1-Bilinear).
+
+    Scores s(A -> B) = (U e_A)^T (V e_B) + u^T e_A + v^T e_B + b,
+    where U, V in R^{r x d} embed A into a 'prerequisite role' space and
+    B into a 'target role' space, enabling genuine asymmetric interaction
+    that linear [e_A, e_B, e_A - e_B, e_A * e_B] lacks.
+    """
+
+    def __init__(
+        self,
+        in_dim: int,
+        rank: int = 16,
+        seed: int = 439,
+    ) -> None:
+        import torch
+
+        torch.manual_seed(seed)
+        self.in_dim = in_dim
+        self.rank = rank
+        self.u_proj = torch.nn.Linear(in_dim, rank, bias=False)
+        self.v_proj = torch.nn.Linear(in_dim, rank, bias=False)
+        self.lin_a = torch.nn.Linear(in_dim, 1, bias=False)
+        self.lin_b = torch.nn.Linear(in_dim, 1, bias=False)
+        self.bias = torch.nn.Parameter(torch.zeros(1))
+
+    def parameters(self) -> list[Any]:
+        return [
+            *self.u_proj.parameters(),
+            *self.v_proj.parameters(),
+            *self.lin_a.parameters(),
+            *self.lin_b.parameters(),
+            self.bias,
+        ]
+
+    def forward_logits(self, ea: Any, eb: Any) -> Any:
+        import torch
+
+        za = self.u_proj(ea)
+        zb = self.v_proj(eb)
+        bilinear = torch.sum(za * zb, dim=-1, keepdim=True) / np.sqrt(float(self.rank))
+        return (bilinear + self.lin_a(ea) + self.lin_b(eb) + self.bias).squeeze(-1)
+
+    def predict_proba(
+        self,
+        rows: list[dict[str, Any]],
+        concept_id_to_vec: dict[int, np.ndarray],
+    ) -> np.ndarray:
+        import torch
+
+        ea = torch.tensor(
+            np.vstack([concept_id_to_vec[int(r["src_id"])] for r in rows]),
+            dtype=torch.float32,
+        )
+        eb = torch.tensor(
+            np.vstack([concept_id_to_vec[int(r["dst_id"])] for r in rows]),
+            dtype=torch.float32,
+        )
+        with torch.no_grad():
+            probs = torch.sigmoid(self.forward_logits(ea, eb)).cpu().numpy()
+        return np.asarray(probs, dtype=np.float32)
+
+
+def fit_and_tune_b1_bilinear(
+    train_rows: list[dict[str, Any]],
+    dev_rows: list[dict[str, Any]],
+    concept_id_to_vec: dict[int, np.ndarray],
+    rank: int = 16,
+    weight_decay_grid: tuple[float, ...] = (1e-3, 1e-2, 5e-2),
+    epochs: int = 60,
+    lr: float = 2e-2,
+) -> tuple[LowRankBilinearHead, float, float, dict[str, Any]]:
+    """Train B1-Bilinear on train pairs and tune (weight_decay, threshold) on dev F1."""
+    import torch
+
+    sample_vec = next(iter(concept_id_to_vec.values()))
+    in_dim = int(sample_vec.shape[0])
+
+    ea_tr = torch.tensor(
+        np.vstack([concept_id_to_vec[int(r["src_id"])] for r in train_rows]),
+        dtype=torch.float32,
+    )
+    eb_tr = torch.tensor(
+        np.vstack([concept_id_to_vec[int(r["dst_id"])] for r in train_rows]),
+        dtype=torch.float32,
+    )
+    y_tr = torch.tensor([float(r["label"]) for r in train_rows], dtype=torch.float32)
+    n_pos = max(1.0, float(y_tr.sum().item()))
+    n_neg = max(1.0, float(len(y_tr) - n_pos))
+    # Moderate class weighting (sqrt ratio prevents over-predicting positives on imbalanced train)
+    pos_weight = torch.tensor([np.sqrt(n_neg / n_pos)], dtype=torch.float32)
+    criterion = torch.nn.BCEWithLogitsLoss(pos_weight=pos_weight)
+
+    y_dev = np.array([int(r["label"]) for r in dev_rows], dtype=int)
+    best_model: LowRankBilinearHead | None = None
+    best_wd = weight_decay_grid[0]
+    best_tau = 0.5
+    best_f1 = -1.0
+
+    for wd in weight_decay_grid:
+        model = LowRankBilinearHead(in_dim=in_dim, rank=rank, seed=439)
+        opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=wd)
+        for _ in range(epochs):
+            opt.zero_grad()
+            logits = model.forward_logits(ea_tr, eb_tr)
+            loss = criterion(logits, y_tr)
+            loss.backward()
+            opt.step()
+
+        dev_probs = model.predict_proba(dev_rows, concept_id_to_vec)
+        tau, f1 = tune_threshold_f1(y_dev, dev_probs)
+        if f1 > best_f1:
+            best_f1 = f1
+            best_wd = wd
+            best_tau = tau
+            best_model = model
+
+    assert best_model is not None
+    dev_probs = best_model.predict_proba(dev_rows, concept_id_to_vec)
+    dev_preds = (dev_probs >= best_tau).astype(int)
+    dev_metrics = compute_classification_metrics(y_dev, dev_preds, dev_probs)
+    return best_model, best_wd, best_tau, dev_metrics

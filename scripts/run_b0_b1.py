@@ -17,6 +17,7 @@ sys.path.insert(0, str(PROJECT_ROOT / "src"))
 from learnai.baselines import (  # noqa: E402
     cosine_scores_for_rows,
     fit_and_tune_b1,
+    fit_and_tune_b1_bilinear,
     fit_and_tune_degree_prior,
     fit_and_tune_onehot_id,
     onehot_id_feature_matrix,
@@ -155,13 +156,21 @@ def main() -> int:
     run_emb = (not args.skip_embeddings) and (cache_exists or not args.require_cached_embeddings)
     if run_emb:
         chunks = _load_jsonl(PROCESSED_DATA_DIR / "chunks.jsonl")
+        defs_path = PROCESSED_DATA_DIR / "concept_defs.json"
+        concept_defs = (
+            {int(k): v for k, v in json.loads(defs_path.read_text(encoding="utf-8")).items()}
+            if defs_path.exists()
+            else None
+        )
         emb = load_or_build_embeddings(
             concepts=concepts,
             chunks=chunks,
             processed_dir=PROCESSED_DATA_DIR,
             model_name=args.model,
+            concept_defs=concept_defs,
         )
-        vec_map = emb["concept_id_to_vec"]
+        # Prefer definition-enriched vectors (Upgrade C) when available
+        vec_map = emb["concept_id_to_def_vec"]
 
         dev_cos = cosine_scores_for_rows(dev_rows, vec_map)
         b0_tau, _ = tune_threshold_f1(y_dev, dev_cos)
@@ -182,6 +191,19 @@ def main() -> int:
         b1_m["best_c"] = best_c
         b1_m["threshold"] = b1_tau
         results_dev["B1"] = b1_m
+
+        # --- Upgrade A: Low-Rank Asymmetric Bilinear Projection ---
+        bi_model, best_wd, bi_tau, bi_base = fit_and_tune_b1_bilinear(
+            train_rows, dev_rows, vec_map
+        )
+        bi_scores = bi_model.predict_proba(dev_rows, vec_map)
+        bi_preds = (bi_scores >= bi_tau).astype(int)
+        bi_m = _enrich_metrics(
+            bi_base, dev_rows, bi_preds, bi_scores, hub_ids, nat_neg_weights, nat_prev
+        )
+        bi_m["best_weight_decay"] = best_wd
+        bi_m["threshold"] = bi_tau
+        results_dev["B1_Bilinear"] = bi_m
     else:
         print(
             f"[INFO] Skipping B0/B1 embedding baselines (cache_exists={cache_exists}, "

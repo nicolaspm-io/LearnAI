@@ -4,10 +4,12 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import pytest
 
 from learnai.baselines import (
+    fit_and_tune_b1_bilinear,
     fit_and_tune_degree_prior,
     fit_and_tune_onehot_id,
 )
@@ -100,3 +102,19 @@ def test_degree_prior_and_onehot_id_baselines() -> None:
 
     _, _, _, _, oh_m = fit_and_tune_onehot_id(train_rows, dev_rows)
     assert oh_m["f1"] == pytest.approx(1.0)
+
+    # Low-rank bilinear head learns asymmetric direction
+    vecs = {
+        1: np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32),
+        2: np.array([0.0, 1.0, 0.0, 0.0], dtype=np.float32),
+        3: np.array([0.0, 0.8, 0.6, 0.0], dtype=np.float32),
+        4: np.array([0.0, 0.6, 0.8, 0.0], dtype=np.float32),
+        5: np.array([0.0, 0.7, 0.7, 0.1], dtype=np.float32),
+    }
+    bi_model, _, _, bi_m = fit_and_tune_b1_bilinear(
+        train_rows, dev_rows, vecs, rank=4, weight_decay_grid=(1e-3,), epochs=40
+    )
+    assert bi_m["f1"] == pytest.approx(1.0)
+    p_ab = bi_model.predict_proba([dev_rows[0]], vecs)[0]
+    p_ba = bi_model.predict_proba([dev_rows[1]], vecs)[0]
+    assert p_ab > p_ba
