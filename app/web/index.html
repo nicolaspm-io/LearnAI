@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnAI Semantic Tree</title>
+<script type="application/json" id="claude-artifacts-manifest">{"permissions": []}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE everyday study tool, calm and exact
+   IDEA a lecture-hall chalkboard where the prerequisite tree is drawn from roots down to the target
+   PICTURE the layered tree itself, large, clickable nodes and edges, chalk on green
+   COLOUR board green ground, chalk white ink, chalk yellow for target and next steps, coral for model-only edges
+   TYPE Inter Tight display + Inter text
+   LAYOUT laptop: controls | tree | diffusion, inspector and scoreboard below; phone: title, tree, controls, rest stacked */
+:root{color-scheme:dark;--bg:#16302a;--board:#1d3c34;--line:#2d5348;--ink:#f1efe6;--dim:#b7c4bc;--chalk:#f2d46b;--coral:#ff8a78;--known:#7fae9c}
+:root[data-theme=light]{color-scheme:dark}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h2{font-size:22px;font-weight:700;margin-bottom:10px}
+h3{font-size:16px;font-weight:700}
+.band{padding:20px max(3vw,16px)}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);app-region:drag}
+.top p{margin:6px 0 0;color:var(--dim);max-width:70ch}
+.top button,.top a{app-region:no-drag}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--chalk);background:var(--chalk);color:#1b2a20;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible{outline:3px solid var(--chalk);outline-offset:2px}
+.main{display:grid;grid-template-columns:260px minmax(0,1fr) 280px;gap:20px;align-items:start}
+.panel{background:var(--board);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ctl{display:grid;gap:14px}
+label{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
+select,input[type=text]{width:100%;min-height:44px;font-size:16px;background:#12261f;border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+input[type=range]{width:100%;accent-color:var(--chalk);min-height:32px}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.row b{font-variant-numeric:tabular-nums;color:var(--chalk)}
+.check{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--ink);min-height:32px}
+.check input{width:20px;height:20px;accent-color:var(--chalk)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#12261f;border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer;min-height:32px}
+.chip.on{border-color:var(--known);background:color-mix(in srgb,var(--known) 30%,transparent)}
+.chip.next{border-color:var(--chalk);color:var(--chalk)}
+.treewrap{padding:0;overflow:hidden}
+.treehead{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline;padding:14px 16px 0}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--dim)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.scroll{overflow-x:auto}
+#tree{display:block}
+#tree text{font:500 13px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+#tree .lay{font-size:13px;fill:var(--dim)}
+#tree .n{cursor:pointer}
+#tree .e{cursor:pointer}
+.status{padding:10px 16px 14px;font-size:14px;color:var(--dim);display:grid;gap:6px}
+.status b{color:var(--ink)}
+.bars{display:grid;gap:8px;margin-top:8px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:8px;font-size:14px;align-items:center}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--dim)}
+.bar .m{grid-column:1/-1;height:6px;background:#12261f;border-radius:3px}
+.bar .m span{display:block;height:100%;border-radius:3px;background:var(--chalk)}
+.big{font:700 clamp(28px,3vw,36px)/1 "Inter Tight",sans-serif;color:var(--chalk);font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+.insp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.card{background:#12261f;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .verdict{font-weight:600}
+.yes{color:var(--chalk)}.no{color:var(--coral)}
+.card p{margin:8px 0;font-size:14px}
+.card code{font-size:12px;color:var(--dim);overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--dim)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:500}
+td.f1{width:34%}
+.f1bar{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.f1bar{font-variant-numeric:tabular-nums}.f1bar i{display:block;width:90px;height:8px;border-radius:4px;background:#12261f}.f1bar span{display:block;height:100%;border-radius:4px;background:var(--chalk)}
+tr.hl td{color:var(--chalk)}
+#install{display:none}
+@media(max-width:1100px){.main{grid-template-columns:240px minmax(0,1fr)}.diff{grid-column:1/-1}}
+@media(max-width:760px){.main{grid-template-columns:minmax(0,1fr)}.treewrap{order:-1}.insp{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}td.f1{width:auto}}
+@media(prefers-reduced-motion:no-preference){#tree .n rect{transition:fill .25s,stroke .25s}}
+</style>
+</head>
+<body>
+<header class="band top">
+  <div>
+    <h1>LearnAI semantic tree</h1>
+    <p>Pick a concept; the board draws what you need first, layer by layer, from LectureBank's expert prerequisite labels. Click a node to mark it known, click an edge to see how the LLM judged it.</p>
+  </div>
+  <button class="btn" id="install" type="button">Install as app</button>
+</header>
+
+<main class="band main">
+  <aside class="panel ctl" aria-label="Controls">
+    <div>
+      <label for="target">Target concept</label>
+      <select id="target"></select>
+    </div>
+    <div>
+      <label for="search">Or search all concepts</label>
+      <input id="search" type="text" list="names" placeholder="e.g. Word2Vec" autocomplete="off">
+      <datalist id="names"></datalist>
+    </div>
+    <div>
+      <div class="row"><label for="depth">Ancestor depth</label><b id="depthv">2</b></div>
+      <input id="depth" type="range" min="1" max="5" step="1" value="2">
+    </div>
+    <div>
+      <div class="row"><label for="alpha">PPR restart rate α</label><b id="alphav">0.15</b></div>
+      <input id="alpha" type="range" min="0.05" max="0.85" step="0.05" value="0.15">
+    </div>
+    <label class="check"><input id="roots" type="checkbox" checked> Treat Layer 0 roots as known</label>
+    <label class="check"><input id="v3fp" type="checkbox"> Add edges only the V3 model proposed (dev)</label>
+    <div>
+      <div class="row"><label>Concepts I know</label><button class="chip" id="clear" type="button">Clear</button></div>
+      <div class="chips" id="known"></div>
+    </div>
+  </aside>
+
+  <section class="panel treewrap" aria-label="Prerequisite tree">
+    <div class="treehead">
+      <h2 id="ttitle">Tree</h2>
+      <div class="legend">
+        <span><i style="background:var(--chalk)"></i>target</span>
+        <span><i style="border:2px solid var(--chalk)"></i>ready next</span>
+        <span><i style="background:var(--known)"></i>known</span>
+        <span><i style="border:2px dashed var(--coral)"></i>V3-only edge</span>
+      </div>
+    </div>
+    <div class="scroll"><svg id="tree" role="img" aria-label="Layered prerequisite tree"></svg></div>
+    <div class="status">
+      <div>Ready to learn next: <span class="chips" id="ready" style="display:inline-flex"></span></div>
+      <div id="cycles"></div>
+    </div>
+  </section>
+
+  <aside class="panel diff" aria-label="Live diffusion">
+    <h2>Live diffusion</h2>
+    <div class="big" id="ms">0.00 ms</div>
+    <p class="note">Personalized PageRank from the target, walking toward its prerequisites. Expected hops before restart: <b id="hops">5.7</b>.</p>
+    <div class="bars" id="ppr"></div>
+  </aside>
+</main>
+
+<section class="band" aria-label="Edge inspector">
+  <div class="panel">
+    <h2 id="etitle">Edge inspector</h2>
+    <div class="meta" id="emeta"></div>
+    <div class="insp" id="insp"></div>
+  </div>
+</section>
+
+<section class="band" aria-label="Dev results">
+  <div class="panel">
+    <h2>Nine-method ladder on dev</h2>
+    <p class="note" id="devnote">Dev split, 400 pairs balanced 1:1:1:1. Locked test results are not in this app yet.</p>
+    <div class="scroll"><table id="score"><thead><tr><th>Method</th><th>F1</th><th>Precision</th><th>Recall</th><th>Direction</th><th>Precision at 2.19%</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const FEATURED = ["Backpropagation","Attention Models","Artificial neural network","Memory consolidation","Word2Vec","Neural Machine Translation"];
+let D = null;
+const st = {target:null, depth:2, alpha:0.15, roots:true, v3fp:false, known:new Set(), edge:null};
+try { const s = JSON.parse(localStorage.getItem("learnai-state") || "{}"); if (s.known) st.known = new Set(s.known); if (s.target) st.target = s.target; } catch (e) {}
+const save = () => { try { localStorage.setItem("learnai-state", JSON.stringify({known:[...st.known], target:st.target})); } catch (e) {} };
+
+let byName, name, parents, children;
+
+function boot(data) {
+  D = data;
+  name = id => D.concepts[id] || ("#" + id);
+  byName = {}; for (const [id, n] of Object.entries(D.concepts)) byName[n.toLowerCase()] = +id;
+  parents = {}; children = {};
+  const add = (a, b, src, conf) => {
+    (parents[b] ||= []).push({a, b, src, conf});
+    (children[a] ||= []).push({a, b, src, conf});
+  };
+  for (const [a, b, split] of D.edges) add(a, b, split, 1);
+  D.extra = [];
+  for (const [k, j] of Object.entries(D.judgments)) {
+    const v3 = j.m.V3; if (!v3 || v3.pred !== 1 || j.label === 1) continue;
+    const [a, b] = k.split(">").map(Number); D.extra.push({a, b, src:"V3 dev prediction", conf:v3.p});
+  }
+  const names = Object.values(D.concepts).sort((x, y) => x.localeCompare(y));
+  $("#names").innerHTML = names.map(n => `<option value="${esc(n)}">`).join("");
+  const feat = FEATURED.filter(n => byName[n.toLowerCase()] != null);
+  $("#target").innerHTML = feat.map(n => `<option>${esc(n)}</option>`).join("") + `<option value="" disabled>──────────</option>` + names.filter(n => !feat.includes(n)).map(n => `<option>${esc(n)}</option>`).join("");
+  if (!st.target || byName[st.target.toLowerCase()] == null) st.target = feat[0];
+  $("#target").value = st.target;
+  renderScore();
+  render();
+}
+
+function subgraph() {
+  const t = byName[st.target.toLowerCase()];
+  const extraP = {};
+  if (st.v3fp) for (const e of D.extra) (extraP[e.b] ||= []).push(e);
+  const nodes = new Set([t]); const edges = []; let frontier = [t];
+  for (let d = 0; d < st.depth; d++) {
+    const next = [];
+    for (const b of frontier) for (const e of [...(parents[b] || []), ...(extraP[b] || [])]) {
+      edges.push(e); if (!nodes.has(e.a)) { nodes.add(e.a); next.push(e.a); }
+    }
+    frontier = next;
+  }
+  // keep every edge between included nodes, deduplicated
+  const seen = new Set(); const all = [];
+  const pool = [...Object.values(parents).flat(), ...(st.v3fp ? D.extra : [])];
+  for (const e of pool) { const k = e.a + ">" + e.b; if (nodes.has(e.a) && nodes.has(e.b) && !seen.has(k)) { seen.add(k); all.push(e); } }
+  return {t, nodes:[...nodes], edges:all};
+}
+
+function breakCycles(nodes, edges) {
+  const log = []; let E = edges.slice();
+  for (let guard = 0; guard < 50; guard++) {
+    const out = {}; for (const e of E) (out[e.a] ||= []).push(e);
+    const color = {}; let cyc = null;
+    const dfs = (u, stack) => {
+      color[u] = 1;
+      for (const e of out[u] || []) {
+        if (cyc) return;
+        if (color[e.b] === 1) { const i = stack.findIndex(x => x.a === e.b); cyc = [...stack.slice(i), e]; return; }
+        if (!color[e.b]) dfs(e.b, [...stack, e]);
+      }
+      color[u] = 2;
+    };
+    for (const n of nodes) if (!color[n] && !cyc) dfs(n, []);
+    if (!cyc) break;
+    const weakest = cyc.reduce((m, e) => e.conf < m.conf ? e : m, cyc[cyc.length - 1]);
+    E = E.filter(e => e !== weakest);
+    log.push(`${name(weakest.a)} → ${name(weakest.b)} (${weakest.conf < 1 ? "confidence " + weakest.conf.toFixed(2) : "gold, bidirectional label"})`);
+  }
+  return {E, log};
+}
+
+function layers(nodes, E) {
+  const L = {}; const inc = {}; nodes.forEach(n => { inc[n] = []; });
+  for (const e of E) inc[e.b].push(e.a);
+  const get = (n, d = 0) => { if (L[n] != null) return L[n]; if (d > 60) return 0; L[n] = inc[n].length ? 1 + Math.max(...inc[n].map(p => get(p, d + 1))) : 0; return L[n]; };
+  nodes.forEach(n => get(n)); return {L, inc};
+}
+
+let G = null;
+function render() {
+  const {t, nodes, edges} = subgraph();
+  const {E, log} = breakCycles(nodes, edges);
+  const {L, inc} = layers(nodes, E);
+  const roots = new Set(nodes.filter(n => L[n] === 0 && n !== t));
+  const known = new Set([...st.known].map(n => byName[n.toLowerCase()]).filter(x => x != null));
+  const isKnown = n => known.has(n) || (st.roots && roots.has(n));
+  const ready = nodes.filter(n => !isKnown(n) && inc[n].every(isKnown));
+  G = {t, nodes, E, L, isKnown, ready: new Set(ready)};
+  $("#ttitle").textContent = `Layered tree → ${name(t)}`;
+  $("#ready").innerHTML = ready.length ? ready.sort((a, b) => L[a] - L[b]).map(n => `<button class="chip next" type="button" data-know="${n}">${esc(name(n))}</button>`).join("") : "<span>everything is known</span>";
+  $("#cycles").innerHTML = log.length ? `<b>Cycle breaks:</b> removed ${log.map(esc).join("; ")}.` : `<b>Cycle check:</b> no cycles, clean DAG.`;
+  $("#known").innerHTML = [...st.known].sort().map(n => `<button class="chip on" type="button" data-unknow="${esc(n)}">${esc(n)} ×</button>`).join("") || `<span class="note">Click nodes in the tree to add them.</span>`;
+  drawTree(); runPPR(t);
+  if (!st.edge || !E.some(e => e.a === st.edge.a && e.b === st.edge.b)) {
+    const score = e => (D.judgments[e.a + ">" + e.b] ? 2 : 0) + (e.b === t ? 1 : 0);
+    st.edge = E.slice().sort((x, y) => score(y) - score(x))[0] || null;
+  }
+  inspect(); save();
+}
+
+function drawTree() {
+  const svg = $("#tree"); const {t, nodes, E, L, isKnown, ready} = G;
+  const maxL = Math.max(0, ...nodes.map(n => L[n]));
+  const rows = []; for (let i = 0; i <= maxL; i++) rows.push(nodes.filter(n => L[n] === i));
+  // order each layer by the mean position of its parents
+  const pos = {};
+  rows.forEach((r, i) => {
+    if (i) r.sort((a, b) => avgP(a) - avgP(b)); else r.sort((a, b) => name(a).localeCompare(name(b)));
+    r.forEach((n, j) => { pos[n] = j / Math.max(1, r.length - 1); });
+  });
+  function avgP(n) { const ps = E.filter(e => e.b === n && pos[e.a] != null).map(e => pos[e.a]); return ps.length ? ps.reduce((s, x) => s + x, 0) / ps.length : .5; }
+  const W = Math.max(320, svg.parentElement.clientWidth || 700);
+  const narrow = W < 600, NW = narrow ? 128 : 150, NH = 40, GX = narrow ? 10 : 18, LM = narrow ? 34 : 56;
+  const perRow = Math.max(1, Math.floor((W - LM - 12 + GX) / (NW + GX)));
+  const SUB = 58, GAP = 34; const xy = {}; let y = 20; let s = "";
+  rows.forEach((r, i) => {
+    s += `<text class="lay" x="10" y="${y + 25}">L${i}</text>`;
+    for (let c = 0; c < r.length; c += perRow) {
+      const part = r.slice(c, c + perRow); const span = part.length * (NW + GX) - GX; const x0 = LM + (W - LM - 12 - span) / 2;
+      part.forEach((n, j) => { xy[n] = {x: x0 + j * (NW + GX), y}; });
+      y += SUB;
+    }
+    y += GAP;
+  });
+  const H = y - GAP + 8;
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const ordered = E.slice().sort((x, y) => (st.edge && x.a === st.edge.a && x.b === st.edge.b ? 1 : 0) - (st.edge && y.a === st.edge.a && y.b === st.edge.b ? 1 : 0));
+  for (const e of ordered) {
+    const p = xy[e.a], q = xy[e.b]; const x1 = p.x + NW / 2, y1 = p.y + NH, x2 = q.x + NW / 2, y2 = q.y;
+    const my = (y1 + y2) / 2; const d = `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2 - 6}`;
+    const sel = st.edge && st.edge.a === e.a && st.edge.b === e.b;
+    const v3only = e.src === "V3 dev prediction";
+    const touch = st.edge && (e.a === st.edge.b || e.b === st.edge.a); const col = sel ? "var(--chalk)" : v3only ? "var(--coral)" : touch ? "rgba(241,239,230,.55)" : "rgba(241,239,230,.22)";
+    s += `<g class="e" data-a="${e.a}" data-b="${e.b}"><path d="${d}" stroke="transparent" stroke-width="14" fill="none"/><path d="${d}" stroke="${col}" stroke-width="${sel ? 3 : 1.6}" fill="none" ${v3only ? 'stroke-dasharray="6 5"' : ""} marker-end="url(#ah${sel ? "s" : v3only ? "c" : ""})"/></g>`;
+  }
+  for (const n of nodes) {
+    const {x, y} = xy[n]; const tg = n === t, kn = isKnown(n), rd = ready.has(n);
+    const fill = tg ? "var(--chalk)" : kn ? "color-mix(in srgb,var(--known) 45%,#12261f)" : "#12261f";
+    const stroke = tg ? "var(--chalk)" : rd ? "var(--chalk)" : kn ? "var(--known)" : "rgba(241,239,230,.45)";
+    const label = name(n).length > 19 ? name(n).slice(0, 18) + "…" : name(n);
+    const sub = tg ? "target" : kn ? "known" : rd ? "ready next" : "to learn";
+    s += `<g class="n" data-n="${n}" tabindex="0" role="button" aria-label="${esc(name(n))}, ${sub}"><title>${esc(name(n))}</title><rect x="${x}" y="${y}" width="${NW}" height="${NH}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${rd || tg ? 2.2 : 1.2}"/><text x="${x + NW / 2}" y="${y + 17}" text-anchor="middle" style="${tg ? "fill:#1b2a20;font-weight:600" : ""}">${esc(label)}</text><text x="${x + NW / 2}" y="${y + 32}" text-anchor="middle" style="font-size:11px;fill:${tg ? "#1b2a20" : "var(--dim)"}">${sub}</text></g>`;
+  }
+  const mk = (id, c) => `<marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="${c}"/></marker>`;
+  svg.innerHTML = `<defs>${mk("ah", "rgba(241,239,230,.55)")}${mk("ahs", "#f2d46b")}${mk("ahc", "#ff8a78")}</defs>` + s;
+}
+
+function runPPR(t) {
+  const ids = Object.keys(D.concepts).map(Number); const idx = {}; ids.forEach((id, i) => { idx[id] = i; });
+  const n = ids.length; const out = ids.map(() => []);
+  const pool = [...D.edges.map(([a, b]) => ({a, b})), ...(st.v3fp ? D.extra : [])];
+  for (const e of pool) out[idx[e.b]].push(idx[e.a]); // walk from a concept to its prerequisites
+  const s = new Float64Array(n); s[idx[t]] = 1;
+  const a = st.alpha; let pi = Float64Array.from(s); const t0 = performance.now(); let it = 0;
+  for (; it < 300; it++) {
+    const nx = new Float64Array(n); let dang = 0;
+    for (let i = 0; i < n; i++) { const o = out[i]; if (!o.length) { dang += pi[i]; continue; } const w = (1 - a) * pi[i] / o.length; for (const j of o) nx[j] += w; }
+    let diff = 0; for (let i = 0; i < n; i++) { nx[i] += a * s[i] + (1 - a) * dang * s[i]; diff += Math.abs(nx[i] - pi[i]); }
+    pi = nx; if (diff < 1e-10) break;
+  }
+  const ms = performance.now() - t0;
+  $("#ms").textContent = `${ms.toFixed(2)} ms`;
+  $("#hops").textContent = ((1 - a) / a).toFixed(1);
+  const top = ids.map((id, i) => [id, pi[i]]).sort((x, y) => y[1] - x[1]).slice(0, 9);
+  const mx = top[0][1] || 1;
+  $("#ppr").innerHTML = top.map(([id, v]) => `<div class="bar"><span class="t" title="${esc(name(id))}">${esc(name(id))}</span><span class="v">${v.toFixed(3)}</span><div class="m"><span style="width:${(100 * v / mx).toFixed(1)}%"></span></div></div>`).join("") + `<p class="note">${it + 1} power iterations over ${n} concepts.</p>`;
+}
+
+function inspect() {
+  const e = st.edge;
+  if (!e) { $("#etitle").textContent = "Edge inspector"; $("#emeta").textContent = "This concept has no recorded prerequisites at this depth."; $("#insp").innerHTML = ""; return; }
+  $("#etitle").textContent = `${name(e.a)} → ${name(e.b)}`;
+  const j = D.judgments[e.a + ">" + e.b], r = D.judgments[e.b + ">" + e.a];
+  const goldTxt = e.src === "V3 dev prediction" ? "not a LectureBank prerequisite (label 0); proposed by V3" : `LectureBank prerequisite, ${e.src} split`;
+  const unseen = D.unseen.includes(e.a) || D.unseen.includes(e.b);
+  $("#emeta").innerHTML = `<span>Gold: <b>${esc(goldTxt)}</b></span>${unseen ? "<span>involves a held-out unseen concept</span>" : ""}<span>Judge: ${esc(D.llm.model)}, k = ${esc(D.llm.k)}, V3 α = ${esc(D.llm.alpha)}</span>`;
+  if (!j) { $("#insp").innerHTML = `<div class="card" style="grid-column:1/-1"><p>LLM judgments in this app cover the 400 dev pairs only. This edge is in the ${esc(e.src)} split, so it has no cached V1/V2/V3 verdict yet. Edges into the target that do have one are picked first; try another edge.</p></div>`; return; }
+  const names = {V1:"V1 zero-shot", V2:"V2 flat RAG", V3:"V3 HippoRAG PPR"};
+  $("#insp").innerHTML = ["V1", "V2", "V3"].map(m => {
+    const x = j.m[m]; if (!x) return "";
+    const right = x.pred === j.label; const rev = r && r.m[m];
+    return `<div class="card"><h3>${names[m]}</h3><div class="verdict ${x.pred ? "yes" : "no"}">${x.pred ? "Prerequisite" : "Not a prerequisite"} · p = ${x.p.toFixed(2)} · ${right ? "correct" : "wrong"}</div><p>${esc(x.why)}</p>${x.chunks.length ? `<code>retrieved: ${x.chunks.map(esc).join(", ")}</code><br>` : ""}${x.cited.length ? `<code>cited: ${x.cited.map(esc).join(", ")}</code>` : ""}${rev ? `<p class="note">Reverse pair ${esc(name(e.b))} → ${esc(name(e.a))}: ${rev.pred ? "<span class=no>said yes</span>" : "said no"} (p = ${rev.p.toFixed(2)})</p>` : ""}</div>`;
+  }).join("");
+}
+
+function renderScore() {
+  const order = [["DegreePrior","DegreePrior"],["OneHotID","OneHotID"],["B0","B0 cosine"],["B1","B1 LogReg"],["B1_Bilinear","B1-Bilinear"],["B2","B2 directed PPR"],["V1","V1 zero-shot LLM"],["V2","V2 flat RAG"],["V3","V3 HippoRAG PPR"]];
+  const f = v => v == null ? "–" : v.toFixed(2);
+  $("#score tbody").innerHTML = order.filter(([k]) => D.dev_metrics[k]).map(([k, lab]) => {
+    const m = D.dev_metrics[k];
+    return `<tr class="${k === "V3" ? "hl" : ""}"><td>${esc(lab)}</td><td class="f1"><div class="f1bar">${f(m.f1)}<i><span style="width:${Math.round(100 * (m.f1 || 0))}%"></span></i></div></td><td>${f(m.precision)}</td><td>${f(m.recall)}</td><td>${f(m.direction_acc)}</td><td>${f(m.natural_precision_reweighted)}</td></tr>`;
+  }).join("");
+}
+
+function toggleKnown(id) {
+  const nm = name(id); const has = [...st.known].find(k => k.toLowerCase() === nm.toLowerCase());
+  if (has) st.known.delete(has); else st.known.add(nm); render();
+}
+$("#tree").addEventListener("click", ev => {
+  const n = ev.target.closest(".n"); if (n) { toggleKnown(+n.dataset.n); return; }
+  const e = ev.target.closest(".e"); if (e) { st.edge = G.E.find(x => x.a === +e.dataset.a && x.b === +e.dataset.b); drawTree(); inspect(); $("#etitle").scrollIntoView({behavior:"smooth", block:"nearest"}); }
+});
+$("#tree").addEventListener("keydown", ev => { const n = ev.target.closest(".n"); if (n && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); toggleKnown(+n.dataset.n); } });
+document.addEventListener("click", ev => {
+  const k = ev.target.closest("[data-know]"); if (k) toggleKnown(+k.dataset.know);
+  const u = ev.target.closest("[data-unknow]"); if (u) { st.known.delete(u.dataset.unknow); render(); }
+});
+$("#target").addEventListener("change", e => { st.target = e.target.value; st.edge = null; render(); });
+$("#search").addEventListener("change", e => { const id = byName[e.target.value.trim().toLowerCase()]; if (id != null) { st.target = name(id); $("#target").value = st.target; st.edge = null; e.target.value = ""; render(); } });
+$("#depth").addEventListener("input", e => { st.depth = +e.target.value; $("#depthv").textContent = st.depth; render(); });
+$("#alpha").addEventListener("input", e => { st.alpha = +e.target.value; $("#alphav").textContent = st.alpha.toFixed(2); runPPR(G.t); });
+$("#roots").addEventListener("change", e => { st.roots = e.target.checked; render(); });
+$("#v3fp").addEventListener("change", e => { st.v3fp = e.target.checked; render(); });
+$("#clear").addEventListener("click", () => { st.known.clear(); render(); });
+const ro = new ResizeObserver(() => { if (G) drawTree(); }); ro.observe($(".treewrap"));
+
+fetch("data.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(boot).catch(err => {
+  $("#ttitle").textContent = "Could not load the data file";
+  $("#cycles").textContent = String(err);
+});
+
+// Desktop app: install button outside the app window, own icon inside it
+function drawIcon() {
+  const c = document.createElement("canvas"); c.width = c.height = 256; const g = c.getContext("2d");
+  g.fillStyle = "#1d3c34"; g.beginPath(); g.roundRect(0, 0, 256, 256, 56); g.fill();
+  g.strokeStyle = "rgba(241,239,230,.8)"; g.lineWidth = 10; g.lineCap = "round";
+  const N = [[64, 70], [128, 70], [192, 70], [96, 140], [176, 140], [128, 200]];
+  for (const [a, b] of [[0, 3], [1, 3], [1, 4], [2, 4], [3, 5], [4, 5]]) { g.beginPath(); g.moveTo(...N[a]); g.lineTo(...N[b]); g.stroke(); }
+  N.forEach(([x, y], i) => { g.fillStyle = i === 5 ? "#f2d46b" : "#f1efe6"; g.beginPath(); g.arc(x, y, i === 5 ? 24 : 17, 0, 7); g.fill(); });
+  return c.toDataURL("image/png");
+}
+(async () => {
+  const desktop = await window.claude?.use?.("desktop");
+  if (desktop?.app?.dock) { desktop.app.dock.setIcon(drawIcon()).catch(console.error); return; }
+  const btn = $("#install");
+  const offer = state => {
+    if (state === "opened" || state === "cancelled") return;
+    const open = state === "installed" && desktop.install.open;
+    if (open || state === "available") { btn.style.display = "inline-block"; btn.textContent = open ? "Open app" : "Install as app"; btn.onclick = () => desktop.install[open ? "open" : "request"]().then(offer, console.error); }
+    else btn.style.display = "none";
+  };
+  try { offer(await desktop?.install?.state()); } catch (e) { console.error(e); }
+})();
+}
+</script>
+</body>
+</html>
