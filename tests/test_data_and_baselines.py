@@ -103,7 +103,25 @@ def test_degree_prior_and_onehot_id_baselines() -> None:
     _, _, _, _, oh_m = fit_and_tune_onehot_id(train_rows, dev_rows)
     assert oh_m["f1"] == pytest.approx(1.0)
 
-    # Low-rank bilinear head learns asymmetric direction
+
+def test_b1_bilinear_baseline() -> None:
+    """Low-rank bilinear head learns asymmetric direction (skipped if torch not in CI)."""
+    pytest.importorskip("torch")
+    train_rows = [
+        {"src_id": 1, "dst_id": 2, "label": 1},
+        {"src_id": 1, "dst_id": 3, "label": 1},
+        {"src_id": 1, "dst_id": 4, "label": 1},
+        {"src_id": 2, "dst_id": 1, "label": 0},
+        {"src_id": 3, "dst_id": 1, "label": 0},
+        {"src_id": 4, "dst_id": 1, "label": 0},
+        {"src_id": 2, "dst_id": 3, "label": 0},
+        {"src_id": 3, "dst_id": 4, "label": 0},
+    ]
+    dev_rows = [
+        {"src_id": 1, "dst_id": 5, "label": 1},
+        {"src_id": 5, "dst_id": 1, "label": 0},
+        {"src_id": 2, "dst_id": 4, "label": 0},
+    ]
     vecs = {
         1: np.array([1.0, 0.0, 0.0, 0.0], dtype=np.float32),
         2: np.array([0.0, 1.0, 0.0, 0.0], dtype=np.float32),
