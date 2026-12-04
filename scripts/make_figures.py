@@ -2,8 +2,8 @@
 
 Figures generated into results/figures/:
 1. fig1_scaling_benchmark.png    — Sparse PPR CPU latency (2k -> 200k nodes) vs 100ms SLA
-2. fig2_test_seen_vs_unseen.png  — Locked test_seen vs test_unseen_concepts (Overall vs Non-Hub F1)
-3. fig3_retrieval_ablation.png   — Pure retrieval (V2 Flat vs V3 HippoRAG 2 vs V3 Pure Graph)
+2. fig2_baseline_comparison.png  — Locked test_seen vs test_unseen_concepts (Overall vs Non-Hub F1)
+3. fig3_retrieval_diagnostics.png — Pure retrieval (V2 Flat vs V3 HippoRAG 2 vs V3 Pure Graph)
 4. fig4_negative_strata_fpr.png  — FPR by negative stratum + Reweighted Natural Precision (2.19%)
 5. fig5_error_taxonomy.png       — 60-Error Audit taxonomy breakdown
 """
@@ -15,6 +15,7 @@ import json
 from pathlib import Path
 
 import matplotlib
+import matplotlib.ticker
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -59,17 +60,23 @@ def make_fig1_scaling() -> bool:
             f"{y:.1f} ms",
             (x, y),
             textcoords="offset points",
-            xytext=(0, 7),
+            xytext=(0, -11),
             ha="center",
+            va="top",
             fontsize=8,
         )
 
-    ax.set_xlabel("Graph Size (Thousands of Nodes, avg degree = 10)")
-    ax.set_ylabel("Query-Time PPR Latency (ms)")
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xticks(nodes)
+    ax.set_xticklabels([f"{n:g}k" for n in nodes])
+    ax.xaxis.set_minor_locator(matplotlib.ticker.NullLocator())
+    ax.set_xlabel("Graph Size (nodes, avg degree = 10; log scale)")
+    ax.set_ylabel("Query-Time PPR Latency (ms, log scale)")
     ax.set_title("Sparse Power-Iteration PPR Latency Scaling (CPU, alpha = 0.15)")
-    ax.set_ylim(0, max(112.0, max(p95) * 1.15))
-    ax.grid(axis="y", alpha=0.25)
-    ax.legend(frameon=False, loc="upper left")
+    ax.set_ylim(0.15, 250.0)
+    ax.grid(axis="y", which="major", alpha=0.25)
+    ax.legend(frameon=False, loc="lower right")
     fig.tight_layout()
     fig.savefig(FIG_DIR / "fig1_scaling_benchmark.png", dpi=300)
     plt.close(fig)
@@ -158,9 +165,9 @@ def make_fig3_retrieval_ablation() -> bool:
         ("implicit_bridge", "Implicit Multi-Hop\n(No Wiki Link)"),
     ]
     retrievers = [
-        ("V2_Flat", "V2 Flat RAG (beta=0)", "#94a3b8"),
-        ("V3_HippoRAG2_b0.5", "V3 HippoRAG 2 (beta=0.5)", "#2563eb"),
-        ("V3_PureGraph_b1.0", "V3 Pure Graph (beta=1.0)", "#059669"),
+        ("V2_Flat", "V2 Flat RAG (multi-query dense)", "#94a3b8"),
+        ("V3_HippoRAG2_b0.5", "V3 HippoRAG 2 (beta=0.5, evaluated end-to-end)", "#2563eb"),
+        ("V3_PureGraph_b1.0", "V3 pure graph (beta=1.0, post-hoc, no LLM run)", "#059669"),
     ]
     x = np.arange(len(metrics))
     w = 0.25
@@ -189,12 +196,13 @@ def make_fig3_retrieval_ablation() -> bool:
         ax.set_ylim(0, 0.62)
         ax.grid(axis="y", alpha=0.25)
 
-    axes[0].set_ylabel("Retrieval Hit Rate @ k = 4")
-    axes[1].legend(frameon=False, loc="upper right")
+    axes[0].set_ylabel("Graph-defined bridge hit rate @ k = 4")
+    handles, labels = axes[0].get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", ncol=3, frameon=False)
     fig.suptitle(
         "Standalone Retrieval Ablation: Flat RAG vs. HippoRAG Graph Diffusion", fontweight="bold"
     )
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
     fig.savefig(FIG_DIR / "fig3_retrieval_diagnostics.png", dpi=300)
     plt.close(fig)
     return True
