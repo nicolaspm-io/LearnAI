@@ -1,13 +1,11 @@
-"""Generate publication-quality 300-dpi figures from LearnAI experiment outputs.
+"""Generate all 5 publication-ready 300-dpi PNG figures from locked LearnAI results.
 
-Reads dynamically from:
-  - results/scaling_benchmark.csv
-  - results/dev_b0_b1.json
-  - results/dev_b2_and_v3_retrieval.json
-  - results/eval_dev.json (optional, if present)
-  - results/eval_test.json (optional, if present)
-
-Gracefully skips any figure whose required input file is not yet available.
+Figures generated into results/figures/:
+1. fig1_scaling_benchmark.png    — Sparse PPR CPU latency (2k -> 200k nodes) vs 100ms SLA
+2. fig2_test_seen_vs_unseen.png  — Locked test_seen vs test_unseen_concepts (Overall vs Non-Hub F1)
+3. fig3_retrieval_ablation.png   — Pure retrieval (V2 Flat vs V3 HippoRAG 2 vs V3 Pure Graph)
+4. fig4_negative_strata_fpr.png  — FPR by negative stratum + Reweighted Natural Precision (2.19%)
+5. fig5_error_taxonomy.png       — 60-Error Audit taxonomy breakdown
 """
 
 from __future__ import annotations
@@ -15,415 +13,303 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
-from typing import Any
 
 import matplotlib
 
 matplotlib.use("Agg")
-
 import matplotlib.pyplot as plt
 import numpy as np
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RESULTS_DIR = PROJECT_ROOT / "results"
-FIGURES_DIR = RESULTS_DIR / "figures"
+FIG_DIR = RESULTS_DIR / "figures"
 
-# Clean, accessible palette
-PALETTE = {
-    "navy": "#1B365D",
-    "teal": "#008080",
-    "amber": "#D97706",
-    "coral": "#DC2626",
-    "indigo": "#4F46E5",
-    "slate": "#64748B",
-    "emerald": "#059669",
-}
-
-
-def _configure_style() -> None:
-    plt.rcParams.update(
-        {
-            "figure.dpi": 300,
-            "savefig.dpi": 300,
-            "font.size": 10,
-            "axes.titlesize": 11,
-            "axes.titleweight": "bold",
-            "axes.labelsize": 10,
-            "xtick.labelsize": 9,
-            "ytick.labelsize": 9,
-            "legend.fontsize": 8.5,
-            "axes.spines.top": False,
-            "axes.spines.right": False,
-            "axes.grid": True,
-            "grid.alpha": 0.25,
-            "grid.linestyle": "--",
-        }
-    )
+plt.rcParams.update(
+    {
+        "font.size": 10,
+        "axes.titlesize": 11,
+        "axes.labelsize": 10,
+        "xtick.labelsize": 9,
+        "ytick.labelsize": 9,
+        "legend.fontsize": 9,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
+    }
+)
 
 
-def _load_json(path: Path) -> dict[str, Any] | None:
+def make_fig1_scaling() -> bool:
+    """Plot sparse PPR CPU latency from 2k to 200k nodes."""
+    path = RESULTS_DIR / "scaling_benchmark.csv"
     if not path.exists():
-        return None
-    return json.loads(path.read_text(encoding="utf-8"))
+        return False
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    nodes = [int(r["n_nodes"]) / 1000.0 for r in rows]
+    med = [float(r["median_ms"]) for r in rows]
+    p95 = [float(r["p95_ms"]) for r in rows]
 
-
-def make_fig1_scaling(out_dir: Path) -> Path | None:
-    """Plot HippoRAG PPR runtime scaling (median & p95 ms vs node count)."""
-    csv_path = RESULTS_DIR / "scaling_benchmark.csv"
-    if not csv_path.exists():
-        print(f"[SKIP] fig1_scaling_benchmark.png (missing {csv_path.name})")
-        return None
-
-    nodes, edges, med_ms, p95_ms = [], [], [], []
-    with csv_path.open("r", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            nodes.append(int(row["n_nodes"]))
-            edges.append(int(row["n_edges"]))
-            med_ms.append(float(row["median_ms"]))
-            p95_ms.append(float(row["p95_ms"]))
-
-    if not nodes:
-        print(f"[SKIP] fig1_scaling_benchmark.png (empty {csv_path.name})")
-        return None
-
-    fig, ax = plt.subplots(figsize=(6.8, 4.2), constrained_layout=True)
-    x = np.array(nodes) / 1000.0
-
+    fig, ax = plt.subplots(figsize=(6.8, 4.0))
+    ax.plot(nodes, med, marker="o", linewidth=2.2, color="#2563eb", label="Median latency (CPU)")
     ax.plot(
-        x,
-        med_ms,
-        marker="o",
-        linewidth=2.2,
-        color=PALETTE["teal"],
-        label="Median latency (ms)",
+        nodes, p95, marker="s", linestyle="--", linewidth=1.6, color="#60a5fa", label="p95 latency"
     )
-    ax.plot(
-        x,
-        p95_ms,
-        marker="s",
-        linewidth=2.0,
-        linestyle="--",
-        color=PALETTE["navy"],
-        label="p95 latency (ms)",
-    )
-    ax.fill_between(x, med_ms, p95_ms, color=PALETTE["teal"], alpha=0.12)
-
-    for xi, ym, yp, ne in zip(x, med_ms, p95_ms, edges):
+    ax.axhline(100.0, color="#dc2626", linestyle=":", linewidth=1.6, label="100 ms interactive SLA")
+    for x, y in zip(nodes, med):
         ax.annotate(
-            f"{yp:.1f} ms\n({ne / 1e6:.2f}M edges)" if ne >= 1e6 else f"{yp:.1f} ms",
-            xy=(xi, yp),
-            xytext=(0, 8),
+            f"{y:.1f} ms",
+            (x, y),
             textcoords="offset points",
+            xytext=(0, 7),
             ha="center",
             fontsize=8,
-            color=PALETTE["navy"],
         )
 
-    ax.axhline(100.0, color=PALETTE["coral"], linestyle=":", linewidth=1.2, label="100 ms budget")
-    ax.set_xlabel("Graph Size (Thousands of Nodes, |V|)")
-    ax.set_ylabel("Power-Iteration PPR Runtime (ms)")
-    ax.set_title("HippoRAG PPR Scaling Benchmark (alpha = 0.15, ~10 edges/node)")
-    ax.set_ylim(0, max(max(p95_ms) * 1.25, 110.0))
-    ax.legend(loc="upper left", frameon=True)
-
-    out_path = out_dir / "fig1_scaling_benchmark.png"
-    fig.savefig(out_path, bbox_inches="tight")
+    ax.set_xlabel("Graph Size (Thousands of Nodes, avg degree = 10)")
+    ax.set_ylabel("Query-Time PPR Latency (ms)")
+    ax.set_title("Sparse Power-Iteration PPR Latency Scaling (CPU, alpha = 0.15)")
+    ax.set_ylim(0, max(112.0, max(p95) * 1.15))
+    ax.grid(axis="y", alpha=0.25)
+    ax.legend(frameon=False, loc="upper left")
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig1_scaling_benchmark.png", dpi=300)
     plt.close(fig)
-    return out_path
+    return True
 
 
-def _extract_f1_record(name: str, metrics: dict[str, Any]) -> dict[str, Any]:
-    hub = metrics.get("hub_stratified", {})
-    return {
-        "name": name,
-        "overall": float(metrics.get("f1", 0.0)),
-        "hub": float(hub.get("hub_source", {}).get("f1", 0.0)),
-        "non_hub": float(hub.get("non_hub_source", {}).get("f1", 0.0)),
-    }
+def make_fig2_seen_vs_unseen() -> bool:
+    """Plot locked test_seen vs test_unseen_concepts Overall F1 and Non-Hub F1."""
+    path = RESULTS_DIR / "summary.csv"
+    if not path.exists():
+        return False
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    by_sm = {(r["split"], r["method"]): r for r in rows}
 
+    methods = [
+        ("DegreePrior", "Degree\nPrior"),
+        ("OneHotID", "OneHot\nID"),
+        ("B0", "B0\nCosine"),
+        ("B1", "B1\nLogReg"),
+        ("B1_Bilinear", "B1\nBilinear"),
+        ("B2_norm", "B2\nPPR"),
+        ("V1", "V1\nZeroShot"),
+        ("V2", "V2\nFlatRAG"),
+        ("V3", "V3\nHippoRAG2"),
+    ]
 
-def make_fig2_baseline_comparison(out_dir: Path) -> Path | None:
-    """Plot Overall F1 vs Hub-Source F1 vs Non-Hub-Source F1 across available methods."""
-    b0_b1 = _load_json(RESULTS_DIR / "dev_b0_b1.json")
-    b2_v3 = _load_json(RESULTS_DIR / "dev_b2_and_v3_retrieval.json")
-    eval_dev = _load_json(RESULTS_DIR / "eval_dev.json")
-    eval_test = _load_json(RESULTS_DIR / "eval_test.json")
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.3), sharey=True)
+    x = np.arange(len(methods))
+    w = 0.36
 
-    if b0_b1 is None and b2_v3 is None and eval_dev is None and eval_test is None:
-        print("[SKIP] fig2_baseline_comparison.png (no baseline/eval JSONs found)")
-        return None
+    for ax, split, title in (
+        (axes[0], "test_seen", "Locked test_seen (n = 960)"),
+        (axes[1], "test_unseen_concepts", "Locked test_unseen_concepts (n = 532, 133 unseen pos)"),
+    ):
+        overall = [float(by_sm[(split, m)]["f1"]) for m, _ in methods]
+        nonhub = [float(by_sm[(split, m)]["non_hub_f1"]) for m, _ in methods]
 
-    records: list[dict[str, Any]] = []
-    if b0_b1 and "dev" in b0_b1:
-        for method in ("DegreePrior", "OneHotID"):
-            if method in b0_b1["dev"]:
-                records.append(_extract_f1_record(f"{method}\n(dev)", b0_b1["dev"][method]))
+        ax.bar(x - w / 2, overall, width=w, color="#94a3b8", label="Overall F1 (Hub-dominated)")
+        b2 = ax.bar(x + w / 2, nonhub, width=w, color="#2563eb", label="Non-Hub-Source F1")
 
-    if b2_v3 and "dev_b2" in b2_v3:
-        for method in ("B2_norm", "B2_raw"):
-            if method in b2_v3["dev_b2"]:
-                records.append(_extract_f1_record(f"{method}\n(dev)", b2_v3["dev_b2"][method]))
+        # Highlight V3 Non-Hub on unseen
+        if split == "test_unseen_concepts":
+            b2[-1].set_color("#059669")
+            b2[1].set_color("#dc2626")  # OneHotID collapse
 
-    if eval_dev and "summary" in eval_dev:
-        for row in eval_dev["summary"]:
-            if row.get("split") == "dev":
-                records.append(_extract_f1_record(f"{row['method']}\n(dev)", row))
-
-    if eval_test and "summary" in eval_test:
-        for row in eval_test["summary"]:
-            if row.get("split") == "test_seen":
-                records.append(_extract_f1_record(f"{row['method']}\n(test_seen)", row))
-
-    if not records:
-        print("[SKIP] fig2_baseline_comparison.png (no comparable records found)")
-        return None
-
-    labels = [r["name"] for r in records]
-    overall = [r["overall"] for r in records]
-    hub_f1 = [r["hub"] for r in records]
-    nonhub_f1 = [r["non_hub"] for r in records]
-
-    x = np.arange(len(labels))
-    width = 0.26
-
-    fig_w = max(7.2, 1.35 * len(labels))
-    fig, ax = plt.subplots(figsize=(fig_w, 4.6), constrained_layout=True)
-
-    b1 = ax.bar(x - width, overall, width, label="Overall F1", color=PALETTE["navy"])
-    b2 = ax.bar(x, hub_f1, width, label="Hub-Source F1", color=PALETTE["teal"])
-    b3 = ax.bar(x + width, nonhub_f1, width, label="Non-Hub-Source F1", color=PALETTE["amber"])
-
-    for bars in (b1, b2, b3):
-        for bar in bars:
+        for bar in b2:
             h = bar.get_height()
-            ax.annotate(
+            ax.text(
+                bar.get_x() + bar.get_width() / 2,
+                h + 0.015,
                 f"{h:.2f}",
-                xy=(bar.get_x() + bar.get_width() / 2, h),
-                xytext=(0, 3),
-                textcoords="offset points",
                 ha="center",
                 va="bottom",
                 fontsize=7.5,
+                fontweight="bold",
             )
 
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylabel("F1 Score")
-    ax.set_ylim(0, 1.12)
-    ax.set_title("Overall vs. Hub-Stratified F1 Across Baselines & RAG Systems")
-    ax.legend(loc="upper right", ncol=3, frameon=True)
+        ax.set_xticks(x)
+        ax.set_xticklabels([lbl for _, lbl in methods], fontsize=8)
+        ax.set_title(title)
+        ax.set_ylim(0, 1.0)
+        ax.grid(axis="y", alpha=0.25)
 
-    out_path = out_dir / "fig2_baseline_comparison.png"
-    fig.savefig(out_path, bbox_inches="tight")
+    axes[0].set_ylabel("F1 Score (Positive Class)")
+    axes[1].legend(frameon=False, loc="upper right")
+    fig.suptitle(
+        "Hub Shortcuts vs. True Semantic Generalization (All 9 Methods)", fontweight="bold"
+    )
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig2_baseline_comparison.png", dpi=300)
     plt.close(fig)
-    return out_path
+    return True
 
 
-def make_fig3_retrieval_diagnostics(out_dir: Path) -> Path | None:
-    """Plot V2 vs V3 retrieval diagnostics (if eval JSON exists) and/or V3 ablation."""
-    b2_v3 = _load_json(RESULTS_DIR / "dev_b2_and_v3_retrieval.json")
-    eval_test = _load_json(RESULTS_DIR / "eval_test.json")
-    eval_dev = _load_json(RESULTS_DIR / "eval_dev.json")
+def make_fig3_retrieval_ablation() -> bool:
+    """Plot pure-retrieval V2 vs V3 HippoRAG 2 (beta=0.5) vs V3 Pure Graph (beta=1.0)."""
+    path = RESULTS_DIR / "test_retrieval_ablation.json"
+    if not path.exists():
+        return False
+    data = json.loads(path.read_text(encoding="utf-8"))
 
-    v2_v3_rows: list[tuple[str, dict[str, Any], dict[str, Any]]] = []
-    for tag, data in (("dev", eval_dev), ("test_seen", eval_test), ("test_unseen", eval_test)):
-        if not data or "comparisons" not in data:
-            continue
-        split_key = "test_unseen_concepts" if tag == "test_unseen" else tag
-        comp = data["comparisons"].get(split_key, {})
-        ret = comp.get("retrieval", {})
-        if "V2" in ret and "V3" in ret:
-            v2_v3_rows.append((tag, ret["V2"], ret["V3"]))
-
-    ablation = b2_v3.get("dev_v3_retrieval", {}) if b2_v3 else {}
-
-    if not v2_v3_rows and not ablation:
-        print("[SKIP] fig3_retrieval_diagnostics.png (no retrieval diagnostics found)")
-        return None
-
-    if v2_v3_rows and ablation:
-        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4), constrained_layout=True)
-        _plot_v2_vs_v3_panel(ax1, v2_v3_rows)
-        _plot_v3_ablation_panel(ax2, ablation)
-    elif v2_v3_rows:
-        fig, ax1 = plt.subplots(figsize=(6.8, 4.4), constrained_layout=True)
-        _plot_v2_vs_v3_panel(ax1, v2_v3_rows)
-    else:
-        fig, ax2 = plt.subplots(figsize=(7.2, 4.4), constrained_layout=True)
-        _plot_v3_ablation_panel(ax2, ablation)
-
-    out_path = out_dir / "fig3_retrieval_diagnostics.png"
-    fig.savefig(out_path, bbox_inches="tight")
-    plt.close(fig)
-    return out_path
-
-
-def _plot_v2_vs_v3_panel(
-    ax: plt.Axes,
-    rows: list[tuple[str, dict[str, Any], dict[str, Any]]],
-) -> None:
-    labels = [tag for tag, _, _ in rows]
-    x = np.arange(len(labels))
-    w = 0.19
-
-    v2_bridge = [float(v2.get("bridge_hit_rate", 0.0)) for _, v2, _ in rows]
-    v3_bridge = [float(v3.get("bridge_hit_rate", 0.0)) for _, _, v3 in rows]
-    v2_drift = [float(v2.get("hub_drift_rate", 0.0)) for _, v2, _ in rows]
-    v3_drift = [float(v3.get("hub_drift_rate", 0.0)) for _, _, v3 in rows]
-
-    bars = [
-        ax.bar(x - 1.5 * w, v2_bridge, w, label="V2 Bridge Hit", color=PALETTE["slate"]),
-        ax.bar(x - 0.5 * w, v3_bridge, w, label="V3 Bridge Hit", color=PALETTE["teal"]),
-        ax.bar(x + 0.5 * w, v2_drift, w, label="V2 Hub Drift", color=PALETTE["amber"]),
-        ax.bar(x + 1.5 * w, v3_drift, w, label="V3 Hub Drift", color=PALETTE["coral"]),
+    fig, axes = plt.subplots(1, 2, figsize=(10.5, 4.1), sharey=True)
+    metrics = [
+        ("bridge_hit", "Bridge Hit\nRate"),
+        ("non_hub_bridge", "Non-Hub\nBridge Hit"),
+        ("implicit_bridge", "Implicit Multi-Hop\n(No Wiki Link)"),
     ]
-    for grp in bars:
-        for bar in grp:
-            h = bar.get_height()
-            ax.annotate(
-                f"{h:.2f}",
-                xy=(bar.get_x() + bar.get_width() / 2, h),
-                xytext=(0, 3),
-                textcoords="offset points",
-                ha="center",
-                fontsize=7.5,
-            )
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylabel("Rate")
-    ax.set_ylim(0, max(v2_bridge + v3_bridge + v2_drift + v3_drift + [0.1]) * 1.25)
-    ax.set_title("V2 Flat RAG vs. V3 HippoRAG Retrieval")
-    ax.legend(loc="upper right", ncol=2, frameon=True)
-
-
-def _plot_v3_ablation_panel(ax: plt.Axes, ablation: dict[str, Any]) -> None:
-    keys = list(ablation.keys())
-    pretty = [
-        k.replace("V3_", "").replace("_", "\n").replace("lennorm", "len-norm") for k in keys
+    retrievers = [
+        ("V2_Flat", "V2 Flat RAG (beta=0)", "#94a3b8"),
+        ("V3_HippoRAG2_b0.5", "V3 HippoRAG 2 (beta=0.5)", "#2563eb"),
+        ("V3_PureGraph_b1.0", "V3 Pure Graph (beta=1.0)", "#059669"),
     ]
-    x = np.arange(len(keys))
+    x = np.arange(len(metrics))
     w = 0.25
 
-    bridge = [float(ablation[k].get("bridge_hit_rate", 0.0)) for k in keys]
-    covered = [float(ablation[k].get("both_concepts_covered_rate", 0.0)) for k in keys]
-    drift = [float(ablation[k].get("hub_drift_rate", 0.0)) for k in keys]
+    for ax, split, title in (
+        (axes[0], "test_seen", "test_seen (k = 4, Zero LLM Calls)"),
+        (axes[1], "test_unseen_concepts", "test_unseen_concepts (k = 4, Zero LLM Calls)"),
+    ):
+        k4 = data[split]["k4"]
+        for i, (rkey, rlabel, color) in enumerate(retrievers):
+            vals = [float(k4[rkey][mkey]) for mkey, _ in metrics]
+            bars = ax.bar(x + (i - 1) * w, vals, width=w, color=color, label=rlabel)
+            for bar in bars:
+                h = bar.get_height()
+                ax.text(
+                    bar.get_x() + bar.get_width() / 2,
+                    h + 0.012,
+                    f"{h:.3f}",
+                    ha="center",
+                    va="bottom",
+                    fontsize=7.5,
+                )
+        ax.set_xticks(x)
+        ax.set_xticklabels([lbl for _, lbl in metrics])
+        ax.set_title(title)
+        ax.set_ylim(0, 0.62)
+        ax.grid(axis="y", alpha=0.25)
 
-    b1 = ax.bar(x - w, bridge, w, label="Bridge Hit Rate", color=PALETTE["teal"])
-    b2 = ax.bar(x, covered, w, label="Both Concepts Covered", color=PALETTE["indigo"])
-    b3 = ax.bar(x + w, drift, w, label="Hub Drift Rate", color=PALETTE["coral"])
-
-    for grp in (b1, b2, b3):
-        for bar in grp:
-            h = bar.get_height()
-            ax.annotate(
-                f"{h:.3f}",
-                xy=(bar.get_x() + bar.get_width() / 2, h),
-                xytext=(0, 3),
-                textcoords="offset points",
-                ha="center",
-                fontsize=7.5,
-            )
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(pretty)
-    ax.set_ylabel("Rate")
-    ax.set_ylim(0, max(bridge + covered + drift + [0.05]) * 1.28)
-    ax.set_title("V3 HippoRAG Dev Retrieval Ablation (alpha & Length-Norm)")
-    ax.legend(loc="upper right", frameon=True)
-
-
-def make_fig4_negative_strata_fpr(out_dir: Path) -> Path | None:
-    """Plot False Positive Rate across reversed, wiki_linked, and random negatives."""
-    b0_b1 = _load_json(RESULTS_DIR / "dev_b0_b1.json")
-    b2_v3 = _load_json(RESULTS_DIR / "dev_b2_and_v3_retrieval.json")
-    eval_dev = _load_json(RESULTS_DIR / "eval_dev.json")
-    eval_test = _load_json(RESULTS_DIR / "eval_test.json")
-
-    entries: list[tuple[str, dict[str, float]]] = []
-    if b0_b1 and "dev" in b0_b1:
-        for m in ("DegreePrior", "OneHotID"):
-            if m in b0_b1["dev"] and "fpr_by_kind" in b0_b1["dev"][m]:
-                entries.append((f"{m}\n(dev)", b0_b1["dev"][m]["fpr_by_kind"]))
-
-    if b2_v3 and "dev_b2" in b2_v3:
-        for m in ("B2_norm", "B2_raw"):
-            if m in b2_v3["dev_b2"] and "fpr_by_kind" in b2_v3["dev_b2"][m]:
-                entries.append((f"{m}\n(dev)", b2_v3["dev_b2"][m]["fpr_by_kind"]))
-
-    if eval_dev and "summary" in eval_dev:
-        for row in eval_dev["summary"]:
-            if row.get("split") == "dev" and "fpr_by_kind" in row:
-                entries.append((f"{row['method']}\n(dev)", row["fpr_by_kind"]))
-
-    if eval_test and "summary" in eval_test:
-        for row in eval_test["summary"]:
-            if row.get("split") == "test_seen" and "fpr_by_kind" in row:
-                entries.append((f"{row['method']}\n(test_seen)", row["fpr_by_kind"]))
-
-    if not entries:
-        print("[SKIP] fig4_negative_strata_fpr.png (no fpr_by_kind data found)")
-        return None
-
-    labels = [name for name, _ in entries]
-    fpr_rev = [float(d.get("fpr_reversed", 0.0)) for _, d in entries]
-    fpr_wiki = [float(d.get("fpr_wiki_linked", 0.0)) for _, d in entries]
-    fpr_rand = [float(d.get("fpr_random", 0.0)) for _, d in entries]
-
-    x = np.arange(len(labels))
-    w = 0.26
-
-    fig_w = max(7.2, 1.35 * len(labels))
-    fig, ax = plt.subplots(figsize=(fig_w, 4.5), constrained_layout=True)
-
-    b1 = ax.bar(x - w, fpr_rev, w, label="Reversed (B -> A)", color=PALETTE["coral"])
-    b2 = ax.bar(x, fpr_wiki, w, label="Wiki-Linked", color=PALETTE["amber"])
-    b3 = ax.bar(x + w, fpr_rand, w, label="Random", color=PALETTE["slate"])
-
-    for grp in (b1, b2, b3):
-        for bar in grp:
-            h = bar.get_height()
-            ax.annotate(
-                f"{h:.2f}",
-                xy=(bar.get_x() + bar.get_width() / 2, h),
-                xytext=(0, 3),
-                textcoords="offset points",
-                ha="center",
-                va="bottom",
-                fontsize=7.5,
-            )
-
-    ax.set_xticks(x)
-    ax.set_xticklabels(labels)
-    ax.set_ylabel("False Positive Rate (FPR)")
-    ax.set_ylim(0, min(1.08, max(fpr_rev + fpr_wiki + fpr_rand + [0.1]) * 1.22))
-    ax.set_title("False Positive Rate by Negative Stratum (Lower is Better)")
-    ax.legend(loc="upper left", ncol=3, frameon=True)
-
-    out_path = out_dir / "fig4_negative_strata_fpr.png"
-    fig.savefig(out_path, bbox_inches="tight")
+    axes[0].set_ylabel("Retrieval Hit Rate @ k = 4")
+    axes[1].legend(frameon=False, loc="upper right")
+    fig.suptitle(
+        "Standalone Retrieval Ablation: Flat RAG vs. HippoRAG Graph Diffusion", fontweight="bold"
+    )
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig3_retrieval_diagnostics.png", dpi=300)
     plt.close(fig)
-    return out_path
+    return True
+
+
+def make_fig4_fpr_and_nat_prec() -> bool:
+    """Plot Negative-Stratum FPR and Reweighted Natural Precision at 2.19% prevalence."""
+    path = RESULTS_DIR / "summary.csv"
+    if not path.exists():
+        return False
+    rows = list(csv.DictReader(path.open(encoding="utf-8")))
+    by_sm = {(r["split"], r["method"]): r for r in rows}
+
+    methods = ["DegreePrior", "OneHotID", "B1", "B1_Bilinear", "B2_norm", "V1", "V2", "V3"]
+    labels = ["Degree", "OneHot", "B1", "B1-Bi", "B2", "V1", "V2", "V3"]
+    x = np.arange(len(methods))
+    w = 0.25
+
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 4.0))
+
+    # Left: FPR by negative stratum on test_seen
+    fpr_rev = [float(by_sm[("test_seen", m)]["fpr_reversed"]) for m in methods]
+    fpr_wiki = [float(by_sm[("test_seen", m)]["fpr_wiki_linked"]) for m in methods]
+    fpr_rand = [float(by_sm[("test_seen", m)]["fpr_random"]) for m in methods]
+    axes[0].bar(x - w, fpr_rev, width=w, color="#f59e0b", label="Reversed (B->A)")
+    axes[0].bar(x, fpr_wiki, width=w, color="#dc2626", label="Wiki-Linked Non-Prereq")
+    axes[0].bar(x + w, fpr_rand, width=w, color="#64748b", label="Random")
+    axes[0].set_xticks(x)
+    axes[0].set_xticklabels(labels)
+    axes[0].set_ylabel("False Positive Rate (Lower is Better)")
+    axes[0].set_title("test_seen FPR by Negative Stratum")
+    axes[0].grid(axis="y", alpha=0.25)
+    axes[0].legend(frameon=False, loc="upper left")
+
+    # Right: Reweighted Natural Precision at 2.19% prevalence (seen vs unseen)
+    np_seen = [float(by_sm[("test_seen", m)]["natural_precision_reweighted"]) for m in methods]
+    np_unseen = [
+        float(by_sm[("test_unseen_concepts", m)]["natural_precision_reweighted"]) for m in methods
+    ]
+    w2 = 0.35
+    axes[1].bar(x - w2 / 2, np_seen, width=w2, color="#2563eb", label="test_seen")
+    axes[1].bar(x + w2 / 2, np_unseen, width=w2, color="#059669", label="test_unseen")
+    axes[1].set_xticks(x)
+    axes[1].set_xticklabels(labels)
+    axes[1].set_ylabel("Implied Precision at 2.19% Natural Prevalence")
+    axes[1].set_title("Reweighted Bayes Precision (Real-World Prevalence)")
+    axes[1].set_ylim(0, 0.80)
+    axes[1].grid(axis="y", alpha=0.25)
+    axes[1].legend(frameon=False, loc="upper left")
+
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig4_negative_strata_fpr.png", dpi=300)
+    plt.close(fig)
+    return True
+
+
+def make_fig5_error_taxonomy() -> bool:
+    """Plot the 60-error manual audit breakdown."""
+    path = RESULTS_DIR / "error_audit_summary.json"
+    if not path.exists():
+        return False
+    data = json.loads(path.read_text(encoding="utf-8"))
+    counts = data["counts"]
+
+    items = [
+        ("Label Noise / Over-Broad Hub", counts["label_noise_overbroad_hub"], "#dc2626"),
+        ("Strict Threshold / Indirect Prereq", counts["strict_threshold_indirect"], "#f59e0b"),
+        ("V3 Retrieval Miss (V2 Correct)", counts["retrieval_miss_or_hub_drift"], "#2563eb"),
+        ("Sibling / Related Non-Prereq FP", counts["sibling_or_related_not_prereq"], "#7c3aed"),
+        ("Direction Reversed", counts["direction_reversed"], "#64748b"),
+        ("Concept Ambiguity", counts["concept_ambiguity"], "#94a3b8"),
+    ]
+    labels = [i[0] for i in items][::-1]
+    vals = [i[1] for i in items][::-1]
+    colors = [i[2] for i in items][::-1]
+
+    fig, ax = plt.subplots(figsize=(7.6, 3.8))
+    bars = ax.barh(labels, vals, color=colors)
+    for bar, v in zip(bars, vals):
+        pct = 100.0 * v / data["total_audited"]
+        ax.text(
+            bar.get_width() + 0.7,
+            bar.get_y() + bar.get_height() / 2,
+            f"{v} ({pct:.1f}%)",
+            va="center",
+            fontsize=9,
+            fontweight="bold",
+        )
+    ax.set_xlabel("Number of Audited V3 Errors (n = 60)")
+    ax.set_title("60-Error Manual Audit Taxonomy on Locked test_seen")
+    ax.set_xlim(0, max(vals) + 10)
+    ax.grid(axis="x", alpha=0.25)
+    fig.tight_layout()
+    fig.savefig(FIG_DIR / "fig5_error_taxonomy.png", dpi=300)
+    plt.close(fig)
+    return True
 
 
 def main() -> int:
-    _configure_style()
-    FIGURES_DIR.mkdir(parents=True, exist_ok=True)
-
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     builders = [
-        make_fig1_scaling,
-        make_fig2_baseline_comparison,
-        make_fig3_retrieval_diagnostics,
-        make_fig4_negative_strata_fpr,
+        ("fig1_scaling_benchmark.png", make_fig1_scaling),
+        ("fig2_baseline_comparison.png", make_fig2_seen_vs_unseen),
+        ("fig3_retrieval_diagnostics.png", make_fig3_retrieval_ablation),
+        ("fig4_negative_strata_fpr.png", make_fig4_fpr_and_nat_prec),
+        ("fig5_error_taxonomy.png", make_fig5_error_taxonomy),
     ]
-    created: list[Path] = []
-    for fn in builders:
-        out = fn(FIGURES_DIR)
-        if out is not None:
-            created.append(out)
-            print(f"[CREATED] {out.relative_to(PROJECT_ROOT)}")
-
-    print(f"\nGenerated {len(created)} figure(s) in {FIGURES_DIR.relative_to(PROJECT_ROOT)}")
+    created = 0
+    for name, fn in builders:
+        ok = fn()
+        status = "OK" if ok else "SKIPPED"
+        print(f"  [{status}] {name}")
+        if ok:
+            created += 1
+    print(f"\nGenerated {created}/5 figures in {FIG_DIR.relative_to(PROJECT_ROOT)}")
     return 0
 
 

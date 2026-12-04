@@ -56,7 +56,7 @@ class PrerequisiteJudgment(BaseModel):
 
     is_prerequisite: bool
     confidence: float = Field(ge=0.0, le=1.0)
-    rationale: str = Field(min_length=1, max_length=600)
+    rationale: str = Field(min_length=1, max_length=2500)
     cited_chunk_ids: list[str] = Field(default_factory=list)
 
     @property
@@ -152,7 +152,7 @@ def make_provider_backend(provider: str, model_id: str) -> Callable[[str, str], 
     if prov == "openai":
         from openai import OpenAI
 
-        client = OpenAI()
+        client = OpenAI(max_retries=5, timeout=60.0)
 
         def _call_openai(sys_p: str, usr_p: str) -> dict[str, Any]:
             resp = client.chat.completions.create(
@@ -276,10 +276,20 @@ class CachedLLMJudge:
                 )
 
         t0 = time.perf_counter()
-        raw = self.backend(SYSTEM_PROMPT, user_prompt)
+        raw: dict[str, Any] = {}
+        judgment: PrerequisiteJudgment | None = None
+        for attempt in range(4):
+            try:
+                raw = self.backend(SYSTEM_PROMPT, user_prompt)
+                judgment = parse_json_judgment(str(raw["text"]))
+                break
+            except Exception as exc:
+                if "insufficient_quota" in str(exc).lower() or attempt == 3:
+                    raise
+                time.sleep(1.5 * (2**attempt))
+        assert judgment is not None
         latency_ms = (time.perf_counter() - t0) * 1000.0
 
-        judgment = parse_json_judgment(str(raw["text"]))
         in_tok = int(raw.get("input_tokens", 0))
         out_tok = int(raw.get("output_tokens", 0))
         cost_gbp = estimate_cost_gbp(self.model_id, in_tok, out_tok)

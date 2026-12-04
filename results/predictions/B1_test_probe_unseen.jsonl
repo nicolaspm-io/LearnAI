@@ -1,0 +1,24 @@
+{"pair_id": "NEURO_0001", "src_id": 1001, "dst_id": 1002, "src_name": "Cell (biology)", "dst_name": "Neuron", "label": 1, "kind": "pos", "pred": 0, "score": 0.45062196254730225}
+{"pair_id": "NEURO_0002", "src_id": 1002, "dst_id": 1001, "src_name": "Neuron", "dst_name": "Cell (biology)", "label": 0, "kind": "reversed", "pred": 0, "score": 0.04278774932026863}
+{"pair_id": "NEURO_0003", "src_id": 1002, "dst_id": 1003, "src_name": "Neuron", "dst_name": "Action potential", "label": 1, "kind": "pos", "pred": 0, "score": 0.1300671249628067}
+{"pair_id": "NEURO_0004", "src_id": 1003, "dst_id": 1002, "src_name": "Action potential", "dst_name": "Neuron", "label": 0, "kind": "reversed", "pred": 0, "score": 0.34903255105018616}
+{"pair_id": "NEURO_0005", "src_id": 1002, "dst_id": 1004, "src_name": "Neuron", "dst_name": "Synapse", "label": 1, "kind": "pos", "pred": 0, "score": 0.22609874606132507}
+{"pair_id": "NEURO_0006", "src_id": 1004, "dst_id": 1002, "src_name": "Synapse", "dst_name": "Neuron", "label": 0, "kind": "reversed", "pred": 0, "score": 0.13215257227420807}
+{"pair_id": "NEURO_0007", "src_id": 1004, "dst_id": 1005, "src_name": "Synapse", "dst_name": "Synaptic plasticity", "label": 1, "kind": "pos", "pred": 0, "score": 0.03959474712610245}
+{"pair_id": "NEURO_0008", "src_id": 1005, "dst_id": 1004, "src_name": "Synaptic plasticity", "dst_name": "Synapse", "label": 0, "kind": "reversed", "pred": 0, "score": 0.3598024845123291}
+{"pair_id": "NEURO_0009", "src_id": 1005, "dst_id": 1006, "src_name": "Synaptic plasticity", "dst_name": "Long-term potentiation", "label": 1, "kind": "pos", "pred": 1, "score": 0.6107557415962219}
+{"pair_id": "NEURO_0010", "src_id": 1006, "dst_id": 1005, "src_name": "Long-term potentiation", "dst_name": "Synaptic plasticity", "label": 0, "kind": "reversed", "pred": 0, "score": 0.04563874006271362}
+{"pair_id": "NEURO_0011", "src_id": 1005, "dst_id": 1007, "src_name": "Synaptic plasticity", "dst_name": "Hebbian theory", "label": 1, "kind": "pos", "pred": 0, "score": 0.14030513167381287}
+{"pair_id": "NEURO_0012", "src_id": 1007, "dst_id": 1005, "src_name": "Hebbian theory", "dst_name": "Synaptic plasticity", "label": 0, "kind": "reversed", "pred": 0, "score": 0.23676487803459167}
+{"pair_id": "NEURO_0013", "src_id": 1006, "dst_id": 1009, "src_name": "Long-term potentiation", "dst_name": "Memory consolidation", "label": 1, "kind": "pos", "pred": 0, "score": 0.019541695713996887}
+{"pair_id": "NEURO_0014", "src_id": 1009, "dst_id": 1006, "src_name": "Memory consolidation", "dst_name": "Long-term potentiation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5154767036437988}
+{"pair_id": "NEURO_0015", "src_id": 1008, "dst_id": 1009, "src_name": "Hippocampus", "dst_name": "Memory consolidation", "label": 1, "kind": "pos", "pred": 0, "score": 0.024755604565143585}
+{"pair_id": "NEURO_0016", "src_id": 1009, "dst_id": 1008, "src_name": "Memory consolidation", "dst_name": "Hippocampus", "label": 0, "kind": "reversed", "pred": 0, "score": 0.06763674318790436}
+{"pair_id": "NEURO_0017", "src_id": 1008, "dst_id": 1011, "src_name": "Hippocampus", "dst_name": "Episodic memory", "label": 1, "kind": "pos", "pred": 0, "score": 0.0037393313832581043}
+{"pair_id": "NEURO_0018", "src_id": 1011, "dst_id": 1008, "src_name": "Episodic memory", "dst_name": "Hippocampus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5358132123947144}
+{"pair_id": "NEURO_0019", "src_id": 1007, "dst_id": 158, "src_name": "Hebbian theory", "dst_name": "Artificial neural network", "label": 1, "kind": "pos", "pred": 0, "score": 0.3249565660953522}
+{"pair_id": "NEURO_0020", "src_id": 158, "dst_id": 1007, "src_name": "Artificial neural network", "dst_name": "Hebbian theory", "label": 0, "kind": "reversed", "pred": 0, "score": 0.03206000477075577}
+{"pair_id": "NEURO_0021", "src_id": 1010, "dst_id": 1006, "src_name": "Working memory", "dst_name": "Long-term potentiation", "label": 0, "kind": "sibling_or_distant", "pred": 0, "score": 0.3419433534145355}
+{"pair_id": "NEURO_0022", "src_id": 1003, "dst_id": 1008, "src_name": "Action potential", "dst_name": "Hippocampus", "label": 0, "kind": "sibling_or_distant", "pred": 0, "score": 0.05986255779862404}
+{"pair_id": "NEURO_0023", "src_id": 1011, "dst_id": 1007, "src_name": "Episodic memory", "dst_name": "Hebbian theory", "label": 0, "kind": "sibling_or_distant", "pred": 1, "score": 0.635735809803009}
+{"pair_id": "NEURO_0024", "src_id": 1001, "dst_id": 1010, "src_name": "Cell (biology)", "dst_name": "Working memory", "label": 0, "kind": "sibling_or_distant", "pred": 0, "score": 0.16602090001106262}

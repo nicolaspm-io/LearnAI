@@ -1,0 +1,86 @@
+{
+  "test_seen": {
+    "k4": {
+      "V2_Flat": {
+        "bridge_hit": 0.096,
+        "non_hub_bridge": 0.174,
+        "implicit_bridge": 0.025,
+        "hub_drift": 0.015
+      },
+      "V3_HippoRAG2_b0.5": {
+        "bridge_hit": 0.096,
+        "non_hub_bridge": 0.174,
+        "implicit_bridge": 0.015,
+        "hub_drift": 0.026
+      },
+      "V3_PureGraph_b1.0": {
+        "bridge_hit": 0.146,
+        "non_hub_bridge": 0.244,
+        "implicit_bridge": 0.044,
+        "hub_drift": 0.021
+      }
+    },
+    "k8": {
+      "V2_Flat": {
+        "bridge_hit": 0.113,
+        "non_hub_bridge": 0.198,
+        "implicit_bridge": 0.025,
+        "hub_drift": 0.03
+      },
+      "V3_HippoRAG2_b0.5": {
+        "bridge_hit": 0.129,
+        "non_hub_bridge": 0.233,
+        "implicit_bridge": 0.034,
+        "hub_drift": 0.03
+      },
+      "V3_PureGraph_b1.0": {
+        "bridge_hit": 0.163,
+        "non_hub_bridge": 0.267,
+        "implicit_bridge": 0.054,
+        "hub_drift": 0.027
+      }
+    }
+  },
+  "test_unseen_concepts": {
+    "k4": {
+      "V2_Flat": {
+        "bridge_hit": 0.241,
+        "non_hub_bridge": 0.32,
+        "implicit_bridge": 0.027,
+        "hub_drift": 0.007
+      },
+      "V3_HippoRAG2_b0.5": {
+        "bridge_hit": 0.301,
+        "non_hub_bridge": 0.4,
+        "implicit_bridge": 0.067,
+        "hub_drift": 0.013
+      },
+      "V3_PureGraph_b1.0": {
+        "bridge_hit": 0.383,
+        "non_hub_bridge": 0.533,
+        "implicit_bridge": 0.093,
+        "hub_drift": 0.011
+      }
+    },
+    "k8": {
+      "V2_Flat": {
+        "bridge_hit": 0.308,
+        "non_hub_bridge": 0.413,
+        "implicit_bridge": 0.04,
+        "hub_drift": 0.016
+      },
+      "V3_HippoRAG2_b0.5": {
+        "bridge_hit": 0.368,
+        "non_hub_bridge": 0.507,
+        "implicit_bridge": 0.08,
+        "hub_drift": 0.015
+      },
+      "V3_PureGraph_b1.0": {
+        "bridge_hit": 0.398,
+        "non_hub_bridge": 0.56,
+        "implicit_bridge": 0.107,
+        "hub_drift": 0.014
+      }
+    }
+  }
+}

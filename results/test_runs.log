@@ -1,0 +1,1 @@
+2026-12-03T19:40:40.801265+00:00 | mode=test | provider=openai | model=gpt-4.1 | emb=BAAI/bge-large-en-v1.5 | k=4 | alpha=0.15 | api_calls=4548 | cost_gbp=10.2649

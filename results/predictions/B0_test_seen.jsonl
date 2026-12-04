@@ -1,0 +1,960 @@
+{"pair_id": "LB_000614", "src_id": 44, "dst_id": 155, "src_name": "Latent Dirichlet allocation", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5030179023742676}
+{"pair_id": "LB_001159", "src_id": 209, "dst_id": 172, "src_name": "dual decomposition", "dst_name": "Normalization", "label": 0, "kind": "random", "pred": 1, "score": 0.45565515756607056}
+{"pair_id": "LB_000692", "src_id": 167, "dst_id": 127, "src_name": "T-SNE", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5014830827713013}
+{"pair_id": "LB_000564", "src_id": 9, "dst_id": 127, "src_name": "Scientific article summarization", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.528384804725647}
+{"pair_id": "LB_001175", "src_id": 60, "dst_id": 171, "src_name": "Morphological Disambiguation", "dst_name": "Feature Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5299390554428101}
+{"pair_id": "LB_001018", "src_id": 12, "dst_id": 197, "src_name": "Attention Models", "dst_name": "graph convolutional networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5856029987335205}
+{"pair_id": "LB_001023", "src_id": 28, "dst_id": 26, "src_name": "Logistic Regression", "dst_name": "Backpropagation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5676922798156738}
+{"pair_id": "LB_000811", "src_id": 154, "dst_id": 117, "src_name": "Chomsky hierarchy", "dst_name": "Earley parsing", "label": 1, "kind": "pos", "pred": 1, "score": 0.6059948205947876}
+{"pair_id": "LB_001194", "src_id": 33, "dst_id": 149, "src_name": "Dependency Parsing", "dst_name": "Gated recurrent units", "label": 0, "kind": "random", "pred": 1, "score": 0.5249859094619751}
+{"pair_id": "LB_000847", "src_id": 149, "dst_id": 182, "src_name": "Gated recurrent units", "dst_name": "Bidirectional recurrent neural networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.67268967628479}
+{"pair_id": "LB_000618", "src_id": 156, "dst_id": 127, "src_name": "Linear discriminant analysis", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.526775062084198}
+{"pair_id": "LB_001137", "src_id": 166, "dst_id": 29, "src_name": "Singular-value decomposition", "dst_name": "Semantic Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.5290036201477051}
+{"pair_id": "LB_001082", "src_id": 149, "dst_id": 91, "src_name": "Gated recurrent units", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4409446120262146}
+{"pair_id": "LB_000643", "src_id": 155, "dst_id": 169, "src_name": "Conditional probability", "dst_name": "Monte Carlo Tree Search", "label": 1, "kind": "pos", "pred": 1, "score": 0.5195461511611938}
+{"pair_id": "LB_000593", "src_id": 202, "dst_id": 179, "src_name": "linear algebra", "dst_name": "Cross entropy", "label": 1, "kind": "pos", "pred": 1, "score": 0.48813968896865845}
+{"pair_id": "LB_000440", "src_id": 14, "dst_id": 203, "src_name": "Semantic Role Labeling", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5135214328765869}
+{"pair_id": "LB_000784", "src_id": 190, "dst_id": 174, "src_name": "Crawling the Web", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5001021027565002}
+{"pair_id": "LB_001321", "src_id": 174, "dst_id": 196, "src_name": "Data preprocessing", "dst_name": "Game playing in AI", "label": 0, "kind": "random", "pred": 1, "score": 0.5234493613243103}
+{"pair_id": "LB_000768", "src_id": 130, "dst_id": 168, "src_name": "Backpropagation through time", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5302555561065674}
+{"pair_id": "LB_001241", "src_id": 191, "dst_id": 95, "src_name": "citation networks", "dst_name": "PageRank", "label": 0, "kind": "random", "pred": 1, "score": 0.5870504975318909}
+{"pair_id": "LB_000888", "src_id": 32, "dst_id": 139, "src_name": "Penn Treebank", "dst_name": "Natural Language Interfaces", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5641976594924927}
+{"pair_id": "LB_000464", "src_id": 54, "dst_id": 194, "src_name": "Automatic summarization", "dst_name": "document representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6121940016746521}
+{"pair_id": "LB_000515", "src_id": 202, "dst_id": 94, "src_name": "linear algebra", "dst_name": "Harmonic functions", "label": 1, "kind": "pos", "pred": 1, "score": 0.5143808126449585}
+{"pair_id": "LB_000717", "src_id": 203, "dst_id": 38, "src_name": "Probability", "dst_name": "Language Modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.6059750914573669}
+{"pair_id": "LB_000477", "src_id": 208, "dst_id": 194, "src_name": "relational databases", "dst_name": "document representation", "label": 1, "kind": "pos", "pred": 1, "score": 0.6575232744216919}
+{"pair_id": "LB_000762", "src_id": 75, "dst_id": 202, "src_name": "Linear Regression", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6735662221908569}
+{"pair_id": "LB_000781", "src_id": 208, "dst_id": 67, "src_name": "relational databases", "dst_name": "A* search", "label": 1, "kind": "pos", "pred": 1, "score": 0.5209542512893677}
+{"pair_id": "LB_001276", "src_id": 183, "dst_id": 49, "src_name": "Query Expansion", "dst_name": "Conditional Random Fields", "label": 0, "kind": "random", "pred": 1, "score": 0.5416674613952637}
+{"pair_id": "LB_000526", "src_id": 103, "dst_id": 48, "src_name": "Speech recognition", "dst_name": "Hidden Markov Models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6605335474014282}
+{"pair_id": "LB_001286", "src_id": 136, "dst_id": 187, "src_name": "Inference", "dst_name": "Hierarchical models", "label": 0, "kind": "random", "pred": 1, "score": 0.5539693832397461}
+{"pair_id": "LB_000416", "src_id": 168, "dst_id": 208, "src_name": "Loss Function", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5486453771591187}
+{"pair_id": "LB_000624", "src_id": 41, "dst_id": 208, "src_name": "Sentence Boundary Recognition", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5275974869728088}
+{"pair_id": "LB_001300", "src_id": 62, "dst_id": 183, "src_name": "One-shot learning", "dst_name": "Query Expansion", "label": 0, "kind": "random", "pred": 1, "score": 0.48228585720062256}
+{"pair_id": "LB_000500", "src_id": 114, "dst_id": 202, "src_name": "Graphical models", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5269229412078857}
+{"pair_id": "LB_001247", "src_id": 105, "dst_id": 135, "src_name": "Matrix factorization", "dst_name": "Linear Programming", "label": 0, "kind": "random", "pred": 1, "score": 0.6594803333282471}
+{"pair_id": "LB_001150", "src_id": 177, "dst_id": 130, "src_name": "Network theory", "dst_name": "Backpropagation through time", "label": 0, "kind": "random", "pred": 1, "score": 0.5095021724700928}
+{"pair_id": "LB_001287", "src_id": 55, "dst_id": 95, "src_name": "Supertagging", "dst_name": "PageRank", "label": 0, "kind": "random", "pred": 1, "score": 0.5255379676818848}
+{"pair_id": "LB_000830", "src_id": 36, "dst_id": 203, "src_name": "Relation Extraction", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5346906781196594}
+{"pair_id": "LB_000946", "src_id": 129, "dst_id": 120, "src_name": "Facial Recognition Systems", "dst_name": "Search Engine indexing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5247102975845337}
+{"pair_id": "LB_000513", "src_id": 205, "dst_id": 28, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "Logistic Regression", "label": 1, "kind": "pos", "pred": 1, "score": 0.5561285614967346}
+{"pair_id": "LB_001323", "src_id": 30, "dst_id": 22, "src_name": "Stemming", "dst_name": "Capsule Networks", "label": 0, "kind": "random", "pred": 0, "score": 0.4218241572380066}
+{"pair_id": "LB_000693", "src_id": 209, "dst_id": 191, "src_name": "dual decomposition", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4430357813835144}
+{"pair_id": "LB_001206", "src_id": 14, "dst_id": 59, "src_name": "Semantic Role Labeling", "dst_name": "Discourse Model", "label": 0, "kind": "random", "pred": 1, "score": 0.6432370543479919}
+{"pair_id": "LB_001231", "src_id": 75, "dst_id": 140, "src_name": "Linear Regression", "dst_name": "Probabilistic context-free grammars", "label": 0, "kind": "random", "pred": 1, "score": 0.4857240319252014}
+{"pair_id": "LB_001228", "src_id": 19, "dst_id": 207, "src_name": "Context sensitive grammar", "dst_name": "graph theory", "label": 0, "kind": "random", "pred": 1, "score": 0.47950971126556396}
+{"pair_id": "LB_001196", "src_id": 175, "dst_id": 198, "src_name": "Robotic locomotion", "dst_name": "Lambda calculus", "label": 0, "kind": "random", "pred": 1, "score": 0.47953537106513977}
+{"pair_id": "LB_001088", "src_id": 48, "dst_id": 82, "src_name": "Hidden Markov Models", "dst_name": "Boltzmann Machine", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6933407783508301}
+{"pair_id": "LB_000635", "src_id": 127, "dst_id": 191, "src_name": "Matrix multiplication", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.5400057435035706}
+{"pair_id": "LB_000795", "src_id": 162, "dst_id": 164, "src_name": "Image Retrieval", "dst_name": "Object Detection", "label": 1, "kind": "pos", "pred": 1, "score": 0.6657376885414124}
+{"pair_id": "LB_000757", "src_id": 128, "dst_id": 78, "src_name": "Differential calculus", "dst_name": "Dual Problems", "label": 1, "kind": "pos", "pred": 1, "score": 0.552776575088501}
+{"pair_id": "LB_000473", "src_id": 209, "dst_id": 95, "src_name": "dual decomposition", "dst_name": "PageRank", "label": 1, "kind": "pos", "pred": 1, "score": 0.4417068660259247}
+{"pair_id": "LB_000672", "src_id": 96, "dst_id": 114, "src_name": "Topic modeling", "dst_name": "Graphical models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6772476434707642}
+{"pair_id": "LB_000716", "src_id": 103, "dst_id": 47, "src_name": "Speech recognition", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.46320641040802}
+{"pair_id": "LB_000886", "src_id": 45, "dst_id": 96, "src_name": "Latent semantic indexing", "dst_name": "Topic modeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6802705526351929}
+{"pair_id": "LB_001238", "src_id": 9, "dst_id": 43, "src_name": "Scientific article summarization", "dst_name": "Automated essay scoring", "label": 0, "kind": "random", "pred": 1, "score": 0.5385819673538208}
+{"pair_id": "LB_000403", "src_id": 81, "dst_id": 80, "src_name": "Kernel Function", "dst_name": "Radial Basis Function Network", "label": 1, "kind": "pos", "pred": 1, "score": 0.6007046699523926}
+{"pair_id": "LB_001183", "src_id": 111, "dst_id": 89, "src_name": "Text mining", "dst_name": "SVM", "label": 0, "kind": "random", "pred": 1, "score": 0.6581037044525146}
+{"pair_id": "LB_000986", "src_id": 44, "dst_id": 151, "src_name": "Latent Dirichlet allocation", "dst_name": "Statistical machine translation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6140950322151184}
+{"pair_id": "LB_000485", "src_id": 204, "dst_id": 151, "src_name": "descriptive statistics and hypothesis testing", "dst_name": "Statistical machine translation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5971207618713379}
+{"pair_id": "LB_000638", "src_id": 195, "dst_id": 178, "src_name": "Seq2seq", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4749307334423065}
+{"pair_id": "LB_000552", "src_id": 22, "dst_id": 98, "src_name": "Capsule Networks", "dst_name": "CNN's", "label": 0, "kind": "reversed", "pred": 1, "score": 0.693358302116394}
+{"pair_id": "LB_000576", "src_id": 34, "dst_id": 208, "src_name": "Tree Adjoining Grammar", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.49228042364120483}
+{"pair_id": "LB_000930", "src_id": 75, "dst_id": 23, "src_name": "Linear Regression", "dst_name": "Reinforcement Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5640379190444946}
+{"pair_id": "LB_001048", "src_id": 172, "dst_id": 28, "src_name": "Normalization", "dst_name": "Logistic Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5933791399002075}
+{"pair_id": "LB_001120", "src_id": 167, "dst_id": 108, "src_name": "T-SNE", "dst_name": "Ensemble learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5555210113525391}
+{"pair_id": "LB_000463", "src_id": 194, "dst_id": 54, "src_name": "document representation", "dst_name": "Automatic summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.6121940016746521}
+{"pair_id": "LB_001057", "src_id": 80, "dst_id": 119, "src_name": "Radial Basis Function Network", "dst_name": "Gradient descent", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6808604598045349}
+{"pair_id": "LB_001311", "src_id": 130, "dst_id": 70, "src_name": "Backpropagation through time", "dst_name": "Chat bots", "label": 0, "kind": "random", "pred": 1, "score": 0.5085538625717163}
+{"pair_id": "LB_000492", "src_id": 112, "dst_id": 205, "src_name": "Bagging", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5255996584892273}
+{"pair_id": "LB_000747", "src_id": 208, "dst_id": 170, "src_name": "relational databases", "dst_name": "Structured Prediction", "label": 1, "kind": "pos", "pred": 1, "score": 0.5124056339263916}
+{"pair_id": "LB_000687", "src_id": 145, "dst_id": 117, "src_name": "Dynamic Programming", "dst_name": "Earley parsing", "label": 1, "kind": "pos", "pred": 1, "score": 0.5192096829414368}
+{"pair_id": "LB_000844", "src_id": 198, "dst_id": 85, "src_name": "Lambda calculus", "dst_name": "First-order logic", "label": 0, "kind": "reversed", "pred": 1, "score": 0.7688947916030884}
+{"pair_id": "LB_000578", "src_id": 170, "dst_id": 127, "src_name": "Structured Prediction", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5656257271766663}
+{"pair_id": "LB_000448", "src_id": 126, "dst_id": 105, "src_name": "Recommendation System", "dst_name": "Matrix factorization", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5499173998832703}
+{"pair_id": "LB_000968", "src_id": 114, "dst_id": 168, "src_name": "Graphical models", "dst_name": "Loss Function", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.561152458190918}
+{"pair_id": "LB_000858", "src_id": 42, "dst_id": 161, "src_name": "Optical Character Recognition", "dst_name": "Computer Vision", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6303130388259888}
+{"pair_id": "LB_000904", "src_id": 24, "dst_id": 169, "src_name": "Q Learning", "dst_name": "Monte Carlo Tree Search", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5463433861732483}
+{"pair_id": "LB_001209", "src_id": 185, "dst_id": 99, "src_name": "Collaborative filtering", "dst_name": "Knowledge representation", "label": 0, "kind": "random", "pred": 1, "score": 0.5260241627693176}
+{"pair_id": "LB_001174", "src_id": 179, "dst_id": 143, "src_name": "Cross entropy", "dst_name": "Particle filter", "label": 0, "kind": "random", "pred": 1, "score": 0.5039162039756775}
+{"pair_id": "LB_001095", "src_id": 87, "dst_id": 195, "src_name": "Noisy channel model", "dst_name": "Seq2seq", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5640472173690796}
+{"pair_id": "LB_000680", "src_id": 191, "dst_id": 114, "src_name": "citation networks", "dst_name": "Graphical models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6167686581611633}
+{"pair_id": "LB_000833", "src_id": 47, "dst_id": 146, "src_name": "Bayes theorem", "dst_name": "Language acquisition", "label": 1, "kind": "pos", "pred": 1, "score": 0.4538012146949768}
+{"pair_id": "LB_000785", "src_id": 155, "dst_id": 32, "src_name": "Conditional probability", "dst_name": "Penn Treebank", "label": 1, "kind": "pos", "pred": 1, "score": 0.4846738576889038}
+{"pair_id": "LB_001026", "src_id": 28, "dst_id": 119, "src_name": "Logistic Regression", "dst_name": "Gradient descent", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.571102499961853}
+{"pair_id": "LB_001106", "src_id": 56, "dst_id": 88, "src_name": "Recursive Neural Network", "dst_name": "Perceptrons algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6624454259872437}
+{"pair_id": "LB_001117", "src_id": 108, "dst_id": 31, "src_name": "Ensemble learning", "dst_name": "Sentiment Analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5892592668533325}
+{"pair_id": "LB_001010", "src_id": 42, "dst_id": 52, "src_name": "Optical Character Recognition", "dst_name": "Part of Speech tagging", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5910605192184448}
+{"pair_id": "LB_000600", "src_id": 74, "dst_id": 203, "src_name": "Evaluation Metrics", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5974346399307251}
+{"pair_id": "LB_000532", "src_id": 91, "dst_id": 127, "src_name": "Clustering", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5732892155647278}
+{"pair_id": "LB_000708", "src_id": 112, "dst_id": 204, "src_name": "Bagging", "dst_name": "descriptive statistics and hypothesis testing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5284644365310669}
+{"pair_id": "LB_000826", "src_id": 180, "dst_id": 203, "src_name": "Activation functions", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5056936740875244}
+{"pair_id": "LB_000586", "src_id": 99, "dst_id": 208, "src_name": "Knowledge representation", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6685736179351807}
+{"pair_id": "LB_001046", "src_id": 27, "dst_id": 160, "src_name": "Word Embedding", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4625933766365051}
+{"pair_id": "LB_000872", "src_id": 64, "dst_id": 203, "src_name": "Bootstrapping", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.517250120639801}
+{"pair_id": "LB_000613", "src_id": 155, "dst_id": 44, "src_name": "Conditional probability", "dst_name": "Latent Dirichlet allocation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5030179023742676}
+{"pair_id": "LB_000939", "src_id": 143, "dst_id": 172, "src_name": "Particle filter", "dst_name": "Normalization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5025405287742615}
+{"pair_id": "LB_000793", "src_id": 194, "dst_id": 183, "src_name": "document representation", "dst_name": "Query Expansion", "label": 1, "kind": "pos", "pred": 1, "score": 0.5805203914642334}
+{"pair_id": "LB_001007", "src_id": 189, "dst_id": 26, "src_name": "Policy gradient methods", "dst_name": "Backpropagation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6919713020324707}
+{"pair_id": "LB_000915", "src_id": 48, "dst_id": 116, "src_name": "Hidden Markov Models", "dst_name": "K means", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5667584538459778}
+{"pair_id": "LB_001272", "src_id": 34, "dst_id": 46, "src_name": "Tree Adjoining Grammar", "dst_name": "Language Identification", "label": 0, "kind": "random", "pred": 1, "score": 0.5612476468086243}
+{"pair_id": "LB_000604", "src_id": 95, "dst_id": 205, "src_name": "PageRank", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4904697835445404}
+{"pair_id": "LB_000675", "src_id": 115, "dst_id": 143, "src_name": "Markov Chain Monte Carlo", "dst_name": "Particle filter", "label": 1, "kind": "pos", "pred": 1, "score": 0.773222029209137}
+{"pair_id": "LB_001140", "src_id": 80, "dst_id": 139, "src_name": "Radial Basis Function Network", "dst_name": "Natural Language Interfaces", "label": 0, "kind": "random", "pred": 1, "score": 0.4949895739555359}
+{"pair_id": "LB_000878", "src_id": 98, "dst_id": 178, "src_name": "CNN's", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4924265742301941}
+{"pair_id": "LB_001108", "src_id": 63, "dst_id": 119, "src_name": "Neural turing machine", "dst_name": "Gradient descent", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6170166730880737}
+{"pair_id": "LB_001303", "src_id": 30, "dst_id": 180, "src_name": "Stemming", "dst_name": "Activation functions", "label": 0, "kind": "random", "pred": 1, "score": 0.48912423849105835}
+{"pair_id": "LB_000481", "src_id": 23, "dst_id": 25, "src_name": "Reinforcement Learning", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.8006311655044556}
+{"pair_id": "LB_000605", "src_id": 128, "dst_id": 199, "src_name": "Differential calculus", "dst_name": "Highway networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.48768851161003113}
+{"pair_id": "LB_001308", "src_id": 175, "dst_id": 85, "src_name": "Robotic locomotion", "dst_name": "First-order logic", "label": 0, "kind": "random", "pred": 1, "score": 0.4887726902961731}
+{"pair_id": "LB_001219", "src_id": 124, "dst_id": 171, "src_name": "Constraint satisfaction", "dst_name": "Feature Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5221701264381409}
+{"pair_id": "LB_000535", "src_id": 47, "dst_id": 73, "src_name": "Bayes theorem", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.43825599551200867}
+{"pair_id": "LB_001036", "src_id": 195, "dst_id": 129, "src_name": "Seq2seq", "dst_name": "Facial Recognition Systems", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4886874854564667}
+{"pair_id": "LB_000686", "src_id": 140, "dst_id": 155, "src_name": "Probabilistic context-free grammars", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5544648766517639}
+{"pair_id": "LB_000706", "src_id": 70, "dst_id": 208, "src_name": "Chat bots", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5018483400344849}
+{"pair_id": "LB_001334", "src_id": 89, "dst_id": 150, "src_name": "SVM", "dst_name": "Gibbs sampling", "label": 0, "kind": "random", "pred": 1, "score": 0.5528510808944702}
+{"pair_id": "LB_001145", "src_id": 63, "dst_id": 78, "src_name": "Neural turing machine", "dst_name": "Dual Problems", "label": 0, "kind": "random", "pred": 1, "score": 0.5044376850128174}
+{"pair_id": "LB_000478", "src_id": 194, "dst_id": 208, "src_name": "document representation", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6575232744216919}
+{"pair_id": "LB_000810", "src_id": 5, "dst_id": 178, "src_name": "Variational Autoencoders", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5445083379745483}
+{"pair_id": "LB_000899", "src_id": 117, "dst_id": 132, "src_name": "Earley parsing", "dst_name": "Shift-Reduce Parsing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7031353116035461}
+{"pair_id": "LB_001012", "src_id": 31, "dst_id": 41, "src_name": "Sentiment Analysis", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5648974180221558}
+{"pair_id": "LB_000734", "src_id": 25, "dst_id": 179, "src_name": "DQN", "dst_name": "Cross entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5109521746635437}
+{"pair_id": "LB_001337", "src_id": 111, "dst_id": 188, "src_name": "Text mining", "dst_name": "smoothing and backoff", "label": 0, "kind": "random", "pred": 1, "score": 0.5590965747833252}
+{"pair_id": "LB_000733", "src_id": 179, "dst_id": 25, "src_name": "Cross entropy", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.5109521746635437}
+{"pair_id": "LB_000554", "src_id": 170, "dst_id": 47, "src_name": "Structured Prediction", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.49789971113204956}
+{"pair_id": "LB_001100", "src_id": 67, "dst_id": 116, "src_name": "A* search", "dst_name": "K means", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5115529298782349}
+{"pair_id": "LB_000909", "src_id": 98, "dst_id": 163, "src_name": "CNN's", "dst_name": "ImageNet", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7396721839904785}
+{"pair_id": "LB_000929", "src_id": 131, "dst_id": 139, "src_name": "Grammar checker", "dst_name": "Natural Language Interfaces", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5499405860900879}
+{"pair_id": "LB_000927", "src_id": 12, "dst_id": 137, "src_name": "Attention Models", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6250659823417664}
+{"pair_id": "LB_000782", "src_id": 67, "dst_id": 208, "src_name": "A* search", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5209542512893677}
+{"pair_id": "LB_000498", "src_id": 96, "dst_id": 208, "src_name": "Topic modeling", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6063698530197144}
+{"pair_id": "LB_001327", "src_id": 197, "dst_id": 152, "src_name": "graph convolutional networks", "dst_name": "Compositional semantics", "label": 0, "kind": "random", "pred": 1, "score": 0.4554394483566284}
+{"pair_id": "LB_000599", "src_id": 203, "dst_id": 74, "src_name": "Probability", "dst_name": "Evaluation Metrics", "label": 1, "kind": "pos", "pred": 1, "score": 0.5974346399307251}
+{"pair_id": "LB_000834", "src_id": 146, "dst_id": 47, "src_name": "Language acquisition", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4538012146949768}
+{"pair_id": "LB_000636", "src_id": 191, "dst_id": 127, "src_name": "citation networks", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5400057435035706}
+{"pair_id": "LB_000923", "src_id": 32, "dst_id": 137, "src_name": "Penn Treebank", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5696924328804016}
+{"pair_id": "LB_000874", "src_id": 137, "dst_id": 203, "src_name": "Long Short-term memory networks", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4845896363258362}
+{"pair_id": "LB_001351", "src_id": 148, "dst_id": 145, "src_name": "Log-linear models", "dst_name": "Dynamic Programming", "label": 0, "kind": "random", "pred": 1, "score": 0.5478744506835938}
+{"pair_id": "LB_001179", "src_id": 162, "dst_id": 156, "src_name": "Image Retrieval", "dst_name": "Linear discriminant analysis", "label": 0, "kind": "random", "pred": 1, "score": 0.4925979971885681}
+{"pair_id": "LB_000866", "src_id": 116, "dst_id": 202, "src_name": "K means", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5140227675437927}
+{"pair_id": "LB_001310", "src_id": 56, "dst_id": 54, "src_name": "Recursive Neural Network", "dst_name": "Automatic summarization", "label": 0, "kind": "random", "pred": 1, "score": 0.5225005745887756}
+{"pair_id": "LB_000789", "src_id": 208, "dst_id": 44, "src_name": "relational databases", "dst_name": "Latent Dirichlet allocation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5630717277526855}
+{"pair_id": "LB_000402", "src_id": 167, "dst_id": 202, "src_name": "T-SNE", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4565873146057129}
+{"pair_id": "LB_000474", "src_id": 95, "dst_id": 209, "src_name": "PageRank", "dst_name": "dual decomposition", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4417068660259247}
+{"pair_id": "LB_000698", "src_id": 13, "dst_id": 127, "src_name": "Knowledge graph", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4979773163795471}
+{"pair_id": "LB_001275", "src_id": 132, "dst_id": 160, "src_name": "Shift-Reduce Parsing", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "random", "pred": 1, "score": 0.4541347622871399}
+{"pair_id": "LB_000683", "src_id": 208, "dst_id": 21, "src_name": "relational databases", "dst_name": "Transfer Learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.5354350805282593}
+{"pair_id": "LB_000514", "src_id": 28, "dst_id": 205, "src_name": "Logistic Regression", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5561285614967346}
+{"pair_id": "LB_000553", "src_id": 47, "dst_id": 170, "src_name": "Bayes theorem", "dst_name": "Structured Prediction", "label": 1, "kind": "pos", "pred": 1, "score": 0.49789971113204956}
+{"pair_id": "LB_000870", "src_id": 199, "dst_id": 202, "src_name": "Highway networks", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.46551916003227234}
+{"pair_id": "LB_000797", "src_id": 203, "dst_id": 49, "src_name": "Probability", "dst_name": "Conditional Random Fields", "label": 1, "kind": "pos", "pred": 1, "score": 0.5661894679069519}
+{"pair_id": "LB_001125", "src_id": 107, "dst_id": 96, "src_name": "Genetic algorithms", "dst_name": "Topic modeling", "label": 0, "kind": "random", "pred": 1, "score": 0.5599427223205566}
+{"pair_id": "LB_000575", "src_id": 208, "dst_id": 34, "src_name": "relational databases", "dst_name": "Tree Adjoining Grammar", "label": 1, "kind": "pos", "pred": 1, "score": 0.49228042364120483}
+{"pair_id": "LB_000426", "src_id": 46, "dst_id": 47, "src_name": "Language Identification", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.49863380193710327}
+{"pair_id": "LB_001058", "src_id": 23, "dst_id": 61, "src_name": "Reinforcement Learning", "dst_name": "Weakly-supervised learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5966346859931946}
+{"pair_id": "LB_000418", "src_id": 25, "dst_id": 127, "src_name": "DQN", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.44906842708587646}
+{"pair_id": "LB_000766", "src_id": 92, "dst_id": 91, "src_name": "K-nn", "dst_name": "Clustering", "label": 0, "kind": "reversed", "pred": 1, "score": 0.639613687992096}
+{"pair_id": "LB_000873", "src_id": 203, "dst_id": 137, "src_name": "Probability", "dst_name": "Long Short-term memory networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4845896363258362}
+{"pair_id": "LB_000903", "src_id": 88, "dst_id": 149, "src_name": "Perceptrons algorithm", "dst_name": "Gated recurrent units", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.563732385635376}
+{"pair_id": "LB_000996", "src_id": 67, "dst_id": 167, "src_name": "A* search", "dst_name": "T-SNE", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5344924926757812}
+{"pair_id": "LB_000794", "src_id": 183, "dst_id": 194, "src_name": "Query Expansion", "dst_name": "document representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5805203914642334}
+{"pair_id": "LB_000472", "src_id": 27, "dst_id": 202, "src_name": "Word Embedding", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5363612174987793}
+{"pair_id": "LB_001164", "src_id": 72, "dst_id": 133, "src_name": "Multi-task Learning", "dst_name": "Speech Synthesis", "label": 0, "kind": "random", "pred": 1, "score": 0.5280553102493286}
+{"pair_id": "LB_000709", "src_id": 48, "dst_id": 169, "src_name": "Hidden Markov Models", "dst_name": "Monte Carlo Tree Search", "label": 1, "kind": "pos", "pred": 1, "score": 0.5746041536331177}
+{"pair_id": "LB_001113", "src_id": 84, "dst_id": 193, "src_name": "dimensionality reduction", "dst_name": "pointer networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5581134557723999}
+{"pair_id": "LB_001301", "src_id": 98, "dst_id": 187, "src_name": "CNN's", "dst_name": "Hierarchical models", "label": 0, "kind": "random", "pred": 1, "score": 0.5299254655838013}
+{"pair_id": "LB_000925", "src_id": 24, "dst_id": 61, "src_name": "Q Learning", "dst_name": "Weakly-supervised learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5758949518203735}
+{"pair_id": "LB_000482", "src_id": 25, "dst_id": 23, "src_name": "DQN", "dst_name": "Reinforcement Learning", "label": 0, "kind": "reversed", "pred": 1, "score": 0.8006311655044556}
+{"pair_id": "LB_000556", "src_id": 169, "dst_id": 208, "src_name": "Monte Carlo Tree Search", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5071888566017151}
+{"pair_id": "LB_001060", "src_id": 112, "dst_id": 12, "src_name": "Bagging", "dst_name": "Attention Models", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6428148746490479}
+{"pair_id": "LB_000807", "src_id": 203, "dst_id": 48, "src_name": "Probability", "dst_name": "Hidden Markov Models", "label": 1, "kind": "pos", "pred": 1, "score": 0.6362135410308838}
+{"pair_id": "LB_000918", "src_id": 48, "dst_id": 167, "src_name": "Hidden Markov Models", "dst_name": "T-SNE", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5575763583183289}
+{"pair_id": "LB_000404", "src_id": 80, "dst_id": 81, "src_name": "Radial Basis Function Network", "dst_name": "Kernel Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6007046699523926}
+{"pair_id": "LB_000456", "src_id": 71, "dst_id": 38, "src_name": "Dialog Systems", "dst_name": "Language Modeling", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6514832377433777}
+{"pair_id": "LB_001214", "src_id": 30, "dst_id": 81, "src_name": "Stemming", "dst_name": "Kernel Function", "label": 0, "kind": "random", "pred": 1, "score": 0.49417567253112793}
+{"pair_id": "LB_000884", "src_id": 120, "dst_id": 40, "src_name": "Search Engine indexing", "dst_name": "Word Segmentation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6349195241928101}
+{"pair_id": "LB_001197", "src_id": 176, "dst_id": 94, "src_name": "Human-robot interaction", "dst_name": "Harmonic functions", "label": 0, "kind": "random", "pred": 0, "score": 0.39800167083740234}
+{"pair_id": "LB_000851", "src_id": 194, "dst_id": 184, "src_name": "document representation", "dst_name": "Bio Text Mining", "label": 1, "kind": "pos", "pred": 1, "score": 0.5975242257118225}
+{"pair_id": "LB_000529", "src_id": 203, "dst_id": 25, "src_name": "Probability", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.4914490580558777}
+{"pair_id": "LB_000641", "src_id": 179, "dst_id": 5, "src_name": "Cross entropy", "dst_name": "Variational Autoencoders", "label": 1, "kind": "pos", "pred": 1, "score": 0.5365382432937622}
+{"pair_id": "LB_001073", "src_id": 17, "dst_id": 52, "src_name": "Machine Reading Comprehension", "dst_name": "Part of Speech tagging", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5950466990470886}
+{"pair_id": "LB_001149", "src_id": 125, "dst_id": 91, "src_name": "Beam search", "dst_name": "Clustering", "label": 0, "kind": "random", "pred": 1, "score": 0.5630998015403748}
+{"pair_id": "LB_001182", "src_id": 107, "dst_id": 69, "src_name": "Genetic algorithms", "dst_name": "Lexicography", "label": 0, "kind": "random", "pred": 1, "score": 0.4639085829257965}
+{"pair_id": "LB_000621", "src_id": 8, "dst_id": 54, "src_name": "ROUGE", "dst_name": "Automatic summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.6440936923027039}
+{"pair_id": "LB_000562", "src_id": 35, "dst_id": 154, "src_name": "Combinatory Categorial Grammar", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6968241333961487}
+{"pair_id": "LB_001072", "src_id": 5, "dst_id": 170, "src_name": "Variational Autoencoders", "dst_name": "Structured Prediction", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6024725437164307}
+{"pair_id": "LB_000753", "src_id": 203, "dst_id": 51, "src_name": "Probability", "dst_name": "Word sense disambiguation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5535128116607666}
+{"pair_id": "LB_000668", "src_id": 201, "dst_id": 82, "src_name": "multi-modal learning", "dst_name": "Boltzmann Machine", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6356796026229858}
+{"pair_id": "LB_000940", "src_id": 152, "dst_id": 198, "src_name": "Compositional semantics", "dst_name": "Lambda calculus", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6450002193450928}
+{"pair_id": "LB_000869", "src_id": 202, "dst_id": 199, "src_name": "linear algebra", "dst_name": "Highway networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.46551916003227234}
+{"pair_id": "LB_001292", "src_id": 138, "dst_id": 201, "src_name": "Wordnet", "dst_name": "multi-modal learning", "label": 0, "kind": "random", "pred": 1, "score": 0.6152417063713074}
+{"pair_id": "LB_000626", "src_id": 28, "dst_id": 203, "src_name": "Logistic Regression", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6514917612075806}
+{"pair_id": "LB_000979", "src_id": 123, "dst_id": 138, "src_name": "Textual entailment", "dst_name": "Wordnet", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6767628788948059}
+{"pair_id": "LB_000479", "src_id": 159, "dst_id": 9, "src_name": "Bag of words model", "dst_name": "Scientific article summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5110208988189697}
+{"pair_id": "LB_000842", "src_id": 21, "dst_id": 203, "src_name": "Transfer Learning", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.508816123008728}
+{"pair_id": "LB_000642", "src_id": 5, "dst_id": 179, "src_name": "Variational Autoencoders", "dst_name": "Cross entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5365382432937622}
+{"pair_id": "LB_000900", "src_id": 88, "dst_id": 91, "src_name": "Perceptrons algorithm", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6390854120254517}
+{"pair_id": "LB_001205", "src_id": 170, "dst_id": 113, "src_name": "Structured Prediction", "dst_name": "Maximum likelihood estimation", "label": 0, "kind": "random", "pred": 1, "score": 0.5892361998558044}
+{"pair_id": "LB_000962", "src_id": 195, "dst_id": 161, "src_name": "Seq2seq", "dst_name": "Computer Vision", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.49090105295181274}
+{"pair_id": "LB_001038", "src_id": 124, "dst_id": 160, "src_name": "Constraint satisfaction", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5050359964370728}
+{"pair_id": "LB_000549", "src_id": 178, "dst_id": 22, "src_name": "Entropy", "dst_name": "Capsule Networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.46274334192276}
+{"pair_id": "LB_001344", "src_id": 9, "dst_id": 34, "src_name": "Scientific article summarization", "dst_name": "Tree Adjoining Grammar", "label": 0, "kind": "random", "pred": 0, "score": 0.42466747760772705}
+{"pair_id": "LB_001083", "src_id": 32, "dst_id": 103, "src_name": "Penn Treebank", "dst_name": "Speech recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5919041037559509}
+{"pair_id": "LB_001069", "src_id": 66, "dst_id": 30, "src_name": "Shallow parsing", "dst_name": "Stemming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6612151861190796}
+{"pair_id": "LB_000573", "src_id": 202, "dst_id": 22, "src_name": "linear algebra", "dst_name": "Capsule Networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4439612925052643}
+{"pair_id": "LB_001283", "src_id": 198, "dst_id": 197, "src_name": "Lambda calculus", "dst_name": "graph convolutional networks", "label": 0, "kind": "random", "pred": 1, "score": 0.5133742094039917}
+{"pair_id": "LB_000494", "src_id": 131, "dst_id": 48, "src_name": "Grammar checker", "dst_name": "Hidden Markov Models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.556453287601471}
+{"pair_id": "LB_001115", "src_id": 167, "dst_id": 137, "src_name": "T-SNE", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6087377667427063}
+{"pair_id": "LB_000545", "src_id": 208, "dst_id": 11, "src_name": "relational databases", "dst_name": "Sentence simplification", "label": 1, "kind": "pos", "pred": 1, "score": 0.5173472166061401}
+{"pair_id": "LB_000669", "src_id": 171, "dst_id": 45, "src_name": "Feature Learning", "dst_name": "Latent semantic indexing", "label": 1, "kind": "pos", "pred": 1, "score": 0.6199345588684082}
+{"pair_id": "LB_000894", "src_id": 112, "dst_id": 189, "src_name": "Bagging", "dst_name": "Policy gradient methods", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5685552358627319}
+{"pair_id": "LB_000430", "src_id": 41, "dst_id": 155, "src_name": "Sentence Boundary Recognition", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4942138195037842}
+{"pair_id": "LB_001045", "src_id": 134, "dst_id": 162, "src_name": "Caption generation", "dst_name": "Image Retrieval", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6554433703422546}
+{"pair_id": "LB_001291", "src_id": 133, "dst_id": 23, "src_name": "Speech Synthesis", "dst_name": "Reinforcement Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5019539594650269}
+{"pair_id": "LB_000442", "src_id": 191, "dst_id": 203, "src_name": "citation networks", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5408793687820435}
+{"pair_id": "LB_000998", "src_id": 30, "dst_id": 52, "src_name": "Stemming", "dst_name": "Part of Speech tagging", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6448454856872559}
+{"pair_id": "LB_000926", "src_id": 77, "dst_id": 80, "src_name": "Newton Method", "dst_name": "Radial Basis Function Network", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5619120001792908}
+{"pair_id": "LB_001277", "src_id": 160, "dst_id": 59, "src_name": "Bias-variance tradeoff", "dst_name": "Discourse Model", "label": 0, "kind": "random", "pred": 1, "score": 0.4732975363731384}
+{"pair_id": "LB_001173", "src_id": 140, "dst_id": 71, "src_name": "Probabilistic context-free grammars", "dst_name": "Dialog Systems", "label": 0, "kind": "random", "pred": 1, "score": 0.558273196220398}
+{"pair_id": "LB_000969", "src_id": 12, "dst_id": 89, "src_name": "Attention Models", "dst_name": "SVM", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6889565587043762}
+{"pair_id": "LB_001022", "src_id": 5, "dst_id": 160, "src_name": "Variational Autoencoders", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5183765292167664}
+{"pair_id": "LB_001259", "src_id": 131, "dst_id": 143, "src_name": "Grammar checker", "dst_name": "Particle filter", "label": 0, "kind": "random", "pred": 0, "score": 0.4270809292793274}
+{"pair_id": "LB_000718", "src_id": 38, "dst_id": 203, "src_name": "Language Modeling", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6059750914573669}
+{"pair_id": "LB_000629", "src_id": 127, "dst_id": 119, "src_name": "Matrix multiplication", "dst_name": "Gradient descent", "label": 1, "kind": "pos", "pred": 1, "score": 0.5972949266433716}
+{"pair_id": "LB_000603", "src_id": 205, "dst_id": 95, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "PageRank", "label": 1, "kind": "pos", "pred": 1, "score": 0.4904697835445404}
+{"pair_id": "LB_001202", "src_id": 189, "dst_id": 45, "src_name": "Policy gradient methods", "dst_name": "Latent semantic indexing", "label": 0, "kind": "random", "pred": 1, "score": 0.4779227375984192}
+{"pair_id": "LB_001212", "src_id": 33, "dst_id": 170, "src_name": "Dependency Parsing", "dst_name": "Structured Prediction", "label": 0, "kind": "random", "pred": 1, "score": 0.5460312366485596}
+{"pair_id": "LB_001318", "src_id": 149, "dst_id": 68, "src_name": "Gated recurrent units", "dst_name": "Transliteration", "label": 0, "kind": "random", "pred": 1, "score": 0.42979615926742554}
+{"pair_id": "LB_000512", "src_id": 184, "dst_id": 174, "src_name": "Bio Text Mining", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6025571227073669}
+{"pair_id": "LB_001297", "src_id": 125, "dst_id": 41, "src_name": "Beam search", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "random", "pred": 1, "score": 0.49655914306640625}
+{"pair_id": "LB_000813", "src_id": 64, "dst_id": 112, "src_name": "Bootstrapping", "dst_name": "Bagging", "label": 1, "kind": "pos", "pred": 1, "score": 0.6669728755950928}
+{"pair_id": "LB_000682", "src_id": 189, "dst_id": 155, "src_name": "Policy gradient methods", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4870251417160034}
+{"pair_id": "LB_001200", "src_id": 176, "dst_id": 194, "src_name": "Human-robot interaction", "dst_name": "document representation", "label": 0, "kind": "random", "pred": 1, "score": 0.4897928833961487}
+{"pair_id": "LB_000957", "src_id": 167, "dst_id": 21, "src_name": "T-SNE", "dst_name": "Transfer Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5839908123016357}
+{"pair_id": "LB_001014", "src_id": 57, "dst_id": 138, "src_name": "multi-Document Summarization", "dst_name": "Wordnet", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5969619750976562}
+{"pair_id": "LB_001258", "src_id": 145, "dst_id": 116, "src_name": "Dynamic Programming", "dst_name": "K means", "label": 0, "kind": "random", "pred": 1, "score": 0.5298498272895813}
+{"pair_id": "LB_000558", "src_id": 17, "dst_id": 194, "src_name": "Machine Reading Comprehension", "dst_name": "document representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5938718914985657}
+{"pair_id": "LB_000667", "src_id": 82, "dst_id": 201, "src_name": "Boltzmann Machine", "dst_name": "multi-modal learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.6356796026229858}
+{"pair_id": "LB_001261", "src_id": 53, "dst_id": 141, "src_name": "Question answering", "dst_name": "Paraphrasing", "label": 0, "kind": "random", "pred": 1, "score": 0.5718469023704529}
+{"pair_id": "LB_000697", "src_id": 127, "dst_id": 13, "src_name": "Matrix multiplication", "dst_name": "Knowledge graph", "label": 1, "kind": "pos", "pred": 1, "score": 0.4979773163795471}
+{"pair_id": "LB_000475", "src_id": 202, "dst_id": 10, "src_name": "linear algebra", "dst_name": "Open information extraction", "label": 1, "kind": "pos", "pred": 1, "score": 0.4564163088798523}
+{"pair_id": "LB_000703", "src_id": 19, "dst_id": 2, "src_name": "Context sensitive grammar", "dst_name": "Anaphora Resolution", "label": 1, "kind": "pos", "pred": 1, "score": 0.626976728439331}
+{"pair_id": "LB_000542", "src_id": 4, "dst_id": 137, "src_name": "Neural Machine Translation", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "reversed", "pred": 1, "score": 0.7058289051055908}
+{"pair_id": "LB_000989", "src_id": 28, "dst_id": 174, "src_name": "Logistic Regression", "dst_name": "Data preprocessing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5472370386123657}
+{"pair_id": "LB_001157", "src_id": 21, "dst_id": 4, "src_name": "Transfer Learning", "dst_name": "Neural Machine Translation", "label": 0, "kind": "random", "pred": 1, "score": 0.7128063440322876}
+{"pair_id": "LB_001170", "src_id": 183, "dst_id": 35, "src_name": "Query Expansion", "dst_name": "Combinatory Categorial Grammar", "label": 0, "kind": "random", "pred": 1, "score": 0.5072230696678162}
+{"pair_id": "LB_000555", "src_id": 208, "dst_id": 169, "src_name": "relational databases", "dst_name": "Monte Carlo Tree Search", "label": 1, "kind": "pos", "pred": 1, "score": 0.5071888566017151}
+{"pair_id": "LB_000650", "src_id": 11, "dst_id": 203, "src_name": "Sentence simplification", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5621800422668457}
+{"pair_id": "LB_001065", "src_id": 57, "dst_id": 70, "src_name": "multi-Document Summarization", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4859978258609772}
+{"pair_id": "LB_001030", "src_id": 138, "dst_id": 95, "src_name": "Wordnet", "dst_name": "PageRank", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5783098936080933}
+{"pair_id": "LB_000534", "src_id": 152, "dst_id": 19, "src_name": "Compositional semantics", "dst_name": "Context sensitive grammar", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5439170598983765}
+{"pair_id": "LB_001047", "src_id": 43, "dst_id": 45, "src_name": "Automated essay scoring", "dst_name": "Latent semantic indexing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5571379661560059}
+{"pair_id": "LB_000924", "src_id": 42, "dst_id": 197, "src_name": "Optical Character Recognition", "dst_name": "graph convolutional networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.551990270614624}
+{"pair_id": "LB_000776", "src_id": 5, "dst_id": 168, "src_name": "Variational Autoencoders", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5680007934570312}
+{"pair_id": "LB_001044", "src_id": 195, "dst_id": 44, "src_name": "Seq2seq", "dst_name": "Latent Dirichlet allocation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5518991947174072}
+{"pair_id": "LB_000916", "src_id": 201, "dst_id": 12, "src_name": "multi-modal learning", "dst_name": "Attention Models", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6368459463119507}
+{"pair_id": "LB_001128", "src_id": 119, "dst_id": 68, "src_name": "Gradient descent", "dst_name": "Transliteration", "label": 0, "kind": "random", "pred": 1, "score": 0.5214245915412903}
+{"pair_id": "LB_000483", "src_id": 203, "dst_id": 131, "src_name": "Probability", "dst_name": "Grammar checker", "label": 1, "kind": "pos", "pred": 1, "score": 0.43667149543762207}
+{"pair_id": "LB_000581", "src_id": 155, "dst_id": 136, "src_name": "Conditional probability", "dst_name": "Inference", "label": 1, "kind": "pos", "pred": 1, "score": 0.5843618512153625}
+{"pair_id": "LB_001312", "src_id": 143, "dst_id": 33, "src_name": "Particle filter", "dst_name": "Dependency Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.42836564779281616}
+{"pair_id": "LB_000990", "src_id": 48, "dst_id": 24, "src_name": "Hidden Markov Models", "dst_name": "Q Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5850505828857422}
+{"pair_id": "LB_001132", "src_id": 7, "dst_id": 195, "src_name": "BLEU", "dst_name": "Seq2seq", "label": 0, "kind": "random", "pred": 1, "score": 0.5410283803939819}
+{"pair_id": "LB_000853", "src_id": 178, "dst_id": 182, "src_name": "Entropy", "dst_name": "Bidirectional recurrent neural networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.47661909461021423}
+{"pair_id": "LB_001281", "src_id": 81, "dst_id": 154, "src_name": "Kernel Function", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "random", "pred": 1, "score": 0.5150212049484253}
+{"pair_id": "LB_000932", "src_id": 48, "dst_id": 91, "src_name": "Hidden Markov Models", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5723387598991394}
+{"pair_id": "LB_001166", "src_id": 94, "dst_id": 119, "src_name": "Harmonic functions", "dst_name": "Gradient descent", "label": 0, "kind": "random", "pred": 1, "score": 0.5983371138572693}
+{"pair_id": "LB_000770", "src_id": 22, "dst_id": 203, "src_name": "Capsule Networks", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4606795012950897}
+{"pair_id": "LB_000719", "src_id": 128, "dst_id": 182, "src_name": "Differential calculus", "dst_name": "Bidirectional recurrent neural networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4473226070404053}
+{"pair_id": "LB_000567", "src_id": 23, "dst_id": 189, "src_name": "Reinforcement Learning", "dst_name": "Policy gradient methods", "label": 1, "kind": "pos", "pred": 1, "score": 0.9802071452140808}
+{"pair_id": "LB_000885", "src_id": 167, "dst_id": 61, "src_name": "T-SNE", "dst_name": "Weakly-supervised learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5378066897392273}
+{"pair_id": "LB_001090", "src_id": 176, "dst_id": 189, "src_name": "Human-robot interaction", "dst_name": "Policy gradient methods", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5938007831573486}
+{"pair_id": "LB_001185", "src_id": 174, "dst_id": 192, "src_name": "Data preprocessing", "dst_name": "Greedy algorithms", "label": 0, "kind": "random", "pred": 1, "score": 0.5289873480796814}
+{"pair_id": "LB_001223", "src_id": 179, "dst_id": 20, "src_name": "Cross entropy", "dst_name": "Domain Adaptation", "label": 0, "kind": "random", "pred": 1, "score": 0.542574942111969}
+{"pair_id": "LB_000882", "src_id": 114, "dst_id": 75, "src_name": "Graphical models", "dst_name": "Linear Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6132819652557373}
+{"pair_id": "LB_000452", "src_id": 4, "dst_id": 128, "src_name": "Neural Machine Translation", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 0, "score": 0.4041327238082886}
+{"pair_id": "LB_000441", "src_id": 203, "dst_id": 191, "src_name": "Probability", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.5408793687820435}
+{"pair_id": "LB_000524", "src_id": 95, "dst_id": 203, "src_name": "PageRank", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5020946264266968}
+{"pair_id": "LB_000859", "src_id": 47, "dst_id": 49, "src_name": "Bayes theorem", "dst_name": "Conditional Random Fields", "label": 1, "kind": "pos", "pred": 1, "score": 0.5746976733207703}
+{"pair_id": "LB_000951", "src_id": 54, "dst_id": 37, "src_name": "Automatic summarization", "dst_name": "Event Detection", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6843148469924927}
+{"pair_id": "LB_001198", "src_id": 13, "dst_id": 140, "src_name": "Knowledge graph", "dst_name": "Probabilistic context-free grammars", "label": 0, "kind": "random", "pred": 1, "score": 0.5309031009674072}
+{"pair_id": "LB_000511", "src_id": 174, "dst_id": 184, "src_name": "Data preprocessing", "dst_name": "Bio Text Mining", "label": 1, "kind": "pos", "pred": 1, "score": 0.6025571227073669}
+{"pair_id": "LB_001138", "src_id": 172, "dst_id": 118, "src_name": "Normalization", "dst_name": "Propositional Logic", "label": 0, "kind": "random", "pred": 1, "score": 0.4597901701927185}
+{"pair_id": "LB_000696", "src_id": 111, "dst_id": 208, "src_name": "Text mining", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.614372730255127}
+{"pair_id": "LB_001063", "src_id": 39, "dst_id": 54, "src_name": "Named Entity Recognition", "dst_name": "Automatic summarization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6318515539169312}
+{"pair_id": "LB_001071", "src_id": 99, "dst_id": 119, "src_name": "Knowledge representation", "dst_name": "Gradient descent", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5460190773010254}
+{"pair_id": "LB_001027", "src_id": 70, "dst_id": 137, "src_name": "Chat bots", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5588405728340149}
+{"pair_id": "LB_000743", "src_id": 203, "dst_id": 96, "src_name": "Probability", "dst_name": "Topic modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.6003589630126953}
+{"pair_id": "LB_000484", "src_id": 131, "dst_id": 203, "src_name": "Grammar checker", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.43667149543762207}
+{"pair_id": "LB_000504", "src_id": 114, "dst_id": 209, "src_name": "Graphical models", "dst_name": "dual decomposition", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5281729102134705}
+{"pair_id": "LB_000632", "src_id": 115, "dst_id": 155, "src_name": "Markov Chain Monte Carlo", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6166821718215942}
+{"pair_id": "LB_000928", "src_id": 96, "dst_id": 39, "src_name": "Topic modeling", "dst_name": "Named Entity Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6240401864051819}
+{"pair_id": "LB_000516", "src_id": 94, "dst_id": 202, "src_name": "Harmonic functions", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5143808126449585}
+{"pair_id": "LB_001221", "src_id": 81, "dst_id": 120, "src_name": "Kernel Function", "dst_name": "Search Engine indexing", "label": 0, "kind": "random", "pred": 1, "score": 0.5023192167282104}
+{"pair_id": "LB_000569", "src_id": 202, "dst_id": 88, "src_name": "linear algebra", "dst_name": "Perceptrons algorithm", "label": 1, "kind": "pos", "pred": 1, "score": 0.5556271076202393}
+{"pair_id": "LB_001056", "src_id": 189, "dst_id": 171, "src_name": "Policy gradient methods", "dst_name": "Feature Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6689859628677368}
+{"pair_id": "LB_001074", "src_id": 38, "dst_id": 57, "src_name": "Language Modeling", "dst_name": "multi-Document Summarization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5894626379013062}
+{"pair_id": "LB_000783", "src_id": 174, "dst_id": 190, "src_name": "Data preprocessing", "dst_name": "Crawling the Web", "label": 1, "kind": "pos", "pred": 1, "score": 0.5001021027565002}
+{"pair_id": "LB_001271", "src_id": 104, "dst_id": 134, "src_name": "Crowdsourcing", "dst_name": "Caption generation", "label": 0, "kind": "random", "pred": 1, "score": 0.4806065261363983}
+{"pair_id": "LB_000705", "src_id": 208, "dst_id": 70, "src_name": "relational databases", "dst_name": "Chat bots", "label": 1, "kind": "pos", "pred": 1, "score": 0.5018483400344849}
+{"pair_id": "LB_000814", "src_id": 112, "dst_id": 64, "src_name": "Bagging", "dst_name": "Bootstrapping", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6669728755950928}
+{"pair_id": "LB_000461", "src_id": 155, "dst_id": 96, "src_name": "Conditional probability", "dst_name": "Topic modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.537016749382019}
+{"pair_id": "LB_000571", "src_id": 208, "dst_id": 27, "src_name": "relational databases", "dst_name": "Word Embedding", "label": 1, "kind": "pos", "pred": 1, "score": 0.5853590965270996}
+{"pair_id": "LB_000827", "src_id": 178, "dst_id": 12, "src_name": "Entropy", "dst_name": "Attention Models", "label": 1, "kind": "pos", "pred": 1, "score": 0.5979509949684143}
+{"pair_id": "LB_000508", "src_id": 136, "dst_id": 203, "src_name": "Inference", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5779772400856018}
+{"pair_id": "LB_000840", "src_id": 9, "dst_id": 202, "src_name": "Scientific article summarization", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5662680864334106}
+{"pair_id": "LB_000746", "src_id": 161, "dst_id": 127, "src_name": "Computer Vision", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5679494142532349}
+{"pair_id": "LB_001017", "src_id": 129, "dst_id": 124, "src_name": "Facial Recognition Systems", "dst_name": "Constraint satisfaction", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5628911852836609}
+{"pair_id": "LB_000495", "src_id": 159, "dst_id": 17, "src_name": "Bag of words model", "dst_name": "Machine Reading Comprehension", "label": 1, "kind": "pos", "pred": 1, "score": 0.5642789602279663}
+{"pair_id": "LB_000955", "src_id": 73, "dst_id": 31, "src_name": "Multilingual Word", "dst_name": "Sentiment Analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.537945032119751}
+{"pair_id": "LB_000806", "src_id": 52, "dst_id": 208, "src_name": "Part of Speech tagging", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5120717287063599}
+{"pair_id": "LB_000911", "src_id": 51, "dst_id": 42, "src_name": "Word sense disambiguation", "dst_name": "Optical Character Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.599982500076294}
+{"pair_id": "LB_000724", "src_id": 44, "dst_id": 114, "src_name": "Latent Dirichlet allocation", "dst_name": "Graphical models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.602272093296051}
+{"pair_id": "LB_001341", "src_id": 57, "dst_id": 10, "src_name": "multi-Document Summarization", "dst_name": "Open information extraction", "label": 0, "kind": "random", "pred": 1, "score": 0.601421594619751}
+{"pair_id": "LB_000966", "src_id": 103, "dst_id": 63, "src_name": "Speech recognition", "dst_name": "Neural turing machine", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5918629169464111}
+{"pair_id": "LB_000582", "src_id": 136, "dst_id": 155, "src_name": "Inference", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5843618512153625}
+{"pair_id": "LB_001123", "src_id": 94, "dst_id": 59, "src_name": "Harmonic functions", "dst_name": "Discourse Model", "label": 0, "kind": "random", "pred": 1, "score": 0.4542006254196167}
+{"pair_id": "LB_001141", "src_id": 31, "dst_id": 205, "src_name": "Sentiment Analysis", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "random", "pred": 1, "score": 0.5331488251686096}
+{"pair_id": "LB_000960", "src_id": 42, "dst_id": 91, "src_name": "Optical Character Recognition", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5215314030647278}
+{"pair_id": "LB_000949", "src_id": 4, "dst_id": 123, "src_name": "Neural Machine Translation", "dst_name": "Textual entailment", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6418819427490234}
+{"pair_id": "LB_000771", "src_id": 127, "dst_id": 31, "src_name": "Matrix multiplication", "dst_name": "Sentiment Analysis", "label": 1, "kind": "pos", "pred": 1, "score": 0.4651796221733093}
+{"pair_id": "LB_001190", "src_id": 145, "dst_id": 29, "src_name": "Dynamic Programming", "dst_name": "Semantic Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.5536661148071289}
+{"pair_id": "LB_000517", "src_id": 203, "dst_id": 4, "src_name": "Probability", "dst_name": "Neural Machine Translation", "label": 1, "kind": "pos", "pred": 1, "score": 0.49745020270347595}
+{"pair_id": "LB_000544", "src_id": 26, "dst_id": 203, "src_name": "Backpropagation", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5255943536758423}
+{"pair_id": "LB_000835", "src_id": 208, "dst_id": 54, "src_name": "relational databases", "dst_name": "Automatic summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5546631813049316}
+{"pair_id": "LB_000952", "src_id": 44, "dst_id": 185, "src_name": "Latent Dirichlet allocation", "dst_name": "Collaborative filtering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5648499727249146}
+{"pair_id": "LB_000837", "src_id": 208, "dst_id": 14, "src_name": "relational databases", "dst_name": "Semantic Role Labeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.532375693321228}
+{"pair_id": "LB_001267", "src_id": 33, "dst_id": 123, "src_name": "Dependency Parsing", "dst_name": "Textual entailment", "label": 0, "kind": "random", "pred": 1, "score": 0.6072707176208496}
+{"pair_id": "LB_001306", "src_id": 70, "dst_id": 78, "src_name": "Chat bots", "dst_name": "Dual Problems", "label": 0, "kind": "random", "pred": 1, "score": 0.42947331070899963}
+{"pair_id": "LB_001055", "src_id": 131, "dst_id": 45, "src_name": "Grammar checker", "dst_name": "Latent semantic indexing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5179160833358765}
+{"pair_id": "LB_000572", "src_id": 27, "dst_id": 208, "src_name": "Word Embedding", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5853590965270996}
+{"pair_id": "LB_000720", "src_id": 182, "dst_id": 128, "src_name": "Bidirectional recurrent neural networks", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4473226070404053}
+{"pair_id": "LB_000505", "src_id": 208, "dst_id": 103, "src_name": "relational databases", "dst_name": "Speech recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.5009633302688599}
+{"pair_id": "LB_001096", "src_id": 149, "dst_id": 27, "src_name": "Gated recurrent units", "dst_name": "Word Embedding", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5276888012886047}
+{"pair_id": "LB_000537", "src_id": 203, "dst_id": 155, "src_name": "Probability", "dst_name": "Conditional probability", "label": 1, "kind": "pos", "pred": 1, "score": 0.710227906703949}
+{"pair_id": "LB_000409", "src_id": 202, "dst_id": 191, "src_name": "linear algebra", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.5137469172477722}
+{"pair_id": "LB_000691", "src_id": 127, "dst_id": 167, "src_name": "Matrix multiplication", "dst_name": "T-SNE", "label": 1, "kind": "pos", "pred": 1, "score": 0.5014830827713013}
+{"pair_id": "LB_000454", "src_id": 28, "dst_id": 202, "src_name": "Logistic Regression", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5398749709129333}
+{"pair_id": "LB_000406", "src_id": 146, "dst_id": 154, "src_name": "Language acquisition", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5563964247703552}
+{"pair_id": "LB_000815", "src_id": 168, "dst_id": 73, "src_name": "Loss Function", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.4851820766925812}
+{"pair_id": "LB_000994", "src_id": 89, "dst_id": 61, "src_name": "SVM", "dst_name": "Weakly-supervised learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6613181233406067}
+{"pair_id": "LB_001102", "src_id": 70, "dst_id": 131, "src_name": "Chat bots", "dst_name": "Grammar checker", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5909948945045471}
+{"pair_id": "LB_000982", "src_id": 197, "dst_id": 56, "src_name": "graph convolutional networks", "dst_name": "Recursive Neural Network", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.717057466506958}
+{"pair_id": "LB_000678", "src_id": 56, "dst_id": 203, "src_name": "Recursive Neural Network", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4640403091907501}
+{"pair_id": "LB_001191", "src_id": 189, "dst_id": 106, "src_name": "Policy gradient methods", "dst_name": "Spectral methods", "label": 0, "kind": "random", "pred": 1, "score": 0.5813175439834595}
+{"pair_id": "LB_001075", "src_id": 38, "dst_id": 30, "src_name": "Language Modeling", "dst_name": "Stemming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6077542304992676}
+{"pair_id": "LB_000602", "src_id": 90, "dst_id": 178, "src_name": "Decision Trees", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5892077088356018}
+{"pair_id": "LB_000455", "src_id": 38, "dst_id": 71, "src_name": "Language Modeling", "dst_name": "Dialog Systems", "label": 1, "kind": "pos", "pred": 1, "score": 0.6514832377433777}
+{"pair_id": "LB_000625", "src_id": 203, "dst_id": 28, "src_name": "Probability", "dst_name": "Logistic Regression", "label": 1, "kind": "pos", "pred": 1, "score": 0.6514917612075806}
+{"pair_id": "LB_001049", "src_id": 45, "dst_id": 126, "src_name": "Latent semantic indexing", "dst_name": "Recommendation System", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5748760104179382}
+{"pair_id": "LB_000405", "src_id": 154, "dst_id": 146, "src_name": "Chomsky hierarchy", "dst_name": "Language acquisition", "label": 1, "kind": "pos", "pred": 1, "score": 0.5563964247703552}
+{"pair_id": "LB_000973", "src_id": 75, "dst_id": 43, "src_name": "Linear Regression", "dst_name": "Automated essay scoring", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.49076950550079346}
+{"pair_id": "LB_000447", "src_id": 105, "dst_id": 126, "src_name": "Matrix factorization", "dst_name": "Recommendation System", "label": 1, "kind": "pos", "pred": 1, "score": 0.5499173998832703}
+{"pair_id": "LB_000499", "src_id": 202, "dst_id": 114, "src_name": "linear algebra", "dst_name": "Graphical models", "label": 1, "kind": "pos", "pred": 1, "score": 0.5269229412078857}
+{"pair_id": "LB_001124", "src_id": 163, "dst_id": 134, "src_name": "ImageNet", "dst_name": "Caption generation", "label": 0, "kind": "random", "pred": 1, "score": 0.6474945545196533}
+{"pair_id": "LB_000767", "src_id": 168, "dst_id": 130, "src_name": "Loss Function", "dst_name": "Backpropagation through time", "label": 1, "kind": "pos", "pred": 1, "score": 0.5302555561065674}
+{"pair_id": "LB_001242", "src_id": 35, "dst_id": 201, "src_name": "Combinatory Categorial Grammar", "dst_name": "multi-modal learning", "label": 0, "kind": "random", "pred": 1, "score": 0.4850787818431854}
+{"pair_id": "LB_000651", "src_id": 179, "dst_id": 195, "src_name": "Cross entropy", "dst_name": "Seq2seq", "label": 1, "kind": "pos", "pred": 1, "score": 0.47573715448379517}
+{"pair_id": "LB_001215", "src_id": 29, "dst_id": 167, "src_name": "Semantic Parsing", "dst_name": "T-SNE", "label": 0, "kind": "random", "pred": 1, "score": 0.5073733329772949}
+{"pair_id": "LB_001070", "src_id": 161, "dst_id": 82, "src_name": "Computer Vision", "dst_name": "Boltzmann Machine", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.552471399307251}
+{"pair_id": "LB_000856", "src_id": 10, "dst_id": 208, "src_name": "Open information extraction", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4899113178253174}
+{"pair_id": "LB_001189", "src_id": 148, "dst_id": 153, "src_name": "Log-linear models", "dst_name": "Edit distance", "label": 0, "kind": "random", "pred": 1, "score": 0.5273851156234741}
+{"pair_id": "LB_000754", "src_id": 51, "dst_id": 203, "src_name": "Word sense disambiguation", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5535128116607666}
+{"pair_id": "LB_001006", "src_id": 111, "dst_id": 120, "src_name": "Text mining", "dst_name": "Search Engine indexing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6583092212677002}
+{"pair_id": "LB_000540", "src_id": 64, "dst_id": 205, "src_name": "Bootstrapping", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "reversed", "pred": 1, "score": 0.470428466796875}
+{"pair_id": "LB_000490", "src_id": 194, "dst_id": 41, "src_name": "document representation", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5998191833496094}
+{"pair_id": "LB_000950", "src_id": 197, "dst_id": 156, "src_name": "graph convolutional networks", "dst_name": "Linear discriminant analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5336959362030029}
+{"pair_id": "LB_001348", "src_id": 76, "dst_id": 103, "src_name": "Convex Optimization", "dst_name": "Speech recognition", "label": 0, "kind": "random", "pred": 1, "score": 0.5108664035797119}
+{"pair_id": "LB_000876", "src_id": 22, "dst_id": 208, "src_name": "Capsule Networks", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.47844257950782776}
+{"pair_id": "LB_000812", "src_id": 117, "dst_id": 154, "src_name": "Earley parsing", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6059948205947876}
+{"pair_id": "LB_000551", "src_id": 98, "dst_id": 22, "src_name": "CNN's", "dst_name": "Capsule Networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.693358302116394}
+{"pair_id": "LB_000647", "src_id": 119, "dst_id": 149, "src_name": "Gradient descent", "dst_name": "Gated recurrent units", "label": 1, "kind": "pos", "pred": 1, "score": 0.5831791758537292}
+{"pair_id": "LB_000901", "src_id": 159, "dst_id": 123, "src_name": "Bag of words model", "dst_name": "Textual entailment", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5745986700057983}
+{"pair_id": "LB_000777", "src_id": 47, "dst_id": 87, "src_name": "Bayes theorem", "dst_name": "Noisy channel model", "label": 1, "kind": "pos", "pred": 1, "score": 0.4812191128730774}
+{"pair_id": "LB_000457", "src_id": 168, "dst_id": 25, "src_name": "Loss Function", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.6063759326934814}
+{"pair_id": "LB_000438", "src_id": 37, "dst_id": 127, "src_name": "Event Detection", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5019765496253967}
+{"pair_id": "LB_000867", "src_id": 52, "dst_id": 35, "src_name": "Part of Speech tagging", "dst_name": "Combinatory Categorial Grammar", "label": 1, "kind": "pos", "pred": 1, "score": 0.6139779090881348}
+{"pair_id": "LB_000707", "src_id": 204, "dst_id": 112, "src_name": "descriptive statistics and hypothesis testing", "dst_name": "Bagging", "label": 1, "kind": "pos", "pred": 1, "score": 0.5284644365310669}
+{"pair_id": "LB_000580", "src_id": 92, "dst_id": 127, "src_name": "K-nn", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5550392270088196}
+{"pair_id": "LB_000510", "src_id": 14, "dst_id": 47, "src_name": "Semantic Role Labeling", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4799158275127411}
+{"pair_id": "LB_001086", "src_id": 149, "dst_id": 42, "src_name": "Gated recurrent units", "dst_name": "Optical Character Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.477577805519104}
+{"pair_id": "LB_000836", "src_id": 54, "dst_id": 208, "src_name": "Automatic summarization", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5546631813049316}
+{"pair_id": "LB_001147", "src_id": 2, "dst_id": 46, "src_name": "Anaphora Resolution", "dst_name": "Language Identification", "label": 0, "kind": "random", "pred": 1, "score": 0.6309937834739685}
+{"pair_id": "LB_000412", "src_id": 54, "dst_id": 203, "src_name": "Automatic summarization", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.561278760433197}
+{"pair_id": "LB_001358", "src_id": 207, "dst_id": 81, "src_name": "graph theory", "dst_name": "Kernel Function", "label": 0, "kind": "random", "pred": 1, "score": 0.5959714651107788}
+{"pair_id": "LB_000561", "src_id": 154, "dst_id": 35, "src_name": "Chomsky hierarchy", "dst_name": "Combinatory Categorial Grammar", "label": 1, "kind": "pos", "pred": 1, "score": 0.6968241333961487}
+{"pair_id": "LB_000991", "src_id": 152, "dst_id": 102, "src_name": "Compositional semantics", "dst_name": "Phonetics", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5250725150108337}
+{"pair_id": "LB_001236", "src_id": 142, "dst_id": 53, "src_name": "Spectral clustering", "dst_name": "Question answering", "label": 0, "kind": "random", "pred": 1, "score": 0.49461057782173157}
+{"pair_id": "LB_001103", "src_id": 61, "dst_id": 79, "src_name": "Weakly-supervised learning", "dst_name": "Random Forest", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6468289494514465}
+{"pair_id": "LB_000995", "src_id": 206, "dst_id": 185, "src_name": "data structures and algorithms", "dst_name": "Collaborative filtering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5269858837127686}
+{"pair_id": "LB_001264", "src_id": 106, "dst_id": 49, "src_name": "Spectral methods", "dst_name": "Conditional Random Fields", "label": 0, "kind": "random", "pred": 1, "score": 0.5731001496315002}
+{"pair_id": "LB_001054", "src_id": 131, "dst_id": 14, "src_name": "Grammar checker", "dst_name": "Semantic Role Labeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5972678065299988}
+{"pair_id": "LB_000596", "src_id": 38, "dst_id": 202, "src_name": "Language Modeling", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5244985222816467}
+{"pair_id": "LB_000726", "src_id": 150, "dst_id": 203, "src_name": "Gibbs sampling", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6017345786094666}
+{"pair_id": "LB_001126", "src_id": 29, "dst_id": 80, "src_name": "Semantic Parsing", "dst_name": "Radial Basis Function Network", "label": 0, "kind": "random", "pred": 1, "score": 0.5217984914779663}
+{"pair_id": "LB_000501", "src_id": 155, "dst_id": 49, "src_name": "Conditional probability", "dst_name": "Conditional Random Fields", "label": 1, "kind": "pos", "pred": 1, "score": 0.66713547706604}
+{"pair_id": "LB_000892", "src_id": 28, "dst_id": 48, "src_name": "Logistic Regression", "dst_name": "Hidden Markov Models", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7012234926223755}
+{"pair_id": "LB_001186", "src_id": 199, "dst_id": 105, "src_name": "Highway networks", "dst_name": "Matrix factorization", "label": 0, "kind": "random", "pred": 1, "score": 0.4765763580799103}
+{"pair_id": "LB_000742", "src_id": 73, "dst_id": 26, "src_name": "Multilingual Word", "dst_name": "Backpropagation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5145889520645142}
+{"pair_id": "LB_001274", "src_id": 4, "dst_id": 83, "src_name": "Neural Machine Translation", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "random", "pred": 1, "score": 0.621923565864563}
+{"pair_id": "LB_000608", "src_id": 143, "dst_id": 47, "src_name": "Particle filter", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6074237823486328}
+{"pair_id": "LB_001279", "src_id": 177, "dst_id": 137, "src_name": "Network theory", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "random", "pred": 1, "score": 0.5182080268859863}
+{"pair_id": "LB_000421", "src_id": 202, "dst_id": 74, "src_name": "linear algebra", "dst_name": "Evaluation Metrics", "label": 1, "kind": "pos", "pred": 1, "score": 0.43920421600341797}
+{"pair_id": "LB_001278", "src_id": 39, "dst_id": 83, "src_name": "Named Entity Recognition", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "random", "pred": 1, "score": 0.568891167640686}
+{"pair_id": "LB_000689", "src_id": 127, "dst_id": 106, "src_name": "Matrix multiplication", "dst_name": "Spectral methods", "label": 1, "kind": "pos", "pred": 1, "score": 0.5680124759674072}
+{"pair_id": "LB_000467", "src_id": 194, "dst_id": 15, "src_name": "document representation", "dst_name": "Abstract Meaning Representation", "label": 1, "kind": "pos", "pred": 1, "score": 0.6304052472114563}
+{"pair_id": "LB_000566", "src_id": 91, "dst_id": 208, "src_name": "Clustering", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5839122533798218}
+{"pair_id": "LB_001234", "src_id": 57, "dst_id": 73, "src_name": "multi-Document Summarization", "dst_name": "Multilingual Word", "label": 0, "kind": "random", "pred": 1, "score": 0.6054410934448242}
+{"pair_id": "LB_000466", "src_id": 94, "dst_id": 203, "src_name": "Harmonic functions", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5604468584060669}
+{"pair_id": "LB_001160", "src_id": 171, "dst_id": 179, "src_name": "Feature Learning", "dst_name": "Cross entropy", "label": 0, "kind": "random", "pred": 1, "score": 0.5391145348548889}
+{"pair_id": "LB_000525", "src_id": 48, "dst_id": 103, "src_name": "Hidden Markov Models", "dst_name": "Speech recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.6605335474014282}
+{"pair_id": "LB_001245", "src_id": 137, "dst_id": 155, "src_name": "Long Short-term memory networks", "dst_name": "Conditional probability", "label": 0, "kind": "random", "pred": 1, "score": 0.48324471712112427}
+{"pair_id": "LB_001029", "src_id": 88, "dst_id": 119, "src_name": "Perceptrons algorithm", "dst_name": "Gradient descent", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6905054450035095}
+{"pair_id": "LB_001064", "src_id": 165, "dst_id": 151, "src_name": "N-gram", "dst_name": "Statistical machine translation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6218052506446838}
+{"pair_id": "LB_001193", "src_id": 61, "dst_id": 124, "src_name": "Weakly-supervised learning", "dst_name": "Constraint satisfaction", "label": 0, "kind": "random", "pred": 1, "score": 0.5098158717155457}
+{"pair_id": "LB_001163", "src_id": 128, "dst_id": 48, "src_name": "Differential calculus", "dst_name": "Hidden Markov Models", "label": 0, "kind": "random", "pred": 1, "score": 0.4945959448814392}
+{"pair_id": "LB_000476", "src_id": 10, "dst_id": 202, "src_name": "Open information extraction", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4564163088798523}
+{"pair_id": "LB_000963", "src_id": 54, "dst_id": 41, "src_name": "Automatic summarization", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6407970190048218}
+{"pair_id": "LB_001016", "src_id": 49, "dst_id": 70, "src_name": "Conditional Random Fields", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5202257633209229}
+{"pair_id": "LB_001256", "src_id": 60, "dst_id": 164, "src_name": "Morphological Disambiguation", "dst_name": "Object Detection", "label": 0, "kind": "random", "pred": 1, "score": 0.46013835072517395}
+{"pair_id": "LB_000809", "src_id": 178, "dst_id": 5, "src_name": "Entropy", "dst_name": "Variational Autoencoders", "label": 1, "kind": "pos", "pred": 1, "score": 0.5445083379745483}
+{"pair_id": "LB_000637", "src_id": 178, "dst_id": 195, "src_name": "Entropy", "dst_name": "Seq2seq", "label": 1, "kind": "pos", "pred": 1, "score": 0.4749307334423065}
+{"pair_id": "LB_000961", "src_id": 123, "dst_id": 41, "src_name": "Textual entailment", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.653064489364624}
+{"pair_id": "LB_001201", "src_id": 106, "dst_id": 23, "src_name": "Spectral methods", "dst_name": "Reinforcement Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5720826983451843}
+{"pair_id": "LB_001121", "src_id": 179, "dst_id": 52, "src_name": "Cross entropy", "dst_name": "Part of Speech tagging", "label": 0, "kind": "random", "pred": 1, "score": 0.5019904971122742}
+{"pair_id": "LB_001207", "src_id": 164, "dst_id": 194, "src_name": "Object Detection", "dst_name": "document representation", "label": 0, "kind": "random", "pred": 1, "score": 0.5266340970993042}
+{"pair_id": "LB_000425", "src_id": 47, "dst_id": 46, "src_name": "Bayes theorem", "dst_name": "Language Identification", "label": 1, "kind": "pos", "pred": 1, "score": 0.49863380193710327}
+{"pair_id": "LB_001167", "src_id": 111, "dst_id": 140, "src_name": "Text mining", "dst_name": "Probabilistic context-free grammars", "label": 0, "kind": "random", "pred": 1, "score": 0.5422011017799377}
+{"pair_id": "LB_000577", "src_id": 127, "dst_id": 170, "src_name": "Matrix multiplication", "dst_name": "Structured Prediction", "label": 1, "kind": "pos", "pred": 1, "score": 0.5656257271766663}
+{"pair_id": "LB_001009", "src_id": 168, "dst_id": 113, "src_name": "Loss Function", "dst_name": "Maximum likelihood estimation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6290338039398193}
+{"pair_id": "LB_000992", "src_id": 14, "dst_id": 38, "src_name": "Semantic Role Labeling", "dst_name": "Language Modeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6648769974708557}
+{"pair_id": "LB_000509", "src_id": 47, "dst_id": 14, "src_name": "Bayes theorem", "dst_name": "Semantic Role Labeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.4799158275127411}
+{"pair_id": "LB_000630", "src_id": 119, "dst_id": 127, "src_name": "Gradient descent", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5972949266433716}
+{"pair_id": "LB_000933", "src_id": 26, "dst_id": 23, "src_name": "Backpropagation", "dst_name": "Reinforcement Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6545076966285706}
+{"pair_id": "LB_001328", "src_id": 44, "dst_id": 108, "src_name": "Latent Dirichlet allocation", "dst_name": "Ensemble learning", "label": 0, "kind": "random", "pred": 1, "score": 0.6211910247802734}
+{"pair_id": "LB_000974", "src_id": 192, "dst_id": 206, "src_name": "Greedy algorithms", "dst_name": "data structures and algorithms", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6167590618133545}
+{"pair_id": "LB_001152", "src_id": 160, "dst_id": 32, "src_name": "Bias-variance tradeoff", "dst_name": "Penn Treebank", "label": 0, "kind": "random", "pred": 0, "score": 0.4233120083808899}
+{"pair_id": "LB_001298", "src_id": 79, "dst_id": 30, "src_name": "Random Forest", "dst_name": "Stemming", "label": 0, "kind": "random", "pred": 1, "score": 0.5333278179168701}
+{"pair_id": "LB_000584", "src_id": 151, "dst_id": 205, "src_name": "Statistical machine translation", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5775916576385498}
+{"pair_id": "LB_001280", "src_id": 92, "dst_id": 59, "src_name": "K-nn", "dst_name": "Discourse Model", "label": 0, "kind": "random", "pred": 1, "score": 0.4694138169288635}
+{"pair_id": "LB_001116", "src_id": 151, "dst_id": 70, "src_name": "Statistical machine translation", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5360862016677856}
+{"pair_id": "LB_000538", "src_id": 155, "dst_id": 203, "src_name": "Conditional probability", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.710227906703949}
+{"pair_id": "LB_001265", "src_id": 81, "dst_id": 74, "src_name": "Kernel Function", "dst_name": "Evaluation Metrics", "label": 0, "kind": "random", "pred": 1, "score": 0.5004994869232178}
+{"pair_id": "LB_000497", "src_id": 208, "dst_id": 96, "src_name": "relational databases", "dst_name": "Topic modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.6063698530197144}
+{"pair_id": "LB_000713", "src_id": 130, "dst_id": 25, "src_name": "Backpropagation through time", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.607938826084137}
+{"pair_id": "LB_001158", "src_id": 32, "dst_id": 91, "src_name": "Penn Treebank", "dst_name": "Clustering", "label": 0, "kind": "random", "pred": 1, "score": 0.5477830171585083}
+{"pair_id": "LB_000829", "src_id": 203, "dst_id": 36, "src_name": "Probability", "dst_name": "Relation Extraction", "label": 1, "kind": "pos", "pred": 1, "score": 0.5346906781196594}
+{"pair_id": "LB_001177", "src_id": 125, "dst_id": 175, "src_name": "Beam search", "dst_name": "Robotic locomotion", "label": 0, "kind": "random", "pred": 1, "score": 0.48220551013946533}
+{"pair_id": "LB_000999", "src_id": 137, "dst_id": 131, "src_name": "Long Short-term memory networks", "dst_name": "Grammar checker", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5296767950057983}
+{"pair_id": "LB_000429", "src_id": 155, "dst_id": 41, "src_name": "Conditional probability", "dst_name": "Sentence Boundary Recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.4942138195037842}
+{"pair_id": "LB_001349", "src_id": 26, "dst_id": 87, "src_name": "Backpropagation", "dst_name": "Noisy channel model", "label": 0, "kind": "random", "pred": 1, "score": 0.5449134707450867}
+{"pair_id": "LB_000917", "src_id": 79, "dst_id": 75, "src_name": "Random Forest", "dst_name": "Linear Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6089227199554443}
+{"pair_id": "LB_000676", "src_id": 143, "dst_id": 115, "src_name": "Particle filter", "dst_name": "Markov Chain Monte Carlo", "label": 0, "kind": "reversed", "pred": 1, "score": 0.773222029209137}
+{"pair_id": "LB_000559", "src_id": 155, "dst_id": 36, "src_name": "Conditional probability", "dst_name": "Relation Extraction", "label": 1, "kind": "pos", "pred": 1, "score": 0.49127396941185}
+{"pair_id": "LB_000519", "src_id": 203, "dst_id": 9, "src_name": "Probability", "dst_name": "Scientific article summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5102007389068604}
+{"pair_id": "LB_001249", "src_id": 144, "dst_id": 150, "src_name": "Prosody", "dst_name": "Gibbs sampling", "label": 0, "kind": "random", "pred": 1, "score": 0.4816592335700989}
+{"pair_id": "LB_001210", "src_id": 4, "dst_id": 162, "src_name": "Neural Machine Translation", "dst_name": "Image Retrieval", "label": 0, "kind": "random", "pred": 1, "score": 0.5069053769111633}
+{"pair_id": "LB_001266", "src_id": 135, "dst_id": 140, "src_name": "Linear Programming", "dst_name": "Probabilistic context-free grammars", "label": 0, "kind": "random", "pred": 1, "score": 0.48786455392837524}
+{"pair_id": "LB_001061", "src_id": 92, "dst_id": 26, "src_name": "K-nn", "dst_name": "Backpropagation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6780214905738831}
+{"pair_id": "LB_001078", "src_id": 42, "dst_id": 196, "src_name": "Optical Character Recognition", "dst_name": "Game playing in AI", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5217810869216919}
+{"pair_id": "LB_001324", "src_id": 150, "dst_id": 111, "src_name": "Gibbs sampling", "dst_name": "Text mining", "label": 0, "kind": "random", "pred": 1, "score": 0.5239907503128052}
+{"pair_id": "LB_000660", "src_id": 106, "dst_id": 155, "src_name": "Spectral methods", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4442170262336731}
+{"pair_id": "LB_001176", "src_id": 31, "dst_id": 146, "src_name": "Sentiment Analysis", "dst_name": "Language acquisition", "label": 0, "kind": "random", "pred": 1, "score": 0.5381579995155334}
+{"pair_id": "LB_001130", "src_id": 30, "dst_id": 107, "src_name": "Stemming", "dst_name": "Genetic algorithms", "label": 0, "kind": "random", "pred": 1, "score": 0.5105308890342712}
+{"pair_id": "LB_000846", "src_id": 8, "dst_id": 74, "src_name": "ROUGE", "dst_name": "Evaluation Metrics", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6344221830368042}
+{"pair_id": "LB_000548", "src_id": 92, "dst_id": 202, "src_name": "K-nn", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4988020360469818}
+{"pair_id": "LB_001203", "src_id": 83, "dst_id": 17, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "random", "pred": 1, "score": 0.6129274368286133}
+{"pair_id": "LB_000439", "src_id": 203, "dst_id": 14, "src_name": "Probability", "dst_name": "Semantic Role Labeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.5135214328765869}
+{"pair_id": "LB_000658", "src_id": 89, "dst_id": 76, "src_name": "SVM", "dst_name": "Convex Optimization", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6036992073059082}
+{"pair_id": "LB_000646", "src_id": 193, "dst_id": 195, "src_name": "pointer networks", "dst_name": "Seq2seq", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5730122923851013}
+{"pair_id": "LB_000699", "src_id": 174, "dst_id": 29, "src_name": "Data preprocessing", "dst_name": "Semantic Parsing", "label": 1, "kind": "pos", "pred": 1, "score": 0.615087628364563}
+{"pair_id": "LB_000758", "src_id": 78, "dst_id": 128, "src_name": "Dual Problems", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.552776575088501}
+{"pair_id": "LB_000431", "src_id": 203, "dst_id": 103, "src_name": "Probability", "dst_name": "Speech recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.5180033445358276}
+{"pair_id": "LB_001169", "src_id": 196, "dst_id": 177, "src_name": "Game playing in AI", "dst_name": "Network theory", "label": 0, "kind": "random", "pred": 1, "score": 0.5107199549674988}
+{"pair_id": "LB_000744", "src_id": 96, "dst_id": 203, "src_name": "Topic modeling", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6003589630126953}
+{"pair_id": "LB_001028", "src_id": 133, "dst_id": 70, "src_name": "Speech Synthesis", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6319882869720459}
+{"pair_id": "LB_001339", "src_id": 88, "dst_id": 159, "src_name": "Perceptrons algorithm", "dst_name": "Bag of words model", "label": 0, "kind": "random", "pred": 1, "score": 0.5528769493103027}
+{"pair_id": "LB_000470", "src_id": 63, "dst_id": 203, "src_name": "Neural turing machine", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4965015947818756}
+{"pair_id": "LB_000633", "src_id": 203, "dst_id": 27, "src_name": "Probability", "dst_name": "Word Embedding", "label": 1, "kind": "pos", "pred": 1, "score": 0.5780582427978516}
+{"pair_id": "LB_000984", "src_id": 131, "dst_id": 54, "src_name": "Grammar checker", "dst_name": "Automatic summarization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5786093473434448}
+{"pair_id": "LB_001270", "src_id": 63, "dst_id": 113, "src_name": "Neural turing machine", "dst_name": "Maximum likelihood estimation", "label": 0, "kind": "random", "pred": 1, "score": 0.499538779258728}
+{"pair_id": "LB_000897", "src_id": 175, "dst_id": 189, "src_name": "Robotic locomotion", "dst_name": "Policy gradient methods", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5907447338104248}
+{"pair_id": "LB_000723", "src_id": 114, "dst_id": 44, "src_name": "Graphical models", "dst_name": "Latent Dirichlet allocation", "label": 1, "kind": "pos", "pred": 1, "score": 0.602272093296051}
+{"pair_id": "LB_000714", "src_id": 25, "dst_id": 130, "src_name": "DQN", "dst_name": "Backpropagation through time", "label": 0, "kind": "reversed", "pred": 1, "score": 0.607938826084137}
+{"pair_id": "LB_000887", "src_id": 26, "dst_id": 116, "src_name": "Backpropagation", "dst_name": "K means", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.576907217502594}
+{"pair_id": "LB_001005", "src_id": 89, "dst_id": 137, "src_name": "SVM", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6692215800285339}
+{"pair_id": "LB_000598", "src_id": 73, "dst_id": 202, "src_name": "Multilingual Word", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4846692383289337}
+{"pair_id": "LB_000729", "src_id": 48, "dst_id": 115, "src_name": "Hidden Markov Models", "dst_name": "Markov Chain Monte Carlo", "label": 1, "kind": "pos", "pred": 1, "score": 0.7671812772750854}
+{"pair_id": "LB_001192", "src_id": 59, "dst_id": 17, "src_name": "Discourse Model", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "random", "pred": 1, "score": 0.563836932182312}
+{"pair_id": "LB_000486", "src_id": 151, "dst_id": 204, "src_name": "Statistical machine translation", "dst_name": "descriptive statistics and hypothesis testing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5971207618713379}
+{"pair_id": "LB_001062", "src_id": 28, "dst_id": 204, "src_name": "Logistic Regression", "dst_name": "descriptive statistics and hypothesis testing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6638785004615784}
+{"pair_id": "LB_001315", "src_id": 80, "dst_id": 163, "src_name": "Radial Basis Function Network", "dst_name": "ImageNet", "label": 0, "kind": "random", "pred": 1, "score": 0.6724637746810913}
+{"pair_id": "LB_001233", "src_id": 172, "dst_id": 62, "src_name": "Normalization", "dst_name": "One-shot learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5256799459457397}
+{"pair_id": "LB_000945", "src_id": 8, "dst_id": 165, "src_name": "ROUGE", "dst_name": "N-gram", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5476932525634766}
+{"pair_id": "LB_000591", "src_id": 208, "dst_id": 5, "src_name": "relational databases", "dst_name": "Variational Autoencoders", "label": 1, "kind": "pos", "pred": 1, "score": 0.5004596710205078}
+{"pair_id": "LB_001248", "src_id": 148, "dst_id": 100, "src_name": "Log-linear models", "dst_name": "Markov decision processes", "label": 0, "kind": "random", "pred": 1, "score": 0.5578440427780151}
+{"pair_id": "LB_001302", "src_id": 144, "dst_id": 114, "src_name": "Prosody", "dst_name": "Graphical models", "label": 0, "kind": "random", "pred": 1, "score": 0.5042886137962341}
+{"pair_id": "LB_000423", "src_id": 168, "dst_id": 160, "src_name": "Loss Function", "dst_name": "Bias-variance tradeoff", "label": 1, "kind": "pos", "pred": 1, "score": 0.6587819457054138}
+{"pair_id": "LB_000471", "src_id": 202, "dst_id": 27, "src_name": "linear algebra", "dst_name": "Word Embedding", "label": 1, "kind": "pos", "pred": 1, "score": 0.5363612174987793}
+{"pair_id": "LB_000978", "src_id": 42, "dst_id": 137, "src_name": "Optical Character Recognition", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5686421990394592}
+{"pair_id": "LB_000648", "src_id": 149, "dst_id": 119, "src_name": "Gated recurrent units", "dst_name": "Gradient descent", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5831791758537292}
+{"pair_id": "LB_001135", "src_id": 4, "dst_id": 207, "src_name": "Neural Machine Translation", "dst_name": "graph theory", "label": 0, "kind": "random", "pred": 1, "score": 0.4726579487323761}
+{"pair_id": "LB_001250", "src_id": 106, "dst_id": 74, "src_name": "Spectral methods", "dst_name": "Evaluation Metrics", "label": 0, "kind": "random", "pred": 1, "score": 0.5214647054672241}
+{"pair_id": "LB_001178", "src_id": 23, "dst_id": 36, "src_name": "Reinforcement Learning", "dst_name": "Relation Extraction", "label": 0, "kind": "random", "pred": 1, "score": 0.4735754728317261}
+{"pair_id": "LB_000803", "src_id": 128, "dst_id": 88, "src_name": "Differential calculus", "dst_name": "Perceptrons algorithm", "label": 1, "kind": "pos", "pred": 1, "score": 0.5094394683837891}
+{"pair_id": "LB_000523", "src_id": 203, "dst_id": 95, "src_name": "Probability", "dst_name": "PageRank", "label": 1, "kind": "pos", "pred": 1, "score": 0.5020946264266968}
+{"pair_id": "LB_000850", "src_id": 191, "dst_id": 155, "src_name": "citation networks", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4890505373477936}
+{"pair_id": "LB_001119", "src_id": 124, "dst_id": 180, "src_name": "Constraint satisfaction", "dst_name": "Activation functions", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4877399206161499}
+{"pair_id": "LB_000644", "src_id": 169, "dst_id": 155, "src_name": "Monte Carlo Tree Search", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5195461511611938}
+{"pair_id": "LB_000977", "src_id": 84, "dst_id": 88, "src_name": "dimensionality reduction", "dst_name": "Perceptrons algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6532952785491943}
+{"pair_id": "LB_001314", "src_id": 192, "dst_id": 142, "src_name": "Greedy algorithms", "dst_name": "Spectral clustering", "label": 0, "kind": "random", "pred": 1, "score": 0.510970950126648}
+{"pair_id": "LB_000408", "src_id": 73, "dst_id": 130, "src_name": "Multilingual Word", "dst_name": "Backpropagation through time", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4491463899612427}
+{"pair_id": "LB_001171", "src_id": 29, "dst_id": 11, "src_name": "Semantic Parsing", "dst_name": "Sentence simplification", "label": 0, "kind": "random", "pred": 1, "score": 0.656517744064331}
+{"pair_id": "LB_000993", "src_id": 196, "dst_id": 90, "src_name": "Game playing in AI", "dst_name": "Decision Trees", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5542934536933899}
+{"pair_id": "LB_001146", "src_id": 44, "dst_id": 91, "src_name": "Latent Dirichlet allocation", "dst_name": "Clustering", "label": 0, "kind": "random", "pred": 1, "score": 0.5930055379867554}
+{"pair_id": "LB_000763", "src_id": 127, "dst_id": 24, "src_name": "Matrix multiplication", "dst_name": "Q Learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.4523053765296936}
+{"pair_id": "LB_000506", "src_id": 103, "dst_id": 208, "src_name": "Speech recognition", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5009633302688599}
+{"pair_id": "LB_001316", "src_id": 123, "dst_id": 48, "src_name": "Textual entailment", "dst_name": "Hidden Markov Models", "label": 0, "kind": "random", "pred": 1, "score": 0.6221508979797363}
+{"pair_id": "LB_001180", "src_id": 207, "dst_id": 132, "src_name": "graph theory", "dst_name": "Shift-Reduce Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.5212165117263794}
+{"pair_id": "LB_000631", "src_id": 155, "dst_id": 115, "src_name": "Conditional probability", "dst_name": "Markov Chain Monte Carlo", "label": 1, "kind": "pos", "pred": 1, "score": 0.6166821718215942}
+{"pair_id": "LB_000748", "src_id": 170, "dst_id": 208, "src_name": "Structured Prediction", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5124056339263916}
+{"pair_id": "LB_001320", "src_id": 33, "dst_id": 191, "src_name": "Dependency Parsing", "dst_name": "citation networks", "label": 0, "kind": "random", "pred": 1, "score": 0.46893221139907837}
+{"pair_id": "LB_001356", "src_id": 87, "dst_id": 134, "src_name": "Noisy channel model", "dst_name": "Caption generation", "label": 0, "kind": "random", "pred": 1, "score": 0.5238682627677917}
+{"pair_id": "LB_001105", "src_id": 99, "dst_id": 133, "src_name": "Knowledge representation", "dst_name": "Speech Synthesis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4795464277267456}
+{"pair_id": "LB_000715", "src_id": 47, "dst_id": 103, "src_name": "Bayes theorem", "dst_name": "Speech recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.46320641040802}
+{"pair_id": "LB_000673", "src_id": 47, "dst_id": 179, "src_name": "Bayes theorem", "dst_name": "Cross entropy", "label": 1, "kind": "pos", "pred": 1, "score": 0.5795543193817139}
+{"pair_id": "LB_000943", "src_id": 51, "dst_id": 4, "src_name": "Word sense disambiguation", "dst_name": "Neural Machine Translation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5993304252624512}
+{"pair_id": "LB_001237", "src_id": 39, "dst_id": 82, "src_name": "Named Entity Recognition", "dst_name": "Boltzmann Machine", "label": 0, "kind": "random", "pred": 1, "score": 0.5942476987838745}
+{"pair_id": "LB_001139", "src_id": 152, "dst_id": 117, "src_name": "Compositional semantics", "dst_name": "Earley parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.5179341435432434}
+{"pair_id": "LB_001092", "src_id": 72, "dst_id": 168, "src_name": "Multi-task Learning", "dst_name": "Loss Function", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.554773211479187}
+{"pair_id": "LB_000563", "src_id": 127, "dst_id": 9, "src_name": "Matrix multiplication", "dst_name": "Scientific article summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.528384804725647}
+{"pair_id": "LB_000595", "src_id": 202, "dst_id": 38, "src_name": "linear algebra", "dst_name": "Language Modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.5244985222816467}
+{"pair_id": "LB_001051", "src_id": 102, "dst_id": 33, "src_name": "Phonetics", "dst_name": "Dependency Parsing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.48904895782470703}
+{"pair_id": "LB_000587", "src_id": 128, "dst_id": 25, "src_name": "Differential calculus", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.5696554183959961}
+{"pair_id": "LB_001107", "src_id": 151, "dst_id": 32, "src_name": "Statistical machine translation", "dst_name": "Penn Treebank", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6082925796508789}
+{"pair_id": "LB_001165", "src_id": 37, "dst_id": 172, "src_name": "Event Detection", "dst_name": "Normalization", "label": 0, "kind": "random", "pred": 1, "score": 0.51683109998703}
+{"pair_id": "LB_000953", "src_id": 116, "dst_id": 84, "src_name": "K means", "dst_name": "dimensionality reduction", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.646796464920044}
+{"pair_id": "LB_000778", "src_id": 87, "dst_id": 47, "src_name": "Noisy channel model", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4812191128730774}
+{"pair_id": "LB_001346", "src_id": 95, "dst_id": 59, "src_name": "PageRank", "dst_name": "Discourse Model", "label": 0, "kind": "random", "pred": 1, "score": 0.4841903746128082}
+{"pair_id": "LB_000971", "src_id": 137, "dst_id": 98, "src_name": "Long Short-term memory networks", "dst_name": "CNN's", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7499093413352966}
+{"pair_id": "LB_000645", "src_id": 195, "dst_id": 193, "src_name": "Seq2seq", "dst_name": "pointer networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.5730122923851013}
+{"pair_id": "LB_000410", "src_id": 191, "dst_id": 202, "src_name": "citation networks", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5137469172477722}
+{"pair_id": "LB_000427", "src_id": 154, "dst_id": 2, "src_name": "Chomsky hierarchy", "dst_name": "Anaphora Resolution", "label": 1, "kind": "pos", "pred": 1, "score": 0.5916117429733276}
+{"pair_id": "LB_000530", "src_id": 25, "dst_id": 203, "src_name": "DQN", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4914490580558777}
+{"pair_id": "LB_000839", "src_id": 202, "dst_id": 9, "src_name": "linear algebra", "dst_name": "Scientific article summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5662680864334106}
+{"pair_id": "LB_001109", "src_id": 137, "dst_id": 28, "src_name": "Long Short-term memory networks", "dst_name": "Logistic Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5667744278907776}
+{"pair_id": "LB_000912", "src_id": 196, "dst_id": 27, "src_name": "Game playing in AI", "dst_name": "Word Embedding", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5649199485778809}
+{"pair_id": "LB_000674", "src_id": 179, "dst_id": 47, "src_name": "Cross entropy", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5795543193817139}
+{"pair_id": "LB_000728", "src_id": 175, "dst_id": 203, "src_name": "Robotic locomotion", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.47181686758995056}
+{"pair_id": "LB_001330", "src_id": 41, "dst_id": 190, "src_name": "Sentence Boundary Recognition", "dst_name": "Crawling the Web", "label": 0, "kind": "random", "pred": 1, "score": 0.5114232301712036}
+{"pair_id": "LB_000433", "src_id": 203, "dst_id": 19, "src_name": "Probability", "dst_name": "Context sensitive grammar", "label": 1, "kind": "pos", "pred": 1, "score": 0.4473322033882141}
+{"pair_id": "LB_000936", "src_id": 83, "dst_id": 89, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "SVM", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6999661922454834}
+{"pair_id": "LB_000942", "src_id": 171, "dst_id": 49, "src_name": "Feature Learning", "dst_name": "Conditional Random Fields", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6952348351478577}
+{"pair_id": "LB_000557", "src_id": 194, "dst_id": 17, "src_name": "document representation", "dst_name": "Machine Reading Comprehension", "label": 1, "kind": "pos", "pred": 1, "score": 0.5938718914985657}
+{"pair_id": "LB_001019", "src_id": 119, "dst_id": 84, "src_name": "Gradient descent", "dst_name": "dimensionality reduction", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6686133146286011}
+{"pair_id": "LB_000745", "src_id": 127, "dst_id": 161, "src_name": "Matrix multiplication", "dst_name": "Computer Vision", "label": 1, "kind": "pos", "pred": 1, "score": 0.5679494142532349}
+{"pair_id": "LB_000786", "src_id": 32, "dst_id": 155, "src_name": "Penn Treebank", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4846738576889038}
+{"pair_id": "LB_000659", "src_id": 155, "dst_id": 106, "src_name": "Conditional probability", "dst_name": "Spectral methods", "label": 1, "kind": "pos", "pred": 1, "score": 0.4442170262336731}
+{"pair_id": "LB_000868", "src_id": 35, "dst_id": 52, "src_name": "Combinatory Categorial Grammar", "dst_name": "Part of Speech tagging", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6139779090881348}
+{"pair_id": "LB_000622", "src_id": 54, "dst_id": 8, "src_name": "Automatic summarization", "dst_name": "ROUGE", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6440936923027039}
+{"pair_id": "LB_001142", "src_id": 119, "dst_id": 10, "src_name": "Gradient descent", "dst_name": "Open information extraction", "label": 0, "kind": "random", "pred": 1, "score": 0.5060763359069824}
+{"pair_id": "LB_001322", "src_id": 20, "dst_id": 46, "src_name": "Domain Adaptation", "dst_name": "Language Identification", "label": 0, "kind": "random", "pred": 1, "score": 0.6428600549697876}
+{"pair_id": "LB_000727", "src_id": 203, "dst_id": 175, "src_name": "Probability", "dst_name": "Robotic locomotion", "label": 1, "kind": "pos", "pred": 1, "score": 0.47181686758995056}
+{"pair_id": "LB_000725", "src_id": 203, "dst_id": 150, "src_name": "Probability", "dst_name": "Gibbs sampling", "label": 1, "kind": "pos", "pred": 1, "score": 0.6017345786094666}
+{"pair_id": "LB_001098", "src_id": 189, "dst_id": 197, "src_name": "Policy gradient methods", "dst_name": "graph convolutional networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5455613136291504}
+{"pair_id": "LB_000654", "src_id": 36, "dst_id": 99, "src_name": "Relation Extraction", "dst_name": "Knowledge representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5657896995544434}
+{"pair_id": "LB_000755", "src_id": 155, "dst_id": 64, "src_name": "Conditional probability", "dst_name": "Bootstrapping", "label": 1, "kind": "pos", "pred": 1, "score": 0.4753945469856262}
+{"pair_id": "LB_000910", "src_id": 45, "dst_id": 57, "src_name": "Latent semantic indexing", "dst_name": "multi-Document Summarization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6393254399299622}
+{"pair_id": "LB_000531", "src_id": 127, "dst_id": 91, "src_name": "Matrix multiplication", "dst_name": "Clustering", "label": 1, "kind": "pos", "pred": 1, "score": 0.5732892155647278}
+{"pair_id": "LB_001000", "src_id": 129, "dst_id": 5, "src_name": "Facial Recognition Systems", "dst_name": "Variational Autoencoders", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5805056691169739}
+{"pair_id": "LB_000712", "src_id": 5, "dst_id": 180, "src_name": "Variational Autoencoders", "dst_name": "Activation functions", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6433350443840027}
+{"pair_id": "LB_000825", "src_id": 203, "dst_id": 180, "src_name": "Probability", "dst_name": "Activation functions", "label": 1, "kind": "pos", "pred": 1, "score": 0.5056936740875244}
+{"pair_id": "LB_000997", "src_id": 54, "dst_id": 192, "src_name": "Automatic summarization", "dst_name": "Greedy algorithms", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5759067535400391}
+{"pair_id": "LB_000752", "src_id": 182, "dst_id": 203, "src_name": "Bidirectional recurrent neural networks", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4897126853466034}
+{"pair_id": "LB_001293", "src_id": 44, "dst_id": 175, "src_name": "Latent Dirichlet allocation", "dst_name": "Robotic locomotion", "label": 0, "kind": "random", "pred": 1, "score": 0.43817320466041565}
+{"pair_id": "LB_000606", "src_id": 199, "dst_id": 128, "src_name": "Highway networks", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.48768851161003113}
+{"pair_id": "LB_001025", "src_id": 92, "dst_id": 67, "src_name": "K-nn", "dst_name": "A* search", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5463556051254272}
+{"pair_id": "LB_000883", "src_id": 67, "dst_id": 145, "src_name": "A* search", "dst_name": "Dynamic Programming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5567256212234497}
+{"pair_id": "LB_000679", "src_id": 114, "dst_id": 191, "src_name": "Graphical models", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.6167686581611633}
+{"pair_id": "LB_000411", "src_id": 203, "dst_id": 54, "src_name": "Probability", "dst_name": "Automatic summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.561278760433197}
+{"pair_id": "LB_000791", "src_id": 203, "dst_id": 29, "src_name": "Probability", "dst_name": "Semantic Parsing", "label": 1, "kind": "pos", "pred": 1, "score": 0.5543103218078613}
+{"pair_id": "LB_001148", "src_id": 118, "dst_id": 70, "src_name": "Propositional Logic", "dst_name": "Chat bots", "label": 0, "kind": "random", "pred": 1, "score": 0.49158379435539246}
+{"pair_id": "LB_000922", "src_id": 54, "dst_id": 14, "src_name": "Automatic summarization", "dst_name": "Semantic Role Labeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5862285494804382}
+{"pair_id": "LB_001294", "src_id": 138, "dst_id": 142, "src_name": "Wordnet", "dst_name": "Spectral clustering", "label": 0, "kind": "random", "pred": 1, "score": 0.5596739053726196}
+{"pair_id": "LB_000788", "src_id": 100, "dst_id": 202, "src_name": "Markov decision processes", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.46048980951309204}
+{"pair_id": "LB_001252", "src_id": 48, "dst_id": 168, "src_name": "Hidden Markov Models", "dst_name": "Loss Function", "label": 0, "kind": "random", "pred": 1, "score": 0.6008108258247375}
+{"pair_id": "LB_000860", "src_id": 49, "dst_id": 47, "src_name": "Conditional Random Fields", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5746976733207703}
+{"pair_id": "LB_001085", "src_id": 138, "dst_id": 111, "src_name": "Wordnet", "dst_name": "Text mining", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6602683067321777}
+{"pair_id": "LB_001066", "src_id": 163, "dst_id": 108, "src_name": "ImageNet", "dst_name": "Ensemble learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6191025972366333}
+{"pair_id": "LB_000459", "src_id": 203, "dst_id": 71, "src_name": "Probability", "dst_name": "Dialog Systems", "label": 1, "kind": "pos", "pred": 1, "score": 0.5149390697479248}
+{"pair_id": "LB_000760", "src_id": 38, "dst_id": 47, "src_name": "Language Modeling", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5256863832473755}
+{"pair_id": "LB_000401", "src_id": 202, "dst_id": 167, "src_name": "linear algebra", "dst_name": "T-SNE", "label": 1, "kind": "pos", "pred": 1, "score": 0.4565873146057129}
+{"pair_id": "LB_001307", "src_id": 22, "dst_id": 194, "src_name": "Capsule Networks", "dst_name": "document representation", "label": 0, "kind": "random", "pred": 1, "score": 0.5461221933364868}
+{"pair_id": "LB_000967", "src_id": 171, "dst_id": 201, "src_name": "Feature Learning", "dst_name": "multi-modal learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6918509602546692}
+{"pair_id": "LB_000843", "src_id": 85, "dst_id": 198, "src_name": "First-order logic", "dst_name": "Lambda calculus", "label": 1, "kind": "pos", "pred": 1, "score": 0.7688947916030884}
+{"pair_id": "LB_001295", "src_id": 60, "dst_id": 100, "src_name": "Morphological Disambiguation", "dst_name": "Markov decision processes", "label": 0, "kind": "random", "pred": 0, "score": 0.4194447100162506}
+{"pair_id": "LB_000804", "src_id": 88, "dst_id": 128, "src_name": "Perceptrons algorithm", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5094394683837891}
+{"pair_id": "LB_000661", "src_id": 127, "dst_id": 114, "src_name": "Matrix multiplication", "dst_name": "Graphical models", "label": 1, "kind": "pos", "pred": 1, "score": 0.5680574178695679}
+{"pair_id": "LB_001136", "src_id": 74, "dst_id": 99, "src_name": "Evaluation Metrics", "dst_name": "Knowledge representation", "label": 0, "kind": "random", "pred": 1, "score": 0.5891411900520325}
+{"pair_id": "LB_000976", "src_id": 123, "dst_id": 31, "src_name": "Textual entailment", "dst_name": "Sentiment Analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5795567631721497}
+{"pair_id": "LB_000462", "src_id": 96, "dst_id": 155, "src_name": "Topic modeling", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.537016749382019}
+{"pair_id": "LB_000502", "src_id": 49, "dst_id": 155, "src_name": "Conditional Random Fields", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.66713547706604}
+{"pair_id": "LB_001288", "src_id": 153, "dst_id": 64, "src_name": "Edit distance", "dst_name": "Bootstrapping", "label": 0, "kind": "random", "pred": 0, "score": 0.4274142384529114}
+{"pair_id": "LB_001143", "src_id": 78, "dst_id": 28, "src_name": "Dual Problems", "dst_name": "Logistic Regression", "label": 0, "kind": "random", "pred": 1, "score": 0.49954259395599365}
+{"pair_id": "LB_000539", "src_id": 205, "dst_id": 64, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "Bootstrapping", "label": 1, "kind": "pos", "pred": 1, "score": 0.470428466796875}
+{"pair_id": "LB_000690", "src_id": 106, "dst_id": 127, "src_name": "Spectral methods", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5680124759674072}
+{"pair_id": "LB_000855", "src_id": 208, "dst_id": 10, "src_name": "relational databases", "dst_name": "Open information extraction", "label": 1, "kind": "pos", "pred": 1, "score": 0.4899113178253174}
+{"pair_id": "LB_000579", "src_id": 127, "dst_id": 92, "src_name": "Matrix multiplication", "dst_name": "K-nn", "label": 1, "kind": "pos", "pred": 1, "score": 0.5550392270088196}
+{"pair_id": "LB_000496", "src_id": 17, "dst_id": 159, "src_name": "Machine Reading Comprehension", "dst_name": "Bag of words model", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5642789602279663}
+{"pair_id": "LB_000489", "src_id": 41, "dst_id": 194, "src_name": "Sentence Boundary Recognition", "dst_name": "document representation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5998191833496094}
+{"pair_id": "LB_000906", "src_id": 114, "dst_id": 160, "src_name": "Graphical models", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.579314112663269}
+{"pair_id": "LB_000480", "src_id": 9, "dst_id": 159, "src_name": "Scientific article summarization", "dst_name": "Bag of words model", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5110208988189697}
+{"pair_id": "LB_000730", "src_id": 115, "dst_id": 48, "src_name": "Markov Chain Monte Carlo", "dst_name": "Hidden Markov Models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.7671812772750854}
+{"pair_id": "LB_000428", "src_id": 2, "dst_id": 154, "src_name": "Anaphora Resolution", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5916117429733276}
+{"pair_id": "LB_000736", "src_id": 195, "dst_id": 202, "src_name": "Seq2seq", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4881308674812317}
+{"pair_id": "LB_001255", "src_id": 180, "dst_id": 177, "src_name": "Activation functions", "dst_name": "Network theory", "label": 0, "kind": "random", "pred": 1, "score": 0.5433741211891174}
+{"pair_id": "LB_001079", "src_id": 91, "dst_id": 138, "src_name": "Clustering", "dst_name": "Wordnet", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.566731870174408}
+{"pair_id": "LB_001001", "src_id": 99, "dst_id": 103, "src_name": "Knowledge representation", "dst_name": "Speech recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5670742988586426}
+{"pair_id": "LB_000446", "src_id": 149, "dst_id": 208, "src_name": "Gated recurrent units", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5055364370346069}
+{"pair_id": "LB_001041", "src_id": 168, "dst_id": 143, "src_name": "Loss Function", "dst_name": "Particle filter", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6066906452178955}
+{"pair_id": "LB_000947", "src_id": 98, "dst_id": 167, "src_name": "CNN's", "dst_name": "T-SNE", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6049438118934631}
+{"pair_id": "LB_000908", "src_id": 180, "dst_id": 116, "src_name": "Activation functions", "dst_name": "K means", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.53641277551651}
+{"pair_id": "LB_001336", "src_id": 123, "dst_id": 161, "src_name": "Textual entailment", "dst_name": "Computer Vision", "label": 0, "kind": "random", "pred": 1, "score": 0.5247202515602112}
+{"pair_id": "LB_001309", "src_id": 171, "dst_id": 63, "src_name": "Feature Learning", "dst_name": "Neural turing machine", "label": 0, "kind": "random", "pred": 1, "score": 0.5984027981758118}
+{"pair_id": "LB_001226", "src_id": 8, "dst_id": 207, "src_name": "ROUGE", "dst_name": "graph theory", "label": 0, "kind": "random", "pred": 1, "score": 0.4454006254673004}
+{"pair_id": "LB_000445", "src_id": 208, "dst_id": 149, "src_name": "relational databases", "dst_name": "Gated recurrent units", "label": 1, "kind": "pos", "pred": 1, "score": 0.5055364370346069}
+{"pair_id": "LB_000824", "src_id": 73, "dst_id": 155, "src_name": "Multilingual Word", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4493342638015747}
+{"pair_id": "LB_001097", "src_id": 131, "dst_id": 123, "src_name": "Grammar checker", "dst_name": "Textual entailment", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6156271696090698}
+{"pair_id": "LB_000590", "src_id": 172, "dst_id": 202, "src_name": "Normalization", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5205003023147583}
+{"pair_id": "LB_000817", "src_id": 174, "dst_id": 165, "src_name": "Data preprocessing", "dst_name": "N-gram", "label": 1, "kind": "pos", "pred": 1, "score": 0.5424227118492126}
+{"pair_id": "LB_000597", "src_id": 202, "dst_id": 73, "src_name": "linear algebra", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.4846692383289337}
+{"pair_id": "LB_001187", "src_id": 140, "dst_id": 95, "src_name": "Probabilistic context-free grammars", "dst_name": "PageRank", "label": 0, "kind": "random", "pred": 1, "score": 0.488483726978302}
+{"pair_id": "LB_001004", "src_id": 138, "dst_id": 17, "src_name": "Wordnet", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5887799263000488}
+{"pair_id": "LB_000468", "src_id": 15, "dst_id": 194, "src_name": "Abstract Meaning Representation", "dst_name": "document representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6304052472114563}
+{"pair_id": "LB_000652", "src_id": 195, "dst_id": 179, "src_name": "Seq2seq", "dst_name": "Cross entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.47573715448379517}
+{"pair_id": "LB_000774", "src_id": 96, "dst_id": 150, "src_name": "Topic modeling", "dst_name": "Gibbs sampling", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5684205293655396}
+{"pair_id": "LB_000863", "src_id": 208, "dst_id": 66, "src_name": "relational databases", "dst_name": "Shallow parsing", "label": 1, "kind": "pos", "pred": 1, "score": 0.48911306262016296}
+{"pair_id": "LB_000546", "src_id": 11, "dst_id": 208, "src_name": "Sentence simplification", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5173472166061401}
+{"pair_id": "LB_001134", "src_id": 59, "dst_id": 169, "src_name": "Discourse Model", "dst_name": "Monte Carlo Tree Search", "label": 0, "kind": "random", "pred": 1, "score": 0.5234253406524658}
+{"pair_id": "LB_001080", "src_id": 156, "dst_id": 91, "src_name": "Linear discriminant analysis", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5713545083999634}
+{"pair_id": "LB_000799", "src_id": 174, "dst_id": 17, "src_name": "Data preprocessing", "dst_name": "Machine Reading Comprehension", "label": 1, "kind": "pos", "pred": 1, "score": 0.5643182992935181}
+{"pair_id": "LB_000664", "src_id": 83, "dst_id": 202, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.564633309841156}
+{"pair_id": "LB_001204", "src_id": 33, "dst_id": 80, "src_name": "Dependency Parsing", "dst_name": "Radial Basis Function Network", "label": 0, "kind": "random", "pred": 1, "score": 0.4584459960460663}
+{"pair_id": "LB_000790", "src_id": 44, "dst_id": 208, "src_name": "Latent Dirichlet allocation", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5630717277526855}
+{"pair_id": "LB_000972", "src_id": 11, "dst_id": 38, "src_name": "Sentence simplification", "dst_name": "Language Modeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6765495538711548}
+{"pair_id": "LB_000450", "src_id": 149, "dst_id": 203, "src_name": "Gated recurrent units", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4490829110145569}
+{"pair_id": "LB_001331", "src_id": 127, "dst_id": 143, "src_name": "Matrix multiplication", "dst_name": "Particle filter", "label": 0, "kind": "random", "pred": 1, "score": 0.5031861066818237}
+{"pair_id": "LB_001230", "src_id": 68, "dst_id": 206, "src_name": "Transliteration", "dst_name": "data structures and algorithms", "label": 0, "kind": "random", "pred": 1, "score": 0.5043628215789795}
+{"pair_id": "LB_000937", "src_id": 27, "dst_id": 53, "src_name": "Word Embedding", "dst_name": "Question answering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6022096872329712}
+{"pair_id": "LB_001122", "src_id": 99, "dst_id": 28, "src_name": "Knowledge representation", "dst_name": "Logistic Regression", "label": 0, "kind": "random", "pred": 1, "score": 0.5242762565612793}
+{"pair_id": "LB_001099", "src_id": 159, "dst_id": 194, "src_name": "Bag of words model", "dst_name": "document representation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6808466911315918}
+{"pair_id": "LB_000710", "src_id": 169, "dst_id": 48, "src_name": "Monte Carlo Tree Search", "dst_name": "Hidden Markov Models", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5746041536331177}
+{"pair_id": "LB_000919", "src_id": 23, "dst_id": 145, "src_name": "Reinforcement Learning", "dst_name": "Dynamic Programming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7286903858184814}
+{"pair_id": "LB_000420", "src_id": 26, "dst_id": 128, "src_name": "Backpropagation", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5610503554344177}
+{"pair_id": "LB_000543", "src_id": 203, "dst_id": 26, "src_name": "Probability", "dst_name": "Backpropagation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5255943536758423}
+{"pair_id": "LB_001161", "src_id": 183, "dst_id": 4, "src_name": "Query Expansion", "dst_name": "Neural Machine Translation", "label": 0, "kind": "random", "pred": 1, "score": 0.49013885855674744}
+{"pair_id": "LB_000732", "src_id": 62, "dst_id": 20, "src_name": "One-shot learning", "dst_name": "Domain Adaptation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.564638614654541}
+{"pair_id": "LB_001222", "src_id": 142, "dst_id": 33, "src_name": "Spectral clustering", "dst_name": "Dependency Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.495125949382782}
+{"pair_id": "LB_000681", "src_id": 155, "dst_id": 189, "src_name": "Conditional probability", "dst_name": "Policy gradient methods", "label": 1, "kind": "pos", "pred": 1, "score": 0.4870251417160034}
+{"pair_id": "LB_001053", "src_id": 57, "dst_id": 27, "src_name": "multi-Document Summarization", "dst_name": "Word Embedding", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6375471949577332}
+{"pair_id": "LB_001269", "src_id": 198, "dst_id": 68, "src_name": "Lambda calculus", "dst_name": "Transliteration", "label": 0, "kind": "random", "pred": 1, "score": 0.5372462868690491}
+{"pair_id": "LB_001184", "src_id": 17, "dst_id": 187, "src_name": "Machine Reading Comprehension", "dst_name": "Hierarchical models", "label": 0, "kind": "random", "pred": 1, "score": 0.5045889616012573}
+{"pair_id": "LB_000965", "src_id": 159, "dst_id": 111, "src_name": "Bag of words model", "dst_name": "Text mining", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6345043778419495}
+{"pair_id": "LB_000983", "src_id": 38, "dst_id": 5, "src_name": "Language Modeling", "dst_name": "Variational Autoencoders", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6370327472686768}
+{"pair_id": "LB_001347", "src_id": 135, "dst_id": 184, "src_name": "Linear Programming", "dst_name": "Bio Text Mining", "label": 0, "kind": "random", "pred": 1, "score": 0.5117364525794983}
+{"pair_id": "LB_001229", "src_id": 13, "dst_id": 124, "src_name": "Knowledge graph", "dst_name": "Constraint satisfaction", "label": 0, "kind": "random", "pred": 1, "score": 0.5775903463363647}
+{"pair_id": "LB_000601", "src_id": 178, "dst_id": 90, "src_name": "Entropy", "dst_name": "Decision Trees", "label": 1, "kind": "pos", "pred": 1, "score": 0.5892077088356018}
+{"pair_id": "LB_000677", "src_id": 203, "dst_id": 56, "src_name": "Probability", "dst_name": "Recursive Neural Network", "label": 1, "kind": "pos", "pred": 1, "score": 0.4640403091907501}
+{"pair_id": "LB_000796", "src_id": 164, "dst_id": 162, "src_name": "Object Detection", "dst_name": "Image Retrieval", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6657376885414124}
+{"pair_id": "LB_001144", "src_id": 152, "dst_id": 111, "src_name": "Compositional semantics", "dst_name": "Text mining", "label": 0, "kind": "random", "pred": 1, "score": 0.5424631834030151}
+{"pair_id": "LB_001118", "src_id": 189, "dst_id": 124, "src_name": "Policy gradient methods", "dst_name": "Constraint satisfaction", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5359219312667847}
+{"pair_id": "LB_000832", "src_id": 197, "dst_id": 202, "src_name": "graph convolutional networks", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.506967306137085}
+{"pair_id": "LB_000711", "src_id": 180, "dst_id": 5, "src_name": "Activation functions", "dst_name": "Variational Autoencoders", "label": 1, "kind": "pos", "pred": 1, "score": 0.6433350443840027}
+{"pair_id": "LB_000521", "src_id": 202, "dst_id": 63, "src_name": "linear algebra", "dst_name": "Neural turing machine", "label": 1, "kind": "pos", "pred": 1, "score": 0.43450796604156494}
+{"pair_id": "LB_000434", "src_id": 19, "dst_id": 203, "src_name": "Context sensitive grammar", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4473322033882141}
+{"pair_id": "LB_000765", "src_id": 91, "dst_id": 92, "src_name": "Clustering", "dst_name": "K-nn", "label": 1, "kind": "pos", "pred": 1, "score": 0.639613687992096}
+{"pair_id": "LB_000694", "src_id": 191, "dst_id": 209, "src_name": "citation networks", "dst_name": "dual decomposition", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4430357813835144}
+{"pair_id": "LB_001052", "src_id": 49, "dst_id": 82, "src_name": "Conditional Random Fields", "dst_name": "Boltzmann Machine", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6758967638015747}
+{"pair_id": "LB_001313", "src_id": 57, "dst_id": 19, "src_name": "multi-Document Summarization", "dst_name": "Context sensitive grammar", "label": 0, "kind": "random", "pred": 1, "score": 0.4732879400253296}
+{"pair_id": "LB_000913", "src_id": 116, "dst_id": 61, "src_name": "K means", "dst_name": "Weakly-supervised learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5784612894058228}
+{"pair_id": "LB_001353", "src_id": 31, "dst_id": 154, "src_name": "Sentiment Analysis", "dst_name": "Chomsky hierarchy", "label": 0, "kind": "random", "pred": 1, "score": 0.5033866763114929}
+{"pair_id": "LB_000560", "src_id": 36, "dst_id": 155, "src_name": "Relation Extraction", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.49127396941185}
+{"pair_id": "LB_000721", "src_id": 127, "dst_id": 45, "src_name": "Matrix multiplication", "dst_name": "Latent semantic indexing", "label": 1, "kind": "pos", "pred": 1, "score": 0.4921417832374573}
+{"pair_id": "LB_000536", "src_id": 73, "dst_id": 47, "src_name": "Multilingual Word", "dst_name": "Bayes theorem", "label": 0, "kind": "reversed", "pred": 1, "score": 0.43825599551200867}
+{"pair_id": "LB_000619", "src_id": 208, "dst_id": 88, "src_name": "relational databases", "dst_name": "Perceptrons algorithm", "label": 1, "kind": "pos", "pred": 1, "score": 0.6074440479278564}
+{"pair_id": "LB_000798", "src_id": 49, "dst_id": 203, "src_name": "Conditional Random Fields", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5661894679069519}
+{"pair_id": "LB_000739", "src_id": 202, "dst_id": 80, "src_name": "linear algebra", "dst_name": "Radial Basis Function Network", "label": 1, "kind": "pos", "pred": 1, "score": 0.5825188159942627}
+{"pair_id": "LB_000634", "src_id": 27, "dst_id": 203, "src_name": "Word Embedding", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5780582427978516}
+{"pair_id": "LB_001015", "src_id": 70, "dst_id": 89, "src_name": "Chat bots", "dst_name": "SVM", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5295600891113281}
+{"pair_id": "LB_000787", "src_id": 202, "dst_id": 100, "src_name": "linear algebra", "dst_name": "Markov decision processes", "label": 1, "kind": "pos", "pred": 1, "score": 0.46048980951309204}
+{"pair_id": "LB_001110", "src_id": 14, "dst_id": 57, "src_name": "Semantic Role Labeling", "dst_name": "multi-Document Summarization", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.567581057548523}
+{"pair_id": "LB_000865", "src_id": 202, "dst_id": 116, "src_name": "linear algebra", "dst_name": "K means", "label": 1, "kind": "pos", "pred": 1, "score": 0.5140227675437927}
+{"pair_id": "LB_000881", "src_id": 124, "dst_id": 161, "src_name": "Constraint satisfaction", "dst_name": "Computer Vision", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5641428828239441}
+{"pair_id": "LB_000449", "src_id": 203, "dst_id": 149, "src_name": "Probability", "dst_name": "Gated recurrent units", "label": 1, "kind": "pos", "pred": 1, "score": 0.4490829110145569}
+{"pair_id": "LB_001068", "src_id": 163, "dst_id": 138, "src_name": "ImageNet", "dst_name": "Wordnet", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6838895678520203}
+{"pair_id": "LB_000879", "src_id": 208, "dst_id": 26, "src_name": "relational databases", "dst_name": "Backpropagation", "label": 1, "kind": "pos", "pred": 1, "score": 0.554668128490448}
+{"pair_id": "LB_000628", "src_id": 98, "dst_id": 180, "src_name": "CNN's", "dst_name": "Activation functions", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6807252764701843}
+{"pair_id": "LB_001042", "src_id": 195, "dst_id": 31, "src_name": "Seq2seq", "dst_name": "Sentiment Analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5336744785308838}
+{"pair_id": "LB_001335", "src_id": 185, "dst_id": 198, "src_name": "Collaborative filtering", "dst_name": "Lambda calculus", "label": 0, "kind": "random", "pred": 1, "score": 0.5031891465187073}
+{"pair_id": "LB_000565", "src_id": 208, "dst_id": 91, "src_name": "relational databases", "dst_name": "Clustering", "label": 1, "kind": "pos", "pred": 1, "score": 0.5839122533798218}
+{"pair_id": "LB_001345", "src_id": 178, "dst_id": 184, "src_name": "Entropy", "dst_name": "Bio Text Mining", "label": 0, "kind": "random", "pred": 1, "score": 0.4994851350784302}
+{"pair_id": "LB_000775", "src_id": 168, "dst_id": 5, "src_name": "Loss Function", "dst_name": "Variational Autoencoders", "label": 1, "kind": "pos", "pred": 1, "score": 0.5680007934570312}
+{"pair_id": "LB_001218", "src_id": 150, "dst_id": 162, "src_name": "Gibbs sampling", "dst_name": "Image Retrieval", "label": 0, "kind": "random", "pred": 1, "score": 0.5075265169143677}
+{"pair_id": "LB_001305", "src_id": 203, "dst_id": 153, "src_name": "Probability", "dst_name": "Edit distance", "label": 0, "kind": "random", "pred": 1, "score": 0.5390381217002869}
+{"pair_id": "LB_001111", "src_id": 11, "dst_id": 139, "src_name": "Sentence simplification", "dst_name": "Natural Language Interfaces", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.559562087059021}
+{"pair_id": "LB_001355", "src_id": 95, "dst_id": 69, "src_name": "PageRank", "dst_name": "Lexicography", "label": 0, "kind": "random", "pred": 1, "score": 0.45964986085891724}
+{"pair_id": "LB_000970", "src_id": 31, "dst_id": 17, "src_name": "Sentiment Analysis", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6257171034812927}
+{"pair_id": "LB_000617", "src_id": 127, "dst_id": 156, "src_name": "Matrix multiplication", "dst_name": "Linear discriminant analysis", "label": 1, "kind": "pos", "pred": 1, "score": 0.526775062084198}
+{"pair_id": "LB_001151", "src_id": 118, "dst_id": 64, "src_name": "Propositional Logic", "dst_name": "Bootstrapping", "label": 0, "kind": "random", "pred": 1, "score": 0.4829416275024414}
+{"pair_id": "LB_001077", "src_id": 201, "dst_id": 83, "src_name": "multi-modal learning", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6006932258605957}
+{"pair_id": "LB_001217", "src_id": 161, "dst_id": 56, "src_name": "Computer Vision", "dst_name": "Recursive Neural Network", "label": 0, "kind": "random", "pred": 1, "score": 0.4753049314022064}
+{"pair_id": "LB_000823", "src_id": 155, "dst_id": 73, "src_name": "Conditional probability", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.4493342638015747}
+{"pair_id": "LB_000751", "src_id": 203, "dst_id": 182, "src_name": "Probability", "dst_name": "Bidirectional recurrent neural networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4897126853466034}
+{"pair_id": "LB_000488", "src_id": 185, "dst_id": 105, "src_name": "Collaborative filtering", "dst_name": "Matrix factorization", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5734375715255737}
+{"pair_id": "LB_001059", "src_id": 43, "dst_id": 165, "src_name": "Automated essay scoring", "dst_name": "N-gram", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5078718066215515}
+{"pair_id": "LB_001104", "src_id": 195, "dst_id": 40, "src_name": "Seq2seq", "dst_name": "Word Segmentation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5359525084495544}
+{"pair_id": "LB_001317", "src_id": 69, "dst_id": 90, "src_name": "Lexicography", "dst_name": "Decision Trees", "label": 0, "kind": "random", "pred": 1, "score": 0.4895879328250885}
+{"pair_id": "LB_001262", "src_id": 56, "dst_id": 53, "src_name": "Recursive Neural Network", "dst_name": "Question answering", "label": 0, "kind": "random", "pred": 1, "score": 0.4637492299079895}
+{"pair_id": "LB_001225", "src_id": 83, "dst_id": 139, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "Natural Language Interfaces", "label": 0, "kind": "random", "pred": 1, "score": 0.4884911775588989}
+{"pair_id": "LB_001216", "src_id": 71, "dst_id": 40, "src_name": "Dialog Systems", "dst_name": "Word Segmentation", "label": 0, "kind": "random", "pred": 1, "score": 0.5494862794876099}
+{"pair_id": "LB_001091", "src_id": 111, "dst_id": 126, "src_name": "Text mining", "dst_name": "Recommendation System", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6119668483734131}
+{"pair_id": "LB_000460", "src_id": 71, "dst_id": 203, "src_name": "Dialog Systems", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5149390697479248}
+{"pair_id": "LB_001357", "src_id": 8, "dst_id": 77, "src_name": "ROUGE", "dst_name": "Newton Method", "label": 0, "kind": "random", "pred": 1, "score": 0.44388800859451294}
+{"pair_id": "LB_000987", "src_id": 100, "dst_id": 145, "src_name": "Markov decision processes", "dst_name": "Dynamic Programming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7616891860961914}
+{"pair_id": "LB_000948", "src_id": 107, "dst_id": 169, "src_name": "Genetic algorithms", "dst_name": "Monte Carlo Tree Search", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6195341348648071}
+{"pair_id": "LB_000620", "src_id": 88, "dst_id": 208, "src_name": "Perceptrons algorithm", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6074440479278564}
+{"pair_id": "LB_001133", "src_id": 7, "dst_id": 169, "src_name": "BLEU", "dst_name": "Monte Carlo Tree Search", "label": 0, "kind": "random", "pred": 1, "score": 0.52378249168396}
+{"pair_id": "LB_000436", "src_id": 44, "dst_id": 127, "src_name": "Latent Dirichlet allocation", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4805718660354614}
+{"pair_id": "LB_000980", "src_id": 42, "dst_id": 27, "src_name": "Optical Character Recognition", "dst_name": "Word Embedding", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6072143316268921}
+{"pair_id": "LB_000685", "src_id": 155, "dst_id": 140, "src_name": "Conditional probability", "dst_name": "Probabilistic context-free grammars", "label": 1, "kind": "pos", "pred": 1, "score": 0.5544648766517639}
+{"pair_id": "LB_000568", "src_id": 189, "dst_id": 23, "src_name": "Policy gradient methods", "dst_name": "Reinforcement Learning", "label": 0, "kind": "reversed", "pred": 1, "score": 0.9802071452140808}
+{"pair_id": "LB_000773", "src_id": 150, "dst_id": 96, "src_name": "Gibbs sampling", "dst_name": "Topic modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.5684205293655396}
+{"pair_id": "LB_001350", "src_id": 55, "dst_id": 25, "src_name": "Supertagging", "dst_name": "DQN", "label": 0, "kind": "random", "pred": 1, "score": 0.4883255362510681}
+{"pair_id": "LB_001127", "src_id": 100, "dst_id": 170, "src_name": "Markov decision processes", "dst_name": "Structured Prediction", "label": 0, "kind": "random", "pred": 1, "score": 0.5559912919998169}
+{"pair_id": "LB_000857", "src_id": 161, "dst_id": 42, "src_name": "Computer Vision", "dst_name": "Optical Character Recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.6303130388259888}
+{"pair_id": "LB_000921", "src_id": 156, "dst_id": 83, "src_name": "Linear discriminant analysis", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5915076732635498}
+{"pair_id": "LB_000759", "src_id": 47, "dst_id": 38, "src_name": "Bayes theorem", "dst_name": "Language Modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.5256863832473755}
+{"pair_id": "LB_000985", "src_id": 193, "dst_id": 156, "src_name": "pointer networks", "dst_name": "Linear discriminant analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5460269451141357}
+{"pair_id": "LB_000895", "src_id": 151, "dst_id": 37, "src_name": "Statistical machine translation", "dst_name": "Event Detection", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5737206935882568}
+{"pair_id": "LB_000877", "src_id": 178, "dst_id": 98, "src_name": "Entropy", "dst_name": "CNN's", "label": 1, "kind": "pos", "pred": 1, "score": 0.4924265742301941}
+{"pair_id": "LB_000938", "src_id": 131, "dst_id": 53, "src_name": "Grammar checker", "dst_name": "Question answering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6019791960716248}
+{"pair_id": "LB_000704", "src_id": 2, "dst_id": 19, "src_name": "Anaphora Resolution", "dst_name": "Context sensitive grammar", "label": 0, "kind": "reversed", "pred": 1, "score": 0.626976728439331}
+{"pair_id": "LB_000741", "src_id": 26, "dst_id": 73, "src_name": "Backpropagation", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.5145889520645142}
+{"pair_id": "LB_000649", "src_id": 203, "dst_id": 11, "src_name": "Probability", "dst_name": "Sentence simplification", "label": 1, "kind": "pos", "pred": 1, "score": 0.5621800422668457}
+{"pair_id": "LB_001034", "src_id": 54, "dst_id": 52, "src_name": "Automatic summarization", "dst_name": "Part of Speech tagging", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.613502025604248}
+{"pair_id": "LB_000871", "src_id": 203, "dst_id": 64, "src_name": "Probability", "dst_name": "Bootstrapping", "label": 1, "kind": "pos", "pred": 1, "score": 0.517250120639801}
+{"pair_id": "LB_001172", "src_id": 42, "dst_id": 146, "src_name": "Optical Character Recognition", "dst_name": "Language acquisition", "label": 0, "kind": "random", "pred": 1, "score": 0.5047684907913208}
+{"pair_id": "LB_000831", "src_id": 202, "dst_id": 197, "src_name": "linear algebra", "dst_name": "graph convolutional networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.506967306137085}
+{"pair_id": "LB_000684", "src_id": 21, "dst_id": 208, "src_name": "Transfer Learning", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5354350805282593}
+{"pair_id": "LB_000905", "src_id": 114, "dst_id": 171, "src_name": "Graphical models", "dst_name": "Feature Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6063532829284668}
+{"pair_id": "LB_000800", "src_id": 17, "dst_id": 174, "src_name": "Machine Reading Comprehension", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5643182992935181}
+{"pair_id": "LB_000503", "src_id": 209, "dst_id": 114, "src_name": "dual decomposition", "dst_name": "Graphical models", "label": 1, "kind": "pos", "pred": 1, "score": 0.5281729102134705}
+{"pair_id": "LB_001333", "src_id": 125, "dst_id": 124, "src_name": "Beam search", "dst_name": "Constraint satisfaction", "label": 0, "kind": "random", "pred": 1, "score": 0.5713077783584595}
+{"pair_id": "LB_001257", "src_id": 98, "dst_id": 134, "src_name": "CNN's", "dst_name": "Caption generation", "label": 0, "kind": "random", "pred": 1, "score": 0.5591967701911926}
+{"pair_id": "LB_000528", "src_id": 9, "dst_id": 54, "src_name": "Scientific article summarization", "dst_name": "Automatic summarization", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6746973991394043}
+{"pair_id": "LB_000852", "src_id": 184, "dst_id": 194, "src_name": "Bio Text Mining", "dst_name": "document representation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5975242257118225}
+{"pair_id": "LB_000737", "src_id": 102, "dst_id": 144, "src_name": "Phonetics", "dst_name": "Prosody", "label": 1, "kind": "pos", "pred": 1, "score": 0.7691295742988586}
+{"pair_id": "LB_000435", "src_id": 127, "dst_id": 44, "src_name": "Matrix multiplication", "dst_name": "Latent Dirichlet allocation", "label": 1, "kind": "pos", "pred": 1, "score": 0.4805718660354614}
+{"pair_id": "LB_000988", "src_id": 41, "dst_id": 30, "src_name": "Sentence Boundary Recognition", "dst_name": "Stemming", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6343655586242676}
+{"pair_id": "LB_000422", "src_id": 74, "dst_id": 202, "src_name": "Evaluation Metrics", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.43920421600341797}
+{"pair_id": "LB_000615", "src_id": 202, "dst_id": 89, "src_name": "linear algebra", "dst_name": "SVM", "label": 1, "kind": "pos", "pred": 1, "score": 0.5706515908241272}
+{"pair_id": "LB_000493", "src_id": 48, "dst_id": 131, "src_name": "Hidden Markov Models", "dst_name": "Grammar checker", "label": 1, "kind": "pos", "pred": 1, "score": 0.556453287601471}
+{"pair_id": "LB_001329", "src_id": 103, "dst_id": 34, "src_name": "Speech recognition", "dst_name": "Tree Adjoining Grammar", "label": 0, "kind": "random", "pred": 1, "score": 0.5175846815109253}
+{"pair_id": "LB_000959", "src_id": 4, "dst_id": 66, "src_name": "Neural Machine Translation", "dst_name": "Shallow parsing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5890423059463501}
+{"pair_id": "LB_001240", "src_id": 207, "dst_id": 136, "src_name": "graph theory", "dst_name": "Inference", "label": 0, "kind": "random", "pred": 1, "score": 0.5281080007553101}
+{"pair_id": "LB_000854", "src_id": 182, "dst_id": 178, "src_name": "Bidirectional recurrent neural networks", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.47661909461021423}
+{"pair_id": "LB_000780", "src_id": 135, "dst_id": 127, "src_name": "Linear Programming", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6113402843475342}
+{"pair_id": "LB_001251", "src_id": 29, "dst_id": 128, "src_name": "Semantic Parsing", "dst_name": "Differential calculus", "label": 0, "kind": "random", "pred": 1, "score": 0.5728484392166138}
+{"pair_id": "LB_000944", "src_id": 167, "dst_id": 112, "src_name": "T-SNE", "dst_name": "Bagging", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.553398847579956}
+{"pair_id": "LB_000981", "src_id": 119, "dst_id": 125, "src_name": "Gradient descent", "dst_name": "Beam search", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6525158882141113}
+{"pair_id": "LB_000469", "src_id": 203, "dst_id": 63, "src_name": "Probability", "dst_name": "Neural turing machine", "label": 1, "kind": "pos", "pred": 1, "score": 0.4965015947818756}
+{"pair_id": "LB_000451", "src_id": 128, "dst_id": 4, "src_name": "Differential calculus", "dst_name": "Neural Machine Translation", "label": 1, "kind": "pos", "pred": 0, "score": 0.4041327238082886}
+{"pair_id": "LB_001235", "src_id": 92, "dst_id": 20, "src_name": "K-nn", "dst_name": "Domain Adaptation", "label": 0, "kind": "random", "pred": 1, "score": 0.5915398001670837}
+{"pair_id": "LB_001188", "src_id": 198, "dst_id": 75, "src_name": "Lambda calculus", "dst_name": "Linear Regression", "label": 0, "kind": "random", "pred": 1, "score": 0.5414546132087708}
+{"pair_id": "LB_000550", "src_id": 22, "dst_id": 178, "src_name": "Capsule Networks", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.46274334192276}
+{"pair_id": "LB_000722", "src_id": 45, "dst_id": 127, "src_name": "Latent semantic indexing", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4921417832374573}
+{"pair_id": "LB_001076", "src_id": 114, "dst_id": 204, "src_name": "Graphical models", "dst_name": "descriptive statistics and hypothesis testing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5565862059593201}
+{"pair_id": "LB_001360", "src_id": 128, "dst_id": 39, "src_name": "Differential calculus", "dst_name": "Named Entity Recognition", "label": 0, "kind": "random", "pred": 1, "score": 0.4348645806312561}
+{"pair_id": "LB_001254", "src_id": 4, "dst_id": 92, "src_name": "Neural Machine Translation", "dst_name": "K-nn", "label": 0, "kind": "random", "pred": 1, "score": 0.6057698726654053}
+{"pair_id": "LB_001020", "src_id": 89, "dst_id": 27, "src_name": "SVM", "dst_name": "Word Embedding", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6380580067634583}
+{"pair_id": "LB_001114", "src_id": 111, "dst_id": 70, "src_name": "Text mining", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5520737767219543}
+{"pair_id": "LB_001021", "src_id": 70, "dst_id": 160, "src_name": "Chat bots", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "wiki_linked", "pred": 0, "score": 0.41421401500701904}
+{"pair_id": "LB_001040", "src_id": 114, "dst_id": 161, "src_name": "Graphical models", "dst_name": "Computer Vision", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5372467041015625}
+{"pair_id": "LB_000592", "src_id": 5, "dst_id": 208, "src_name": "Variational Autoencoders", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5004596710205078}
+{"pair_id": "LB_000701", "src_id": 38, "dst_id": 68, "src_name": "Language Modeling", "dst_name": "Transliteration", "label": 1, "kind": "pos", "pred": 1, "score": 0.5719087719917297}
+{"pair_id": "LB_001131", "src_id": 115, "dst_id": 80, "src_name": "Markov Chain Monte Carlo", "dst_name": "Radial Basis Function Network", "label": 0, "kind": "random", "pred": 1, "score": 0.5592858791351318}
+{"pair_id": "LB_001284", "src_id": 115, "dst_id": 88, "src_name": "Markov Chain Monte Carlo", "dst_name": "Perceptrons algorithm", "label": 0, "kind": "random", "pred": 1, "score": 0.6669210195541382}
+{"pair_id": "LB_000541", "src_id": 137, "dst_id": 4, "src_name": "Long Short-term memory networks", "dst_name": "Neural Machine Translation", "label": 1, "kind": "pos", "pred": 1, "score": 0.7058289051055908}
+{"pair_id": "LB_000958", "src_id": 39, "dst_id": 41, "src_name": "Named Entity Recognition", "dst_name": "Sentence Boundary Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6531587839126587}
+{"pair_id": "LB_001213", "src_id": 98, "dst_id": 17, "src_name": "CNN's", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "random", "pred": 1, "score": 0.508171796798706}
+{"pair_id": "LB_001268", "src_id": 150, "dst_id": 79, "src_name": "Gibbs sampling", "dst_name": "Random Forest", "label": 0, "kind": "random", "pred": 1, "score": 0.5857563614845276}
+{"pair_id": "LB_001354", "src_id": 189, "dst_id": 187, "src_name": "Policy gradient methods", "dst_name": "Hierarchical models", "label": 0, "kind": "random", "pred": 1, "score": 0.5095094442367554}
+{"pair_id": "LB_001093", "src_id": 83, "dst_id": 114, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "Graphical models", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6595731973648071}
+{"pair_id": "LB_000616", "src_id": 89, "dst_id": 202, "src_name": "SVM", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5706515908241272}
+{"pair_id": "LB_000639", "src_id": 202, "dst_id": 189, "src_name": "linear algebra", "dst_name": "Policy gradient methods", "label": 1, "kind": "pos", "pred": 1, "score": 0.4881047010421753}
+{"pair_id": "LB_001243", "src_id": 183, "dst_id": 160, "src_name": "Query Expansion", "dst_name": "Bias-variance tradeoff", "label": 0, "kind": "random", "pred": 1, "score": 0.4780321419239044}
+{"pair_id": "LB_000941", "src_id": 91, "dst_id": 28, "src_name": "Clustering", "dst_name": "Logistic Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5998642444610596}
+{"pair_id": "LB_000585", "src_id": 208, "dst_id": 99, "src_name": "relational databases", "dst_name": "Knowledge representation", "label": 1, "kind": "pos", "pred": 1, "score": 0.6685736179351807}
+{"pair_id": "LB_000862", "src_id": 172, "dst_id": 127, "src_name": "Normalization", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5366034507751465}
+{"pair_id": "LB_001285", "src_id": 106, "dst_id": 190, "src_name": "Spectral methods", "dst_name": "Crawling the Web", "label": 0, "kind": "random", "pred": 0, "score": 0.41167449951171875}
+{"pair_id": "LB_001325", "src_id": 128, "dst_id": 15, "src_name": "Differential calculus", "dst_name": "Abstract Meaning Representation", "label": 0, "kind": "random", "pred": 1, "score": 0.4631573557853699}
+{"pair_id": "LB_001211", "src_id": 77, "dst_id": 48, "src_name": "Newton Method", "dst_name": "Hidden Markov Models", "label": 0, "kind": "random", "pred": 1, "score": 0.501738429069519}
+{"pair_id": "LB_000891", "src_id": 89, "dst_id": 108, "src_name": "SVM", "dst_name": "Ensemble learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7288489937782288}
+{"pair_id": "LB_000465", "src_id": 203, "dst_id": 94, "src_name": "Probability", "dst_name": "Harmonic functions", "label": 1, "kind": "pos", "pred": 1, "score": 0.5604468584060669}
+{"pair_id": "LB_000453", "src_id": 202, "dst_id": 28, "src_name": "linear algebra", "dst_name": "Logistic Regression", "label": 1, "kind": "pos", "pred": 1, "score": 0.5398749709129333}
+{"pair_id": "LB_000890", "src_id": 53, "dst_id": 39, "src_name": "Question answering", "dst_name": "Named Entity Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6347619295120239}
+{"pair_id": "LB_000934", "src_id": 61, "dst_id": 104, "src_name": "Weakly-supervised learning", "dst_name": "Crowdsourcing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.484675794839859}
+{"pair_id": "LB_001208", "src_id": 199, "dst_id": 30, "src_name": "Highway networks", "dst_name": "Stemming", "label": 0, "kind": "random", "pred": 1, "score": 0.49704140424728394}
+{"pair_id": "LB_000875", "src_id": 208, "dst_id": 22, "src_name": "relational databases", "dst_name": "Capsule Networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.47844257950782776}
+{"pair_id": "LB_001031", "src_id": 88, "dst_id": 79, "src_name": "Perceptrons algorithm", "dst_name": "Random Forest", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7081888914108276}
+{"pair_id": "LB_000893", "src_id": 172, "dst_id": 168, "src_name": "Normalization", "dst_name": "Loss Function", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5498814582824707}
+{"pair_id": "LB_001002", "src_id": 96, "dst_id": 137, "src_name": "Topic modeling", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6455973386764526}
+{"pair_id": "LB_001024", "src_id": 26, "dst_id": 201, "src_name": "Backpropagation", "dst_name": "multi-modal learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.635520339012146}
+{"pair_id": "LB_001340", "src_id": 193, "dst_id": 111, "src_name": "pointer networks", "dst_name": "Text mining", "label": 0, "kind": "random", "pred": 1, "score": 0.5222917199134827}
+{"pair_id": "LB_000898", "src_id": 197, "dst_id": 83, "src_name": "graph convolutional networks", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5537208914756775}
+{"pair_id": "LB_000458", "src_id": 25, "dst_id": 168, "src_name": "DQN", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6063759326934814}
+{"pair_id": "LB_001232", "src_id": 87, "dst_id": 23, "src_name": "Noisy channel model", "dst_name": "Reinforcement Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.5432147979736328}
+{"pair_id": "LB_001011", "src_id": 57, "dst_id": 123, "src_name": "multi-Document Summarization", "dst_name": "Textual entailment", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6148180365562439}
+{"pair_id": "LB_000695", "src_id": 208, "dst_id": 111, "src_name": "relational databases", "dst_name": "Text mining", "label": 1, "kind": "pos", "pred": 1, "score": 0.614372730255127}
+{"pair_id": "LB_001352", "src_id": 164, "dst_id": 174, "src_name": "Object Detection", "dst_name": "Data preprocessing", "label": 0, "kind": "random", "pred": 1, "score": 0.5816076993942261}
+{"pair_id": "LB_000444", "src_id": 149, "dst_id": 168, "src_name": "Gated recurrent units", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5279492735862732}
+{"pair_id": "LB_000764", "src_id": 24, "dst_id": 127, "src_name": "Q Learning", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4523053765296936}
+{"pair_id": "LB_000437", "src_id": 127, "dst_id": 37, "src_name": "Matrix multiplication", "dst_name": "Event Detection", "label": 1, "kind": "pos", "pred": 1, "score": 0.5019765496253967}
+{"pair_id": "LB_000688", "src_id": 117, "dst_id": 145, "src_name": "Earley parsing", "dst_name": "Dynamic Programming", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5192096829414368}
+{"pair_id": "LB_000964", "src_id": 70, "dst_id": 40, "src_name": "Chat bots", "dst_name": "Word Segmentation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5350291132926941}
+{"pair_id": "LB_000761", "src_id": 202, "dst_id": 75, "src_name": "linear algebra", "dst_name": "Linear Regression", "label": 1, "kind": "pos", "pred": 1, "score": 0.6735662221908569}
+{"pair_id": "LB_001326", "src_id": 176, "dst_id": 80, "src_name": "Human-robot interaction", "dst_name": "Radial Basis Function Network", "label": 0, "kind": "random", "pred": 1, "score": 0.5097105503082275}
+{"pair_id": "LB_000657", "src_id": 76, "dst_id": 89, "src_name": "Convex Optimization", "dst_name": "SVM", "label": 1, "kind": "pos", "pred": 1, "score": 0.6036992073059082}
+{"pair_id": "LB_001033", "src_id": 205, "dst_id": 88, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "Perceptrons algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5428246855735779}
+{"pair_id": "LB_001156", "src_id": 94, "dst_id": 206, "src_name": "Harmonic functions", "dst_name": "data structures and algorithms", "label": 0, "kind": "random", "pred": 1, "score": 0.49358826875686646}
+{"pair_id": "LB_000821", "src_id": 202, "dst_id": 156, "src_name": "linear algebra", "dst_name": "Linear discriminant analysis", "label": 1, "kind": "pos", "pred": 1, "score": 0.570765495300293}
+{"pair_id": "LB_001084", "src_id": 196, "dst_id": 201, "src_name": "Game playing in AI", "dst_name": "multi-modal learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.552932858467102}
+{"pair_id": "LB_000533", "src_id": 19, "dst_id": 152, "src_name": "Context sensitive grammar", "dst_name": "Compositional semantics", "label": 1, "kind": "pos", "pred": 1, "score": 0.5439170598983765}
+{"pair_id": "LB_001129", "src_id": 183, "dst_id": 195, "src_name": "Query Expansion", "dst_name": "Seq2seq", "label": 0, "kind": "random", "pred": 1, "score": 0.5574259757995605}
+{"pair_id": "LB_000792", "src_id": 29, "dst_id": 203, "src_name": "Semantic Parsing", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5543103218078613}
+{"pair_id": "LB_000491", "src_id": 205, "dst_id": 112, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "Bagging", "label": 1, "kind": "pos", "pred": 1, "score": 0.5255996584892273}
+{"pair_id": "LB_001299", "src_id": 75, "dst_id": 64, "src_name": "Linear Regression", "dst_name": "Bootstrapping", "label": 0, "kind": "random", "pred": 1, "score": 0.5257765650749207}
+{"pair_id": "LB_001153", "src_id": 142, "dst_id": 171, "src_name": "Spectral clustering", "dst_name": "Feature Learning", "label": 0, "kind": "random", "pred": 1, "score": 0.6557098031044006}
+{"pair_id": "LB_001304", "src_id": 140, "dst_id": 179, "src_name": "Probabilistic context-free grammars", "dst_name": "Cross entropy", "label": 0, "kind": "random", "pred": 1, "score": 0.5357171297073364}
+{"pair_id": "LB_000975", "src_id": 29, "dst_id": 152, "src_name": "Semantic Parsing", "dst_name": "Compositional semantics", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6486265659332275}
+{"pair_id": "LB_000443", "src_id": 168, "dst_id": 149, "src_name": "Loss Function", "dst_name": "Gated recurrent units", "label": 1, "kind": "pos", "pred": 1, "score": 0.5279492735862732}
+{"pair_id": "LB_000522", "src_id": 63, "dst_id": 202, "src_name": "Neural turing machine", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.43450796604156494}
+{"pair_id": "LB_000808", "src_id": 48, "dst_id": 203, "src_name": "Hidden Markov Models", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6362135410308838}
+{"pair_id": "LB_000666", "src_id": 195, "dst_id": 27, "src_name": "Seq2seq", "dst_name": "Word Embedding", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6069554090499878}
+{"pair_id": "LB_000520", "src_id": 9, "dst_id": 203, "src_name": "Scientific article summarization", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5102007389068604}
+{"pair_id": "LB_001050", "src_id": 161, "dst_id": 79, "src_name": "Computer Vision", "dst_name": "Random Forest", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5596892833709717}
+{"pair_id": "LB_000655", "src_id": 202, "dst_id": 12, "src_name": "linear algebra", "dst_name": "Attention Models", "label": 1, "kind": "pos", "pred": 1, "score": 0.5624473094940186}
+{"pair_id": "LB_000931", "src_id": 25, "dst_id": 201, "src_name": "DQN", "dst_name": "multi-modal learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6560590267181396}
+{"pair_id": "LB_000920", "src_id": 12, "dst_id": 91, "src_name": "Attention Models", "dst_name": "Clustering", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6550202965736389}
+{"pair_id": "LB_000432", "src_id": 103, "dst_id": 203, "src_name": "Speech recognition", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5180033445358276}
+{"pair_id": "LB_000805", "src_id": 208, "dst_id": 52, "src_name": "relational databases", "dst_name": "Part of Speech tagging", "label": 1, "kind": "pos", "pred": 1, "score": 0.5120717287063599}
+{"pair_id": "LB_000594", "src_id": 179, "dst_id": 202, "src_name": "Cross entropy", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.48813968896865845}
+{"pair_id": "LB_000589", "src_id": 202, "dst_id": 172, "src_name": "linear algebra", "dst_name": "Normalization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5205003023147583}
+{"pair_id": "LB_001067", "src_id": 197, "dst_id": 63, "src_name": "graph convolutional networks", "dst_name": "Neural turing machine", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6486766338348389}
+{"pair_id": "LB_001195", "src_id": 79, "dst_id": 174, "src_name": "Random Forest", "dst_name": "Data preprocessing", "label": 0, "kind": "random", "pred": 1, "score": 0.5673800706863403}
+{"pair_id": "LB_000700", "src_id": 29, "dst_id": 174, "src_name": "Semantic Parsing", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.615087628364563}
+{"pair_id": "LB_001112", "src_id": 123, "dst_id": 11, "src_name": "Textual entailment", "dst_name": "Sentence simplification", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6823034286499023}
+{"pair_id": "LB_001035", "src_id": 103, "dst_id": 180, "src_name": "Speech recognition", "dst_name": "Activation functions", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5684977769851685}
+{"pair_id": "LB_000848", "src_id": 182, "dst_id": 149, "src_name": "Bidirectional recurrent neural networks", "dst_name": "Gated recurrent units", "label": 0, "kind": "reversed", "pred": 1, "score": 0.67268967628479}
+{"pair_id": "LB_000611", "src_id": 127, "dst_id": 28, "src_name": "Matrix multiplication", "dst_name": "Logistic Regression", "label": 1, "kind": "pos", "pred": 1, "score": 0.5665532350540161}
+{"pair_id": "LB_000896", "src_id": 63, "dst_id": 4, "src_name": "Neural turing machine", "dst_name": "Neural Machine Translation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7264740467071533}
+{"pair_id": "LB_000956", "src_id": 195, "dst_id": 103, "src_name": "Seq2seq", "dst_name": "Speech recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5914018750190735}
+{"pair_id": "LB_000735", "src_id": 202, "dst_id": 195, "src_name": "linear algebra", "dst_name": "Seq2seq", "label": 1, "kind": "pos", "pred": 1, "score": 0.4881308674812317}
+{"pair_id": "LB_000609", "src_id": 165, "dst_id": 111, "src_name": "N-gram", "dst_name": "Text mining", "label": 1, "kind": "pos", "pred": 1, "score": 0.5944637060165405}
+{"pair_id": "LB_000588", "src_id": 25, "dst_id": 128, "src_name": "DQN", "dst_name": "Differential calculus", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5696554183959961}
+{"pair_id": "LB_000665", "src_id": 27, "dst_id": 195, "src_name": "Word Embedding", "dst_name": "Seq2seq", "label": 1, "kind": "pos", "pred": 1, "score": 0.6069554090499878}
+{"pair_id": "LB_000670", "src_id": 45, "dst_id": 171, "src_name": "Latent semantic indexing", "dst_name": "Feature Learning", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6199345588684082}
+{"pair_id": "LB_001094", "src_id": 170, "dst_id": 21, "src_name": "Structured Prediction", "dst_name": "Transfer Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6275858879089355}
+{"pair_id": "LB_000574", "src_id": 22, "dst_id": 202, "src_name": "Capsule Networks", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4439612925052643}
+{"pair_id": "LB_001168", "src_id": 123, "dst_id": 81, "src_name": "Textual entailment", "dst_name": "Kernel Function", "label": 0, "kind": "random", "pred": 1, "score": 0.46725529432296753}
+{"pair_id": "LB_000816", "src_id": 73, "dst_id": 168, "src_name": "Multilingual Word", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4851820766925812}
+{"pair_id": "LB_000954", "src_id": 12, "dst_id": 38, "src_name": "Attention Models", "dst_name": "Language Modeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.7020718455314636}
+{"pair_id": "LB_000907", "src_id": 52, "dst_id": 43, "src_name": "Part of Speech tagging", "dst_name": "Automated essay scoring", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5368648767471313}
+{"pair_id": "LB_000413", "src_id": 174, "dst_id": 4, "src_name": "Data preprocessing", "dst_name": "Neural Machine Translation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5011056661605835}
+{"pair_id": "LB_000583", "src_id": 205, "dst_id": 151, "src_name": "Information Theory: coding, compression, mutual information", "dst_name": "Statistical machine translation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5775916576385498}
+{"pair_id": "LB_000612", "src_id": 28, "dst_id": 127, "src_name": "Logistic Regression", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5665532350540161}
+{"pair_id": "LB_001343", "src_id": 150, "dst_id": 205, "src_name": "Gibbs sampling", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "random", "pred": 1, "score": 0.5660203695297241}
+{"pair_id": "LB_000822", "src_id": 156, "dst_id": 202, "src_name": "Linear discriminant analysis", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.570765495300293}
+{"pair_id": "LB_000772", "src_id": 31, "dst_id": 127, "src_name": "Sentiment Analysis", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4651796221733093}
+{"pair_id": "LB_000819", "src_id": 100, "dst_id": 24, "src_name": "Markov decision processes", "dst_name": "Q Learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.639706015586853}
+{"pair_id": "LB_001154", "src_id": 144, "dst_id": 69, "src_name": "Prosody", "dst_name": "Lexicography", "label": 0, "kind": "random", "pred": 1, "score": 0.5840157270431519}
+{"pair_id": "LB_001039", "src_id": 189, "dst_id": 92, "src_name": "Policy gradient methods", "dst_name": "K-nn", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5994501709938049}
+{"pair_id": "LB_001253", "src_id": 162, "dst_id": 98, "src_name": "Image Retrieval", "dst_name": "CNN's", "label": 0, "kind": "random", "pred": 1, "score": 0.651536226272583}
+{"pair_id": "LB_000570", "src_id": 88, "dst_id": 202, "src_name": "Perceptrons algorithm", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5556271076202393}
+{"pair_id": "LB_000623", "src_id": 208, "dst_id": 41, "src_name": "relational databases", "dst_name": "Sentence Boundary Recognition", "label": 1, "kind": "pos", "pred": 1, "score": 0.5275974869728088}
+{"pair_id": "LB_001263", "src_id": 179, "dst_id": 66, "src_name": "Cross entropy", "dst_name": "Shallow parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.46074557304382324}
+{"pair_id": "LB_001089", "src_id": 160, "dst_id": 38, "src_name": "Bias-variance tradeoff", "dst_name": "Language Modeling", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.4963109493255615}
+{"pair_id": "LB_001032", "src_id": 98, "dst_id": 42, "src_name": "CNN's", "dst_name": "Optical Character Recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6171025633811951}
+{"pair_id": "LB_000414", "src_id": 4, "dst_id": 174, "src_name": "Neural Machine Translation", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5011056661605835}
+{"pair_id": "LB_001289", "src_id": 24, "dst_id": 53, "src_name": "Q Learning", "dst_name": "Question answering", "label": 0, "kind": "random", "pred": 1, "score": 0.5847876071929932}
+{"pair_id": "LB_001359", "src_id": 7, "dst_id": 46, "src_name": "BLEU", "dst_name": "Language Identification", "label": 0, "kind": "random", "pred": 1, "score": 0.6482193470001221}
+{"pair_id": "LB_000902", "src_id": 143, "dst_id": 28, "src_name": "Particle filter", "dst_name": "Logistic Regression", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6093363761901855}
+{"pair_id": "LB_000607", "src_id": 47, "dst_id": 143, "src_name": "Bayes theorem", "dst_name": "Particle filter", "label": 1, "kind": "pos", "pred": 1, "score": 0.6074237823486328}
+{"pair_id": "LB_001220", "src_id": 164, "dst_id": 69, "src_name": "Object Detection", "dst_name": "Lexicography", "label": 0, "kind": "random", "pred": 1, "score": 0.4354931712150574}
+{"pair_id": "LB_000662", "src_id": 114, "dst_id": 127, "src_name": "Graphical models", "dst_name": "Matrix multiplication", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5680574178695679}
+{"pair_id": "LB_000818", "src_id": 165, "dst_id": 174, "src_name": "N-gram", "dst_name": "Data preprocessing", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5424227118492126}
+{"pair_id": "LB_000750", "src_id": 137, "dst_id": 26, "src_name": "Long Short-term memory networks", "dst_name": "Backpropagation", "label": 0, "kind": "reversed", "pred": 1, "score": 0.7173807621002197}
+{"pair_id": "LB_000640", "src_id": 189, "dst_id": 202, "src_name": "Policy gradient methods", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4881047010421753}
+{"pair_id": "LB_001260", "src_id": 15, "dst_id": 168, "src_name": "Abstract Meaning Representation", "dst_name": "Loss Function", "label": 0, "kind": "random", "pred": 1, "score": 0.562736988067627}
+{"pair_id": "LB_000487", "src_id": 105, "dst_id": 185, "src_name": "Matrix factorization", "dst_name": "Collaborative filtering", "label": 1, "kind": "pos", "pred": 1, "score": 0.5734375715255737}
+{"pair_id": "LB_001087", "src_id": 138, "dst_id": 66, "src_name": "Wordnet", "dst_name": "Shallow parsing", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5888487100601196}
+{"pair_id": "LB_000820", "src_id": 24, "dst_id": 100, "src_name": "Q Learning", "dst_name": "Markov decision processes", "label": 0, "kind": "reversed", "pred": 1, "score": 0.639706015586853}
+{"pair_id": "LB_000802", "src_id": 15, "dst_id": 202, "src_name": "Abstract Meaning Representation", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5345361232757568}
+{"pair_id": "LB_000663", "src_id": 202, "dst_id": 83, "src_name": "linear algebra", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 1, "kind": "pos", "pred": 1, "score": 0.564633309841156}
+{"pair_id": "LB_000935", "src_id": 88, "dst_id": 103, "src_name": "Perceptrons algorithm", "dst_name": "Speech recognition", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.61345374584198}
+{"pair_id": "LB_000861", "src_id": 127, "dst_id": 172, "src_name": "Matrix multiplication", "dst_name": "Normalization", "label": 1, "kind": "pos", "pred": 1, "score": 0.5366034507751465}
+{"pair_id": "LB_000518", "src_id": 4, "dst_id": 203, "src_name": "Neural Machine Translation", "dst_name": "Probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.49745020270347595}
+{"pair_id": "LB_001162", "src_id": 129, "dst_id": 205, "src_name": "Facial Recognition Systems", "dst_name": "Information Theory: coding, compression, mutual information", "label": 0, "kind": "random", "pred": 1, "score": 0.5355352163314819}
+{"pair_id": "LB_000769", "src_id": 203, "dst_id": 22, "src_name": "Probability", "dst_name": "Capsule Networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4606795012950897}
+{"pair_id": "LB_000424", "src_id": 160, "dst_id": 168, "src_name": "Bias-variance tradeoff", "dst_name": "Loss Function", "label": 0, "kind": "reversed", "pred": 1, "score": 0.6587819457054138}
+{"pair_id": "LB_001244", "src_id": 193, "dst_id": 96, "src_name": "pointer networks", "dst_name": "Topic modeling", "label": 0, "kind": "random", "pred": 1, "score": 0.6034356355667114}
+{"pair_id": "LB_001246", "src_id": 143, "dst_id": 119, "src_name": "Particle filter", "dst_name": "Gradient descent", "label": 0, "kind": "random", "pred": 1, "score": 0.6015158295631409}
+{"pair_id": "LB_000779", "src_id": 127, "dst_id": 135, "src_name": "Matrix multiplication", "dst_name": "Linear Programming", "label": 1, "kind": "pos", "pred": 1, "score": 0.6113402843475342}
+{"pair_id": "LB_000547", "src_id": 202, "dst_id": 92, "src_name": "linear algebra", "dst_name": "K-nn", "label": 1, "kind": "pos", "pred": 1, "score": 0.4988020360469818}
+{"pair_id": "LB_000627", "src_id": 180, "dst_id": 98, "src_name": "Activation functions", "dst_name": "CNN's", "label": 1, "kind": "pos", "pred": 1, "score": 0.6807252764701843}
+{"pair_id": "LB_000838", "src_id": 14, "dst_id": 208, "src_name": "Semantic Role Labeling", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.532375693321228}
+{"pair_id": "LB_000749", "src_id": 26, "dst_id": 137, "src_name": "Backpropagation", "dst_name": "Long Short-term memory networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.7173807621002197}
+{"pair_id": "LB_000671", "src_id": 114, "dst_id": 96, "src_name": "Graphical models", "dst_name": "Topic modeling", "label": 1, "kind": "pos", "pred": 1, "score": 0.6772476434707642}
+{"pair_id": "LB_001003", "src_id": 12, "dst_id": 189, "src_name": "Attention Models", "dst_name": "Policy gradient methods", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6192268133163452}
+{"pair_id": "LB_000656", "src_id": 12, "dst_id": 202, "src_name": "Attention Models", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5624473094940186}
+{"pair_id": "LB_000845", "src_id": 74, "dst_id": 8, "src_name": "Evaluation Metrics", "dst_name": "ROUGE", "label": 1, "kind": "pos", "pred": 1, "score": 0.6344221830368042}
+{"pair_id": "LB_001239", "src_id": 45, "dst_id": 132, "src_name": "Latent semantic indexing", "dst_name": "Shift-Reduce Parsing", "label": 0, "kind": "random", "pred": 1, "score": 0.5596773028373718}
+{"pair_id": "LB_001332", "src_id": 5, "dst_id": 52, "src_name": "Variational Autoencoders", "dst_name": "Part of Speech tagging", "label": 0, "kind": "random", "pred": 1, "score": 0.5201036930084229}
+{"pair_id": "LB_001155", "src_id": 68, "dst_id": 17, "src_name": "Transliteration", "dst_name": "Machine Reading Comprehension", "label": 0, "kind": "random", "pred": 1, "score": 0.4857136011123657}
+{"pair_id": "LB_000889", "src_id": 167, "dst_id": 70, "src_name": "T-SNE", "dst_name": "Chat bots", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.45659366250038147}
+{"pair_id": "LB_000738", "src_id": 144, "dst_id": 102, "src_name": "Prosody", "dst_name": "Phonetics", "label": 0, "kind": "reversed", "pred": 1, "score": 0.7691295742988586}
+{"pair_id": "LB_000653", "src_id": 99, "dst_id": 36, "src_name": "Knowledge representation", "dst_name": "Relation Extraction", "label": 1, "kind": "pos", "pred": 1, "score": 0.5657896995544434}
+{"pair_id": "LB_000756", "src_id": 64, "dst_id": 155, "src_name": "Bootstrapping", "dst_name": "Conditional probability", "label": 0, "kind": "reversed", "pred": 1, "score": 0.4753945469856262}
+{"pair_id": "LB_001290", "src_id": 156, "dst_id": 14, "src_name": "Linear discriminant analysis", "dst_name": "Semantic Role Labeling", "label": 0, "kind": "random", "pred": 1, "score": 0.5341309905052185}
+{"pair_id": "LB_000880", "src_id": 26, "dst_id": 208, "src_name": "Backpropagation", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.554668128490448}
+{"pair_id": "LB_001273", "src_id": 135, "dst_id": 115, "src_name": "Linear Programming", "dst_name": "Markov Chain Monte Carlo", "label": 0, "kind": "random", "pred": 1, "score": 0.5350973010063171}
+{"pair_id": "LB_001081", "src_id": 98, "dst_id": 72, "src_name": "CNN's", "dst_name": "Multi-task Learning", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5707507133483887}
+{"pair_id": "LB_000801", "src_id": 202, "dst_id": 15, "src_name": "linear algebra", "dst_name": "Abstract Meaning Representation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5345361232757568}
+{"pair_id": "LB_000415", "src_id": 208, "dst_id": 168, "src_name": "relational databases", "dst_name": "Loss Function", "label": 1, "kind": "pos", "pred": 1, "score": 0.5486453771591187}
+{"pair_id": "LB_001319", "src_id": 80, "dst_id": 170, "src_name": "Radial Basis Function Network", "dst_name": "Structured Prediction", "label": 0, "kind": "random", "pred": 1, "score": 0.6134352684020996}
+{"pair_id": "LB_001199", "src_id": 83, "dst_id": 13, "src_name": "Expectation-Maximization (EM) Algorithm", "dst_name": "Knowledge graph", "label": 0, "kind": "random", "pred": 1, "score": 0.5075044631958008}
+{"pair_id": "LB_000731", "src_id": 20, "dst_id": 62, "src_name": "Domain Adaptation", "dst_name": "One-shot learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.564638614654541}
+{"pair_id": "LB_000407", "src_id": 130, "dst_id": 73, "src_name": "Backpropagation through time", "dst_name": "Multilingual Word", "label": 1, "kind": "pos", "pred": 1, "score": 0.4491463899612427}
+{"pair_id": "LB_000610", "src_id": 111, "dst_id": 165, "src_name": "Text mining", "dst_name": "N-gram", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5944637060165405}
+{"pair_id": "LB_001101", "src_id": 199, "dst_id": 129, "src_name": "Highway networks", "dst_name": "Facial Recognition Systems", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5044736266136169}
+{"pair_id": "LB_000849", "src_id": 155, "dst_id": 191, "src_name": "Conditional probability", "dst_name": "citation networks", "label": 1, "kind": "pos", "pred": 1, "score": 0.4890505373477936}
+{"pair_id": "LB_000740", "src_id": 80, "dst_id": 202, "src_name": "Radial Basis Function Network", "dst_name": "linear algebra", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5825188159942627}
+{"pair_id": "LB_001181", "src_id": 120, "dst_id": 69, "src_name": "Search Engine indexing", "dst_name": "Lexicography", "label": 0, "kind": "random", "pred": 1, "score": 0.5733028650283813}
+{"pair_id": "LB_001227", "src_id": 67, "dst_id": 188, "src_name": "A* search", "dst_name": "smoothing and backoff", "label": 0, "kind": "random", "pred": 1, "score": 0.5089651346206665}
+{"pair_id": "LB_000419", "src_id": 128, "dst_id": 26, "src_name": "Differential calculus", "dst_name": "Backpropagation", "label": 1, "kind": "pos", "pred": 1, "score": 0.5610503554344177}
+{"pair_id": "LB_001013", "src_id": 140, "dst_id": 83, "src_name": "Probabilistic context-free grammars", "dst_name": "Expectation-Maximization (EM) Algorithm", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5920759439468384}
+{"pair_id": "LB_000702", "src_id": 68, "dst_id": 38, "src_name": "Transliteration", "dst_name": "Language Modeling", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5719087719917297}
+{"pair_id": "LB_000507", "src_id": 203, "dst_id": 136, "src_name": "Probability", "dst_name": "Inference", "label": 1, "kind": "pos", "pred": 1, "score": 0.5779772400856018}
+{"pair_id": "LB_001224", "src_id": 177, "dst_id": 34, "src_name": "Network theory", "dst_name": "Tree Adjoining Grammar", "label": 0, "kind": "random", "pred": 1, "score": 0.5022025108337402}
+{"pair_id": "LB_000417", "src_id": 127, "dst_id": 25, "src_name": "Matrix multiplication", "dst_name": "DQN", "label": 1, "kind": "pos", "pred": 1, "score": 0.44906842708587646}
+{"pair_id": "LB_000864", "src_id": 66, "dst_id": 208, "src_name": "Shallow parsing", "dst_name": "relational databases", "label": 0, "kind": "reversed", "pred": 1, "score": 0.48911306262016296}
+{"pair_id": "LB_000527", "src_id": 54, "dst_id": 9, "src_name": "Automatic summarization", "dst_name": "Scientific article summarization", "label": 1, "kind": "pos", "pred": 1, "score": 0.6746973991394043}
+{"pair_id": "LB_001296", "src_id": 148, "dst_id": 113, "src_name": "Log-linear models", "dst_name": "Maximum likelihood estimation", "label": 0, "kind": "random", "pred": 1, "score": 0.6567822694778442}
+{"pair_id": "LB_000841", "src_id": 203, "dst_id": 21, "src_name": "Probability", "dst_name": "Transfer Learning", "label": 1, "kind": "pos", "pred": 1, "score": 0.508816123008728}
+{"pair_id": "LB_001008", "src_id": 138, "dst_id": 40, "src_name": "Wordnet", "dst_name": "Word Segmentation", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6010559797286987}
+{"pair_id": "LB_000828", "src_id": 12, "dst_id": 178, "src_name": "Attention Models", "dst_name": "Entropy", "label": 0, "kind": "reversed", "pred": 1, "score": 0.5979509949684143}
+{"pair_id": "LB_001282", "src_id": 195, "dst_id": 190, "src_name": "Seq2seq", "dst_name": "Crawling the Web", "label": 0, "kind": "random", "pred": 1, "score": 0.4725884199142456}
+{"pair_id": "LB_001342", "src_id": 208, "dst_id": 131, "src_name": "relational databases", "dst_name": "Grammar checker", "label": 0, "kind": "random", "pred": 1, "score": 0.5139299035072327}
+{"pair_id": "LB_000914", "src_id": 57, "dst_id": 31, "src_name": "multi-Document Summarization", "dst_name": "Sentiment Analysis", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.6104755401611328}
+{"pair_id": "LB_001037", "src_id": 133, "dst_id": 137, "src_name": "Speech Synthesis", "dst_name": "Long Short-term memory networks", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.5756890773773193}
+{"pair_id": "LB_001043", "src_id": 177, "dst_id": 207, "src_name": "Network theory", "dst_name": "graph theory", "label": 0, "kind": "wiki_linked", "pred": 1, "score": 0.8712960481643677}
+{"pair_id": "LB_001338", "src_id": 136, "dst_id": 14, "src_name": "Inference", "dst_name": "Semantic Role Labeling", "label": 0, "kind": "random", "pred": 1, "score": 0.5570558309555054}

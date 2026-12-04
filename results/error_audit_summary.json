@@ -1,0 +1,13 @@
+{
+  "total_audited": 60,
+  "counts": {
+    "label_noise_overbroad_hub": 40,
+    "strict_threshold_indirect": 14,
+    "retrieval_miss_or_hub_drift": 5,
+    "sibling_or_related_not_prereq": 1,
+    "direction_reversed": 0,
+    "concept_ambiguity": 0
+  },
+  "v2_right_v3_wrong_count": 5,
+  "relational_databases_noise_count": 14
+}
