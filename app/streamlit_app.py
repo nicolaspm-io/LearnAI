@@ -64,6 +64,8 @@ def load_prediction_records(
 
     for path in sorted(predictions_dir.glob("*.jsonl")):
         name = path.name
+        if "_pilot_" in name:
+            continue  # pilot rows duplicate dev rows; keep only full dev/test runs
         if name.startswith("V3_"):
             target = v3_preds
         elif name.startswith("V2_"):
@@ -105,8 +107,15 @@ def build_candidate_graph(
     v3_preds: dict[tuple[int, int], dict[str, Any]],
     gold_edges: dict[tuple[int, int], dict[str, Any]],
     alpha: float = 0.15,
+    include_rejected_gold: bool = False,
 ) -> nx.DiGraph:
-    """Build candidate prerequisite DiGraph from V3 predictions or B2 + gold fallback."""
+    """Build candidate prerequisite DiGraph from V3 predictions (+ clearly labelled gold edges).
+
+    Gold-positive pairs that V3 explicitly rejected are hidden by default. With
+    include_rejected_gold=True they are added with V3's own p_yes as confidence and
+    rejected=True so the renderer draws them dashed. The B2 display-weight fallback is used
+    only for gold pairs that have no V3 prediction at all.
+    """
     g = nx.DiGraph()
     for cid, name in concepts.items():
         g.add_node(cid, name=name)
@@ -126,9 +135,22 @@ def build_candidate_graph(
                     b2_score=hgraph.b2_score(u, v, alpha=alpha, normalize_global_pr=True),
                 )
 
-    # Always supplement with gold dev/neuro probe edges (or use them when no LLM predictions exist)
+    # Gold edges: V3-rejected ones only on request; B2 display-weight fallback otherwise
     for (u, v), rec in gold_edges.items():
         if u not in concepts or v not in concepts or u == v:
+            continue
+        v3_rec = v3_preds.get((u, v))
+        if v3_rec is not None:
+            if include_rejected_gold and not g.has_edge(u, v):
+                g.add_edge(
+                    u,
+                    v,
+                    confidence=float(v3_rec.get("p_yes", 0.0)),
+                    source=f"Gold label, V3 rejected ({rec['source']})",
+                    rationale=str(v3_rec.get("rationale", "")),
+                    b2_score=hgraph.b2_score(u, v, alpha=alpha, normalize_global_pr=True),
+                    rejected=True,
+                )
             continue
         if not g.has_edge(u, v):
             b2 = hgraph.b2_score(u, v, alpha=alpha, normalize_global_pr=True)
@@ -138,7 +160,7 @@ def build_candidate_graph(
                 u,
                 v,
                 confidence=conf,
-                source=f"B2+Gold ({rec['source']})",
+                source=f"Gold label + B2 display weight ({rec['source']})",
                 rationale=(
                     "Fallback edge from gold split + B2 normalized PPR asymmetry "
                     f"(score={b2:.3f}). Run run_eval.py to populate LLM rationales."
@@ -336,16 +358,24 @@ def render_tree_svg(
         x2, y2 = pos[int(v)]
         conf = float(data.get("confidence", 0.6))
         is_sel = selected_edge == (int(u), int(v))
-        stroke = "#38bdf8" if is_sel else "rgba(148,163,184,0.48)"
+        rejected = bool(data.get("rejected", False))
+        if is_sel:
+            stroke = "#38bdf8"
+        elif rejected:
+            stroke = "rgba(245,158,11,0.75)"
+        else:
+            stroke = "rgba(148,163,184,0.48)"
         sw = 3.0 if is_sel else max(1.2, 2.6 * conf)
+        dash = ' stroke-dasharray="6,4"' if rejected else ""
+        tag = " | gold label, V3 rejected" if rejected else ""
         marker = "url(#arrow-hi)" if is_sel else "url(#arrow)"
         mid_x, mid_y = (x1 + x2) / 2, (y1 + y2) / 2
         ctrl_y = mid_y - 12
         svg_parts.append(
             f'<path d="M {x1:.1f} {y1 + 20:.1f} Q {mid_x:.1f} {ctrl_y:.1f} {x2:.1f} {y2 - 22:.1f}" '
-            f'fill="none" stroke="{stroke}" stroke-width="{sw:.2f}" marker-end="{marker}">'
+            f'fill="none" stroke="{stroke}" stroke-width="{sw:.2f}"{dash} marker-end="{marker}">'
             f"<title>{html.escape(dag.nodes[u].get('name', str(u)))} -> "
-            f"{html.escape(dag.nodes[v].get('name', str(v)))} (conf={conf:.2f})</title></path>"
+            f"{html.escape(dag.nodes[v].get('name', str(v)))} (conf={conf:.2f}{tag})</title></path>"
         )
 
     # Nodes
@@ -414,7 +444,7 @@ def _fallback_v2_chunks(
     out: list[dict[str, Any]] = []
     for sc, ch in scored[:top_k]:
         rec = dict(ch)
-        rec["cosine_score"] = float(sc)
+        rec["lexical_score"] = float(sc / 1.25)  # overlap in [0,1] + 0.25 owner bonus -> [0,1]
         out.append(rec)
     return out
 
@@ -458,6 +488,10 @@ def _load_kg_and_data() -> dict[str, Any]:
         "v3_preds": v3_preds,
         "v2_preds": v2_preds,
         "gold_edges": gold_edges,
+        "chunk_by_id": {str(c["chunk_id"]): c for c in chunks},
+        "mentions_by_id": {
+            str(ch["chunk_id"]): sorted(kg.chunk_mentions[i]) for i, ch in enumerate(kg.chunks)
+        },
     }
 
 
@@ -494,6 +528,14 @@ def main() -> None:
     )
     _apply_dark_theme()
 
+    if not (RAW_DATA_DIR / "lecturebank" / "208topics.csv").exists():
+        st.error(
+            "Raw data not found: LectureBank and Wikipedia text are not redistributed with this "
+            "repository. Run once from the repo root: python scripts/fetch_lecturebank.py && "
+            "python scripts/fetch_wikipedia.py && python scripts/fetch_neuro_probe.py"
+        )
+        st.stop()
+
     state = _load_kg_and_data()
     concepts: dict[int, str] = state["concepts"]
     kg: ConceptPassageKG = state["kg"]
@@ -505,7 +547,9 @@ def main() -> None:
 
     st.title("LearnAI: Glass-Box Semantic Tree & HippoRAG PPR")
     edge_mode = (
-        "Cached V3 Predictions + Gold" if v3_preds else "B2 Hyperlink/PPR + Gold Splits"
+        "Locked V3 predictions (gold edges V3 rejected: optional toggle)"
+        if v3_preds
+        else "Gold split edges with B2 display weights (no cached LLM predictions)"
     )
     st.caption(
         f"Dual-node KG: {kg.n_concepts} concepts, {kg.n_chunks} passages | Edge source: {edge_mode}"
@@ -543,8 +587,16 @@ def main() -> None:
             ),
         )
         max_depth = st.slider("Tree Ancestor Depth", min_value=1, max_value=5, value=3)
+        show_rejected = st.checkbox(
+            "Show gold-label edges V3 rejected (dashed amber)",
+            value=True,
+            help="LectureBank labels these as prerequisites but the V3 judge said no; "
+            "edge confidence = V3 p_yes.",
+        )
 
-    full_graph = build_candidate_graph(concepts, hgraph, v3_preds, gold_edges, alpha=alpha)
+    full_graph = build_candidate_graph(
+        concepts, hgraph, v3_preds, gold_edges, alpha=alpha, include_rejected_gold=show_rejected
+    )
     sub_graph = extract_ancestor_subgraph(full_graph, target_id, max_depth=max_depth, max_nodes=24)
     dag, cycle_log = break_cycles_greedy(sub_graph)
     layers = compute_topological_layers(dag)
@@ -611,6 +663,10 @@ def main() -> None:
             selected_edge=selected_edge,
         )
         components.html(svg_html, height=480, scrolling=True)
+        st.caption(
+            "Solid arrows: V3 predicted prerequisite (width grows with p_yes). Dashed amber: "
+            "LectureBank gold label that V3 rejected (toggle in sidebar)."
+        )
 
         frontier_names = sorted(concepts[f] for f in frontier_ids if f in concepts)
         if frontier_names:
@@ -698,39 +754,59 @@ def main() -> None:
     else:
         st.info(edge_data.get("rationale", "Using B2 + Gold fallback."))
 
-    col_v2, col_v3 = st.columns(2)
-    v3_chunks = kg.retrieve_passages([u, v], top_k=4, alpha=alpha, length_normalize=True)
-    v2_chunks = _fallback_v2_chunks(u, v, state["chunks"], concepts, top_k=4)
+    chunk_by_id: dict[str, dict[str, Any]] = state["chunk_by_id"]
+    mentions_by_id: dict[str, list[int]] = state["mentions_by_id"]
 
+    def _cached_chunks(rec: dict[str, Any] | None) -> list[dict[str, Any]]:
+        if not rec:
+            return []
+        return [chunk_by_id[c] for c in rec.get("chunk_ids", []) if c in chunk_by_id]
+
+    v2_chunks = _cached_chunks(v2_rec)
+    v3_chunks = _cached_chunks(v3_rec)
+    v2_label = "Exact passages the V2 judge saw (locked run)"
+    v3_label = "Exact passages the V3 judge saw (locked run, alpha=0.15, beta=0.5)"
+    if not v2_chunks:
+        v2_chunks = _fallback_v2_chunks(u, v, state["chunks"], concepts, top_k=4)
+        v2_label = "Lexical-overlap fallback (NOT the evaluated dense V2 retriever)"
+    if not v3_chunks:
+        v3_chunks = kg.retrieve_passages([u, v], top_k=4, alpha=alpha, length_normalize=True)
+        v3_label = f"Live concept-seeded PPR (alpha={alpha:.2f}; no dense seeding)"
+
+    col_v2, col_v3 = st.columns(2)
     with col_v2:
-        st.markdown("#### V2 Flat-RAG Passages (Top 4)")
+        st.markdown("#### V2 Flat RAG")
+        st.caption(v2_label)
         for ch in v2_chunks:
             body = highlight_mentions_html(
                 str(ch["text"])[:420] + "...", concepts, patterns, [u, v]
             )
+            score = f" | lexical={ch['lexical_score']:.2f}" if "lexical_score" in ch else ""
             st.markdown(
-                f'<div class="glass-card"><b>{html.escape(ch["topic_name"])}</b> '
-                f'<small>({html.escape(ch["chunk_id"])} | score={ch["cosine_score"]:.3f})</small>'
+                f'<div class="glass-card"><b>{html.escape(str(ch["topic_name"]))}</b> '
+                f'<small>({html.escape(str(ch["chunk_id"]))}{score})</small>'
                 f"<p style='font-size:13px;margin-top:6px;'>{body}</p></div>",
                 unsafe_allow_html=True,
             )
 
     with col_v3:
-        st.markdown(f"#### V3 HippoRAG PPR Passages (alpha={alpha:.2f}, Top 4)")
+        st.markdown("#### V3 HippoRAG 2")
+        st.caption(v3_label)
         for ch in v3_chunks:
             body = highlight_mentions_html(
                 str(ch["text"])[:420] + "...", concepts, patterns, [u, v]
             )
-            mentioned_names = [concepts[m] for m in ch.get("mentioned_cids", []) if m in concepts]
+            mentioned = ch.get("mentioned_cids", mentions_by_id.get(str(ch["chunk_id"]), []))
+            mentioned_names = [concepts[m] for m in mentioned if m in concepts]
             mentions_str = ", ".join(mentioned_names[:5]) if mentioned_names else "None"
+            ppr = f" | ppr={ch['ppr_score']:.4f}" if "ppr_score" in ch else ""
             st.markdown(
-                f'<div class="glass-card"><b>{html.escape(ch["topic_name"])}</b> '
-                f'<small>({html.escape(ch["chunk_id"])} | ppr={ch["ppr_score"]:.4f})</small><br/>'
+                f'<div class="glass-card"><b>{html.escape(str(ch["topic_name"]))}</b> '
+                f'<small>({html.escape(str(ch["chunk_id"]))}{ppr})</small><br/>'
                 f'<small style="color:#7dd3fc;">Mentions: {html.escape(mentions_str)}</small>'
                 f"<p style='font-size:13px;margin-top:6px;'>{body}</p></div>",
                 unsafe_allow_html=True,
             )
-
 
 if __name__ == "__main__":
     main()
