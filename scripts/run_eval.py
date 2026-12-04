@@ -410,7 +410,11 @@ def main() -> int:
         }
 
         if split_name == "test_seen":
-            _export_error_sample(p_v3, p_v2, p_v1, RESULTS_DIR / "error_sample_60.csv")
+            sample_csv = RESULTS_DIR / "error_sample_60.csv"
+            if sample_csv.exists():
+                print(f"[SKIP] {sample_csv.name} exists (hand-coded audit); not overwritten.")
+            else:
+                _export_error_sample(p_v3, p_v2, p_v1, sample_csv)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     out_json = RESULTS_DIR / f"eval_{args.mode}.json"
@@ -423,6 +427,7 @@ def main() -> int:
                 "emb_model": args.emb_model,
                 "top_k": args.top_k,
                 "v3_alpha": args.v3_alpha,
+                "v3_beta": args.v3_beta,
                 "total_api_calls": judge.api_calls,
                 "cache_hits": judge.cache_hits,
                 "total_cost_gbp": round(judge.total_cost_gbp, 6),
@@ -439,7 +444,7 @@ def main() -> int:
         log_entry = (
             f"{datetime.now(timezone.utc).isoformat()} | mode=test | provider={args.provider} "
             f"| model={args.model} | emb={args.emb_model} | k={args.top_k} "
-            f"| alpha={args.v3_alpha} | api_calls={judge.api_calls} "
+            f"| alpha={args.v3_alpha} | beta={args.v3_beta} | api_calls={judge.api_calls} "
             f"| cost_gbp={judge.total_cost_gbp:.4f}\n"
         )
         with (RESULTS_DIR / "test_runs.log").open("a", encoding="utf-8") as f:

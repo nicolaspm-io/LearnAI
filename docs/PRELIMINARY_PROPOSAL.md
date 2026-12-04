@@ -1,3 +1,5 @@
+> **Historical planning document (superseded).** Numbers and plans below predate the locked test run and the 4 Dec 2026 audits. For current results see `README.md` and `results/`.
+
 # Preliminary Project Proposal & Checkpoint — LearnAI
 
 **Course:** MA439 — A Mathematical Approach to Generative AI (LSE, Department of Mathematics, Autumn 2026)  

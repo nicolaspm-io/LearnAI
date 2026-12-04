@@ -59,6 +59,8 @@ flowchart LR
     N5 ==>|"Cross-Domain Bridge"| M3
 ```
 
+*This map is illustrative, not a model output. `Hebbian theory -> Artificial neural network` is one of the hand-labelled probe positives; in the locked run all three `gpt-4.1` variants rejected it (p_yes = 0.20 each), and only `B1_Bilinear` and `B2_norm` accepted it.*
+
 ---
 
 ## System Architecture: How LearnAI Works
@@ -119,7 +121,7 @@ Mathematically, **HippoRAG 2** seeds Personalized PageRank with a hybrid telepor
 
 $$\mathbf{s} = \beta \, \mathbf{s}_{\text{concept}}(A, B) + (1 - \beta) \, \mathbf{s}_{\text{dense}}(A, B), \qquad \pi = (1 - \alpha) P^T \pi + \alpha \mathbf{s}$$
 
-Notice how clean this unification is: setting $\alpha = 1, \beta = 0$ turns off the graph walk completely and **recovers Flat Vector RAG as an exact special case**—while lowering $\alpha$ lets the walk travel across multi-hop conceptual bridges.
+At the extreme $\alpha = 1, \beta = 0$ the graph walk switches off and `V3` reduces to a **dense lookup on the joint relational query**: a close cousin of Flat RAG, not an exact copy, because `V2` also spends two of its four slots on separate *A* and *B* queries, while `V3` always applies $\sqrt{L}$ article-length normalisation and a two-passages-per-article cap. Lowering $\alpha$ lets the walk travel across multi-hop conceptual bridges. The locked run uses $\alpha = 0.15$, $\beta = 0.5$, $k = 4$: $\alpha$ was chosen on dev (0.15 and 0.50 tied), and $\beta$ was fixed in advance, not tuned.
 
 ---
 
@@ -127,10 +129,10 @@ Notice how clean this unification is: setting $\alpha = 1, \beta = 0$ turns off 
 
 Rather than chasing an inflated leaderboard number, we audited the benchmark itself first—and uncovered four clear lessons about how AI models judge prerequisites:
 
-1. **Benchmarks can reward "memorizing famous roots" over real understanding:** In standard prerequisite datasets, a handful of broad hubs (*Probability*, *Linear Algebra*, *Relational Databases*) account for ~70% of positive links. A baseline that knows *zero* meaning—only concept IDs—scores well on seen concepts simply by guessing *"if A is famous, say yes,"* **before collapsing completely (7.5% F1) on non-hub, unseen concepts.**
-2. **Graph diffusion genuinely finds far more conceptual bridges than flat vector search:** Evaluated purely as a retriever (with zero LLM involvement), **HippoRAG graph diffusion surfaces 1.5× to 3.4× more relational and implicit multi-hop bridge passages** than Flat Vector RAG, while article-length normalization keeps hub drift under 2%.
-3. **Where HippoRAG 2 shines end-to-end is on *unseen, non-hub* concepts:** When judging familiar hub topics, a frontier LLM already knows enough from pretraining that Flat RAG and HippoRAG tie. **When hub shortcuts disappear on held-out unseen concepts, HippoRAG 2 emerges #1 across all nine tested methods**, pairing high real-world precision with grounded citations.
-4. **Learning a tiny asymmetric role-projection beats linear classifiers on embeddings:** Standard linear classifiers on $[e_A, e_B, e_A - e_B]$ mathematically collapse into a 1D global popularity rank. Training a lightweight **low-rank asymmetric bilinear projection** ($(U e_A)^T (V e_B)$, mapping $A$ into a *foundation role* and $B$ into a *target role*) significantly outperforms ID memorization on unseen concepts in two seconds on a laptop CPU.
+1. **Benchmarks can reward "memorizing famous roots" over real understanding:** A handful of broad hubs (*Probability*, *Linear Algebra*, *Relational Databases*, ...) dominate the labels: the top-10 training hubs are the source of 67% of training positives and 64% of `test_seen` positives. A baseline that knows *zero* meaning—only concept IDs—scores well on seen concepts simply by guessing *"if A is famous, say yes"* (0.80 F1 on seen concepts), drops to 0.53 on held-out unseen concepts, and **collapses to 0.075 F1 on unseen pairs whose source is not a hub.** The zero-semantics `DegreePrior` still has the best *overall* unseen F1 (0.695), because 44% of unseen positives still start at a hub.
+2. **Graph diffusion finds more graph-defined bridge passages, but covers both endpoints less often:** Evaluated purely as a retriever (zero LLM calls, `results/test_retrieval_ablation.json`), the locked `V3` setting ($\beta = 0.5$) retrieves a bridge passage for **40/133** unseen positives vs. **32/133** for `V2`, and an *implicit* bridge (no direct Wikipedia link between the pair) for 5/75 vs. 2/75; on `test_seen` it ties `V2` (23/240 each). A pure-graph variant ($\beta = 1.0$, measured post hoc and never run through the LLM) reaches 51/133. Two caveats: a *bridge* is defined by the knowledge graph's own mention links, the same links the walk travels, so the metric favours `V3` by construction; and `V3`'s four passages cover *both* endpoint concepts far less often than `V2`'s (32% vs. 80% of seen positives). Hub drift stays at or below 2.6% for every method at $k = 4$.
+3. **End to end, HippoRAG 2 and Flat RAG tie, and the LLM judges are precise but conservative:** On `test_seen` the three `gpt-4.1` variants score 0.48–0.52 F1 (precision 0.91–0.92, recall 0.32–0.36), about 0.28 below the identity baselines, largely because they reject the broad hub labels those baselines memorise (the error audit codes 40 of 60 sampled `V3` errors as over-broad hub labels). On held-out unseen concepts `V3` and `V2` are tied overall (0.611 vs. 0.600 F1, McNemar $p = 1.0$). In an exploratory, post-hoc subgroup of unseen pairs whose source is not a hub, `V3` has the highest F1 of the nine methods (0.661 vs. 0.598 for `V2`; paired-bootstrap 95% CI for the difference [+0.015, +0.119], but McNemar $p = 0.18$ on only 9 discordant pairs), so it is a lead worth testing, not an established result.
+4. **A tiny asymmetric role-projection beats ID memorisation:** For a linear classifier on $[e_A, e_B, e_A - e_B, e_A \odot e_B]$ the direction score is $f(A,B) - f(B,A) = (w_1 - w_2 + 2w_3)^T (e_A - e_B) = r(A) - r(B)$: one global rank per concept, so it can only order concepts along a single axis. A lightweight **low-rank bilinear head** ($(U e_A)^T (V e_B)/\sqrt{r}$ plus linear terms, $r = 16$; $A$ is projected into a *foundation role*, $B$ into a *target role*) adds the antisymmetric term $e_A^T (U^T V - V^T U)\, e_B/\sqrt{r}$. Trained in two seconds on a laptop CPU, it beats `OneHotID` on unseen concepts (0.690 vs. 0.530 F1; +0.16, 95% CI [+0.07, +0.24] when resampling the 20 held-out concepts), but its gain over the linear `B1` (+0.024) is not statistically significant.
 
 | Standalone Retrieval: Finding Relational Bridges | Hub Shortcuts vs. Unseen Generalization |
 |---|---|
@@ -146,7 +148,8 @@ To turn these ideas into a calm, practical study tool rather than another chat b
 
 - **Root-to-Leaf Layered Map:** Pick any target concept (e.g., *Backpropagation*, *Attention Models*, or *Memory Consolidation*) and see its prerequisite path arranged from **Layer 0 Foundations** upward—with any broken graph cycles logged transparently.
 - **Live $\alpha$ Focus Dial:** Slide the Markov restart rate $\alpha \in [0.05, 0.85]$ in real time (~1 ms on CPU) to watch attention shift from tight local definitions to multi-hop bridges.
-- **Side-by-Side Glass-Box Inspector:** Click any prerequisite arrow to read the exact Wikipedia passages retrieved by Flat RAG vs. HippoRAG 2, with bridge mentions highlighted.
+- **Side-by-Side Glass-Box Inspector:** Click any prerequisite arrow to read the exact Wikipedia passages the Flat RAG (`V2`) and HippoRAG 2 (`V3`) judges saw in the locked run, with concept mentions highlighted (pairs outside the evaluated splits fall back to a clearly labelled live retrieval).
+- **Honest edges:** Gold-labelled prerequisites that `V3` rejected are drawn as dashed amber edges (sidebar toggle), so the map never shows a rejected edge as a model prediction.
 - **"What Am I Ready to Learn Next?" Frontier:** Check off the foundations you already understand, and the tree grays out mastered roots while lighting up the exact next concepts unlocked for you.
 
 ---
@@ -159,12 +162,16 @@ source .venv/bin/activate
 pip install -e ".[dev,openai]"
 cp .env.example .env   # optional: only needed if running new live LLM evaluations
 
-# Run the 23 unit tests & linter
+# Run the 24 unit tests & linter
 pytest
-ruff check src scripts tests
+ruff check src scripts tests app
 
-# Regenerate figures & open the interactive Semantic Tree app
+# Recompute post-hoc statistics & figures from committed results (no API calls, no raw data)
+python scripts/supplementary_stats.py
+python scripts/summarize_error_audit.py
 python scripts/make_figures.py
+
+# Open the interactive Semantic Tree app (needs the raw data: see "Reproducing from Scratch")
 streamlit run app/streamlit_app.py
 ```
 
@@ -174,4 +181,29 @@ streamlit run app/streamlit_app.py
 - [`app/streamlit_app.py`](app/streamlit_app.py) — Interactive Glass-Box Semantic Tree & study-frontier explorer.
 - [`data/splits/`](data/splits/) — Deterministic, leakage-free splits + SHA-256 `manifest.json` *(raw datasets & `.env` stay gitignored)*.
 - [`results/`](results/) — Locked evaluation outputs, 60-error audit (`error_sample_60.csv`), scaling curve, and figures.
-- [`tests/`](tests/) — 23 automated tests covering zero split leakage, manifest hashes, PageRank math, baselines, and prompt-injection isolation.
+- [`tests/`](tests/) — 24 automated tests covering zero split leakage, manifest hashes, PageRank math, baselines, and prompt-injection isolation.
+
+### Reproducing from Scratch
+
+Raw data, processed corpora and caches are gitignored, so a fresh clone needs the steps below, in order. Steps marked **paid** call the OpenAI API (needs `.env`) and **overwrite the locked files in `results/`**; the LLM disk cache is not shipped, so re-running them makes fresh calls whose judgments can differ. To re-check the published numbers, skip the paid steps.
+
+```bash
+python scripts/fetch_lecturebank.py      # LectureBank CSVs + SHA-256 check -> data/raw/
+python scripts/fetch_wikipedia.py        # 208 NLP articles (MediaWiki API) -> data/raw/wiki/
+python scripts/fetch_neuro_probe.py      # 11 neuroscience articles -> data/raw/wiki_neuro/
+python scripts/build_concept_defs.py     # concepts.json + lead definitions -> data/processed/
+python scripts/make_splits.py            # chunks.jsonl; rewrites data/splits/
+git diff --stat data/splits              # must print nothing (frozen, hash-checked splits)
+python scripts/run_b0_b1.py              # dev: DegreePrior, OneHotID, B0, B1, B1_Bilinear (encodes embeddings on first run)
+python scripts/run_b2_and_retrieval.py   # dev: B2_norm + alpha selection
+python scripts/run_eval.py --mode dev --provider openai --model gpt-4.1 --v3-alpha 0.15    # paid, about GBP 2.4
+python scripts/run_eval.py --mode test --provider openai --model gpt-4.1 --v3-alpha 0.15 --max-budget-gbp 12    # paid, about GBP 10.3 (the locked run)
+python scripts/evaluate_test_baselines.py      # baselines on test + summary.csv and significance_tests.json
+python scripts/run_test_retrieval_ablation.py  # retrieval-only ablation (no LLM)
+python scripts/summarize_error_audit.py        # after hand-coding results/error_sample_60.csv
+python scripts/supplementary_stats.py          # post-hoc robustness statistics
+python scripts/benchmark_scaling.py            # PPR latency, 2k -> 200k nodes
+python scripts/make_figures.py
+```
+
+`run_eval.py --mode test` never overwrites an existing hand-coded `results/error_sample_60.csv`. On CPU the first embedding pass with `BAAI/bge-large-en-v1.5` takes several minutes; `scripts/colab_embed_bge_large.py` does it on a GPU instead.

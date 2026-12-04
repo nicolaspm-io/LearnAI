@@ -1,8 +1,10 @@
-"""Flat Vector RAG (V2) vs. HippoRAG PPR (V3) retrieval and non-circular diagnostics.
+"""Flat Vector RAG (V2) vs. HippoRAG PPR (V3) retrieval and graph-defined diagnostics.
 
 V2 includes a joint relational query ("Does B require understanding A?") with BGE's
 query instruction prefix so it is a strong comparator rather than a definitions-only strawman.
-Retrieval diagnostics measure bridge-passage hit rate and hub-drift rate (non-circular).
+Retrieval diagnostics measure bridge-passage hit rate and hub-drift rate. A bridge is
+defined by the KG's own chunk-mention links, the same links the V3 walk travels, so
+the bridge metric favours V3 by construction; report it with that caveat.
 """
 
 from __future__ import annotations
@@ -108,7 +110,7 @@ def evaluate_pair_retrieval(
     kg: ConceptPassageKG,
     hub_concept_ids: set[int],
 ) -> dict[str, Any]:
-    """Compute non-circular pairwise retrieval diagnostics on positive pairs.
+    """Compute graph-defined pairwise retrieval diagnostics on positive pairs.
 
     Metrics:
       - bridge_hit_rate: share of positive pairs whose top-k contains >= 1 bridge chunk.

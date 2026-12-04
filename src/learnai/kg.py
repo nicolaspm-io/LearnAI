@@ -411,7 +411,10 @@ class ConceptPassageKG:
 
         Teleportation vector:
             s = beta * s_concept + (1 - beta) * s_dense  (when dense_passage_scores is given)
-        Note: alpha=1.0, beta=0.0 reduces exactly to Flat Vector RAG (V2).
+        Note: alpha=1.0, beta=0.0 reduces to a dense lookup on the joint query only
+        (top max(8, 2k) passages, then sqrt-length normalisation and the per-article
+        cap). That is close to, but not the same as, Flat Vector RAG (V2), which also
+        issues separate A and B queries.
         """
         valid_seeds = [cid for cid in seed_concept_ids if cid in self.cid_to_idx]
         if not valid_seeds and dense_passage_scores is None:

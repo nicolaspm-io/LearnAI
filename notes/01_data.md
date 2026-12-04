@@ -1,3 +1,5 @@
+> **Historical planning document (superseded).** Numbers and plans below predate the locked test run and the 4 Dec 2026 audits. For current results see `README.md` and `results/`.
+
 # Stage 1 — Data Acquisition, Corpus Audit & Initial Empirical Insights
 
 **Status:** Complete & unit-tested (`tests/test_splits.py` passing, `seed=439`). Raw datasets in `data/raw/` (gitignored); frozen splits & SHA-256 manifest committed in `data/splits/`.

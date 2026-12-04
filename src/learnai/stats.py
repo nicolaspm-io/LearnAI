@@ -36,8 +36,9 @@ def bootstrap_ci(
 ) -> dict[str, tuple[float, float]]:
     """Compute 95% clustered bootstrap CIs for F1 and Direction Accuracy.
 
-    Resamples clusters (default: unordered concept pairs {A, B}, or source concepts)
-    so positive/reversed pairs and repeated hubs are not treated as independent rows.
+    Resamples clusters (default: unordered concept pairs {A, B}) so a positive (A, B)
+    and its reversed negative (B, A) are never split across resamples. The default
+    does NOT group repeated hub sources; pass cluster_by="src_id" for that.
     """
     rng = np.random.default_rng(seed)
     y_true = np.array([int(r["label"]) for r in rows], dtype=int)

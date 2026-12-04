@@ -1,3 +1,5 @@
+> **Historical planning document (superseded).** Numbers and plans below predate the locked test run and the 4 Dec 2026 audits. For current results see `README.md` and `results/`.
+
 # LearnAI — Part-by-Part Build & Learning Guide
 
 This guide breaks **LearnAI** into **8 small, self-contained parts**. Do them strictly in order. For every part, follow the same 4-step loop:

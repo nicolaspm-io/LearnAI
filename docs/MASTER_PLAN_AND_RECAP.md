@@ -1,3 +1,5 @@
+> **Historical planning document (superseded).** Numbers and plans below predate the locked test run and the 4 Dec 2026 audits. For current results see `README.md` and `results/`.
+
 # LearnAI — Master Recap, Vision & 2-Day Execution Plan
 
 **Course:** MA439 — A Mathematical Approach to Generative AI (LSE, Autumn 2026)  
