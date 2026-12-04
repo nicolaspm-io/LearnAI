@@ -5,19 +5,34 @@
         "bridge_hit": 0.096,
         "non_hub_bridge": 0.174,
         "implicit_bridge": 0.025,
-        "hub_drift": 0.015
+        "hub_drift": 0.015,
+        "counts": {
+          "bridge_hit": "23/240",
+          "non_hub_bridge": "15/86",
+          "implicit_bridge": "5/204"
+        }
       },
       "V3_HippoRAG2_b0.5": {
         "bridge_hit": 0.096,
         "non_hub_bridge": 0.174,
         "implicit_bridge": 0.015,
-        "hub_drift": 0.026
+        "hub_drift": 0.026,
+        "counts": {
+          "bridge_hit": "23/240",
+          "non_hub_bridge": "15/86",
+          "implicit_bridge": "3/204"
+        }
       },
       "V3_PureGraph_b1.0": {
         "bridge_hit": 0.146,
         "non_hub_bridge": 0.244,
         "implicit_bridge": 0.044,
-        "hub_drift": 0.021
+        "hub_drift": 0.021,
+        "counts": {
+          "bridge_hit": "35/240",
+          "non_hub_bridge": "21/86",
+          "implicit_bridge": "9/204"
+        }
       }
     },
     "k8": {
@@ -25,19 +40,34 @@
         "bridge_hit": 0.113,
         "non_hub_bridge": 0.198,
         "implicit_bridge": 0.025,
-        "hub_drift": 0.03
+        "hub_drift": 0.03,
+        "counts": {
+          "bridge_hit": "27/240",
+          "non_hub_bridge": "17/86",
+          "implicit_bridge": "5/204"
+        }
       },
       "V3_HippoRAG2_b0.5": {
         "bridge_hit": 0.129,
         "non_hub_bridge": 0.233,
         "implicit_bridge": 0.034,
-        "hub_drift": 0.03
+        "hub_drift": 0.03,
+        "counts": {
+          "bridge_hit": "31/240",
+          "non_hub_bridge": "20/86",
+          "implicit_bridge": "7/204"
+        }
       },
       "V3_PureGraph_b1.0": {
         "bridge_hit": 0.163,
         "non_hub_bridge": 0.267,
         "implicit_bridge": 0.054,
-        "hub_drift": 0.027
+        "hub_drift": 0.027,
+        "counts": {
+          "bridge_hit": "39/240",
+          "non_hub_bridge": "23/86",
+          "implicit_bridge": "11/204"
+        }
       }
     }
   },
@@ -47,19 +77,34 @@
         "bridge_hit": 0.241,
         "non_hub_bridge": 0.32,
         "implicit_bridge": 0.027,
-        "hub_drift": 0.007
+        "hub_drift": 0.007,
+        "counts": {
+          "bridge_hit": "32/133",
+          "non_hub_bridge": "24/75",
+          "implicit_bridge": "2/75"
+        }
       },
       "V3_HippoRAG2_b0.5": {
         "bridge_hit": 0.301,
         "non_hub_bridge": 0.4,
         "implicit_bridge": 0.067,
-        "hub_drift": 0.013
+        "hub_drift": 0.013,
+        "counts": {
+          "bridge_hit": "40/133",
+          "non_hub_bridge": "30/75",
+          "implicit_bridge": "5/75"
+        }
       },
       "V3_PureGraph_b1.0": {
         "bridge_hit": 0.383,
         "non_hub_bridge": 0.533,
         "implicit_bridge": 0.093,
-        "hub_drift": 0.011
+        "hub_drift": 0.011,
+        "counts": {
+          "bridge_hit": "51/133",
+          "non_hub_bridge": "40/75",
+          "implicit_bridge": "7/75"
+        }
       }
     },
     "k8": {
@@ -67,19 +112,34 @@
         "bridge_hit": 0.308,
         "non_hub_bridge": 0.413,
         "implicit_bridge": 0.04,
-        "hub_drift": 0.016
+        "hub_drift": 0.016,
+        "counts": {
+          "bridge_hit": "41/133",
+          "non_hub_bridge": "31/75",
+          "implicit_bridge": "3/75"
+        }
       },
       "V3_HippoRAG2_b0.5": {
         "bridge_hit": 0.368,
         "non_hub_bridge": 0.507,
         "implicit_bridge": 0.08,
-        "hub_drift": 0.015
+        "hub_drift": 0.015,
+        "counts": {
+          "bridge_hit": "49/133",
+          "non_hub_bridge": "38/75",
+          "implicit_bridge": "6/75"
+        }
       },
       "V3_PureGraph_b1.0": {
         "bridge_hit": 0.398,
         "non_hub_bridge": 0.56,
         "implicit_bridge": 0.107,
-        "hub_drift": 0.014
+        "hub_drift": 0.014,
+        "counts": {
+          "bridge_hit": "53/133",
+          "non_hub_bridge": "42/75",
+          "implicit_bridge": "8/75"
+        }
       }
     }
   }
